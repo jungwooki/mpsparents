@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MPS Player Diary</title>
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            pink: '#E95851',       /* 메인 포인트: 코랄 핑크 */
+                            pink_light: '#fcebe9',
+                            dark: '#1a1d24',       /* 텍스트/다크 배경 */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 모바일 터치 하이라이트 및 드래그 선택 완벽 제거 */
+        * { -webkit-tap-highlight-color: transparent !important; }
+        body { 
+            font-family: 'Pretendard', sans-serif;
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+        ::-webkit-scrollbar { display: none; }
+        
+        /* 커스텀 슬라이더 (경쟁사 UI 벤치마킹) */
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+            margin-top: -10px;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: #e2e8f0;
+            border-radius: 4px;
+        }
+        /* 동적 채우기를 위한 클래스 */
+        .slider-filled {
+            background: linear-gradient(to right, #1a1d24 0%, #1a1d24 50%, #e2e8f0 50%, #e2e8f0 100%);
+        }
+
+        /* 버튼 터치 시 물리적 피드백 효과 */
+        button:active, label:active { transform: scale(0.97); transition: transform 0.1s; }
+        button, label { transition: all 0.2s ease-in-out; outline: none !important; }
+
+        .bottom-nav-active { color: #1a1d24; font-weight: 800; }
+        .bottom-nav-inactive { color: #9ca3af; }
+
+        .fade-in { animation: fadeIn 0.3s ease-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-[#f8fafc] h-screen flex flex-col text-slate-800 overscroll-none">
+
+    <header class="bg-white pt-12 pb-4 px-5 sticky top-0 z-20 border-b border-slate-100 shadow-sm">
+        <div class="flex flex-col items-center justify-center relative">
+            <p class="text-[0.75rem] font-bold text-slate-400 mb-1 tracking-wider uppercase">오늘 하루 마무리</p>
+            <h1 class="text-xl font-extrabold text-brand-dark" id="current-date">2026.06.21</h1>
+            
+            <div class="absolute right-0 top-1/2 -translate-y-1/2 w-9 h-9 bg-brand-pink_light rounded-full flex items-center justify-center text-brand-pink font-bold border border-red-100 text-sm shadow-sm cursor-pointer">
+                선수
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto pb-28 px-5 pt-5" id="main-content">
+        <!-- 동적 렌더링 영역 -->
+    </main>
+
+    <nav class="bg-white border-t border-slate-200 fixed bottom-0 w-full h-[76px] flex justify-around items-center px-2 pb-safe z-30 shadow-[0_-4px_20px_rgba(0,0,0,0.03)]">
+        <button onclick="switchNav('dashboard')" class="flex flex-col items-center justify-center w-full h-full bottom-nav-inactive" id="nav-dashboard">
+            <i class="fas fa-chart-pie text-[1.4rem] mb-1.5"></i>
+            <span class="text-[10px] tracking-wide">데이터</span>
+        </button>
+        <button onclick="switchNav('record')" class="flex flex-col items-center justify-center w-full h-full bottom-nav-active relative" id="nav-record">
+            <!-- 플로팅 버튼 스타일 적용 -->
+            <div class="absolute -top-5 w-14 h-14 bg-brand-dark rounded-full flex items-center justify-center text-white shadow-lg border-4 border-[#f8fafc]">
+                <i class="fas fa-pen text-xl"></i>
+            </div>
+            <span class="text-[10px] tracking-wide absolute bottom-2">체크하기</span>
+        </button>
+        <button onclick="switchNav('profile')" class="flex flex-col items-center justify-center w-full h-full bottom-nav-inactive" id="nav-profile">
+            <i class="fas fa-user text-[1.4rem] mb-1.5"></i>
+            <span class="text-[10px] tracking-wide">내 정보</span>
+        </button>
+    </nav>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed top-24 left-1/2 transform -translate-x-1/2 bg-brand-dark text-white px-5 py-3 rounded-xl text-sm font-bold shadow-2xl opacity-0 transition-all duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle text-brand-pink"></i> <span>성공적으로 저장되었습니다!</span>
+    </div>
+
+<script>
+    // 저녁 회고 시점에 맞춘 과거형 멘탈(감정) 텍스트
+    const mentalTags = [
+        { id: 'm1', type: 'good', label: '🔥 오늘은 뭘 해도 될 것 같은 자신감이 넘쳤어요!' },
+        { id: 'm2', type: 'good', label: '💪 실수해도 금방 털어내고 다음 플레이에 집중했어요.' },
+        { id: 'm3', type: 'good', label: '🧠 오늘 할 플레이를 미리 머릿속으로 생생하게 그려봤어요.' },
+        { id: 'm4', type: 'good', label: '🧘 짜증나는 상황에서도 욱하지 않고 잘 참았어요.' },
+        { id: 'm5', type: 'good', label: '🛡️ 주변 시선이나 눈치를 보지 않고 내 플레이를 묵묵히 해냈어요.' },
+        { id: 'm6', type: 'good', label: '🏃 몸이 힘들고 지루해도 끝까지 집중해서 100% 쏟아부었어요.' },
+        { id: 'm7', type: 'good', label: '🤝 코치님 피드백을 잘 듣고, 동료들과 적극적으로 소통했어요.' },
+        { id: 'm8', type: 'good', label: '💡 오늘 내가 무엇을 고쳐야 할지 스스로 정확히 알게 되었어요.' },
+        { id: 'm9', type: 'bad', label: '😰 너무 긴장해서 몸이 굳고 내 실력이 잘 나오지 않았어요.' },
+        { id: 'm10', type: 'bad', label: '😔 실수한 게 계속 떠올라서 눈치 보며 플레이가 위축됐어요.' },
+        { id: 'm11', type: 'bad', label: '😵 복잡하게 생각하기 싫어서 그냥 기계적으로 뛰기만 했어요.' },
+        { id: 'm12', type: 'bad', label: '😠 경기가 안 풀려서 화가 났고 감정 조절이 잘 안 됐어요.' }
+    ];
+
+    const physicalSymptoms = [
+        { id: 'p1', label: '다리(허벅지/종아리) 뭉침' }, { id: 'p2', label: '무릎 뻐근함' },
+        { id: 'p3', label: '발목 시큰함' }, { id: 'p4', label: '발바닥 아픔' },
+        { id: 'p5', label: '허리 뻐근함' }, { id: 'p6', label: '몸이 무거움' },
+        { id: 'p7', label: '잠을 잘 못 잠' }, { id: 'p8', label: '소화 안 됨' },
+        { id: 'p9', label: '✨ 아주 가벼움! 아픈 곳 없음' }
+    ];
+
+    const trainingItems = [
+        { id: 't1', label: '패스 정확도' }, { id: 't2', label: '체력/활동량' },
+        { id: 't3', label: '전술 이해' }, { id: 't4', label: '동료와 소통' },
+        { id: 't5', label: '슈팅' }, { id: 't6', label: '드리블 돌파' },
+        { id: 't7', label: '수비 위치' }, { id: 't8', label: '적극성' },
+        { id: 't9', label: '볼 컨트롤' }, { id: 't10', label: '집중력' }
+    ];
+
+    const matchItems = {
+        '패스': [{id:'m_p1', label:'짧은 패스'}, {id:'m_p2', label:'롱 패스'}, {id:'m_p3', label:'스루 패스'}, {id:'m_p4', label:'방향 전환'}],
+        '슛': [{id:'m_s1', label:'유효 슈팅'}, {id:'m_s2', label:'골 결정력'}, {id:'m_s3', label:'중거리 슛'}],
+        '드리블': [{id:'m_d1', label:'1대1 돌파'}, {id:'m_d2', label:'볼 키핑'}, {id:'m_d3', label:'스피드'}],
+        '수비': [{id:'m_df1', label:'대인 방어'}, {id:'m_df2', label:'인터셉트'}, {id:'m_df3', label:'태클'}, {id:'m_df4', label:'수비 커버'}],
+    };
+
+    const positions = [
+        { id: 'fw', label: 'FW (공격수)' }, { id: 'mf', label: 'MF (미드필더)' },
+        { id: 'df', label: 'DF (수비수)' }, { id: 'gk', label: 'GK (골키퍼)' }
+    ];
+
+    let currentNav = 'record';
+    let currentRecordTab = 'rest';
+    
+    // DB 저장용 객체
+    let todayRecord = {};
+
+    function initTodayRecord(typeStr) {
+        todayRecord = {
+            type: typeStr,
+            mentals: [],
+            symptoms: [],
+            trainingGood: [],
+            trainingBad: [],
+            matchGood: [],
+            matchBad: [],
+            matchPosition: '',
+            matchTime: 45
+        };
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initTodayRecord('rest');
+        renderContent();
+    });
+
+    function switchNav(nav) {
+        currentNav = nav;
+        ['dashboard', 'record', 'profile'].forEach(n => {
+            const el = document.getElementById(`nav-${n}`);
+            if (n === nav) {
+                el.classList.remove('bottom-nav-inactive');
+                el.classList.add('bottom-nav-active');
+            } else {
+                el.classList.remove('bottom-nav-active');
+                el.classList.add('bottom-nav-inactive');
+            }
+        });
+        renderContent();
+    }
+
+    // ★ 상위 탭 변경 시 데이터 완전히 초기화 ★
+    function switchRecordTab(tab) {
+        currentRecordTab = tab;
+        initTodayRecord(tab); // 기존 선택값 리셋
+        renderContent();
+    }
+
+    // 경기 출전시간 슬라이더 업데이트 (깜박임 방지)
+    function updateMatchTime(val) {
+        todayRecord.matchTime = parseInt(val);
+        const display = document.getElementById('match-time-display');
+        if(display) display.innerText = val + '분';
+        
+        const slider = document.getElementById('match-time-slider');
+        if(slider) {
+            const percentage = (val / 90) * 100;
+            slider.style.background = `linear-gradient(to right, #1a1d24 0%, #1a1d24 ${percentage}%, #e2e8f0 ${percentage}%, #e2e8f0 100%)`;
+        }
+    }
+
+    // 경기 포지션 업데이트 (부분 DOM 업데이트)
+    function setMatchPosition(pos) {
+        todayRecord.matchPosition = pos;
+        positions.forEach(p => {
+            const btn = document.getElementById(`pos-${p.id}`);
+            if(btn) {
+                if(p.id === pos) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    btn.classList.add('bg-brand-dark', 'text-white', 'border-brand-dark', 'shadow-md');
+                } else {
+                    btn.classList.remove('bg-brand-dark', 'text-white', 'border-brand-dark', 'shadow-md');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                }
+            }
+        });
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.querySelector('span').innerText = msg;
+        toast.style.opacity = '1';
+        toast.style.transform = 'translate(-50%, 10px)';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translate(-50%, 0)';
+        }, 2000);
+    }
+
+    // 아이템 토글 (전체 렌더링 방지, 최대 4개 제한 로직)
+    function toggleSelection(category, id) {
+        const index = todayRecord[category].indexOf(id);
+        const isMatchLimit = (category === 'matchGood' || category === 'matchBad');
+
+        if (index > -1) {
+            todayRecord[category].splice(index, 1);
+        } else {
+            // ★ 최대 4개 제한 ★
+            if (isMatchLimit && todayRecord[category].length >= 4) {
+                showToast('최대 4개까지만 선택할 수 있습니다.');
+                return;
+            }
+            todayRecord[category].push(id);
+        }
+        
+        // DOM 직접 조작으로 깜박임 완벽 제거
+        const btn = document.getElementById(`badge-${category}-${id}`);
+        if(btn) {
+            const isSelected = todayRecord[category].includes(id);
+            if (category === 'mentals') {
+                const type = btn.getAttribute('data-type');
+                if (isSelected) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200', 'hover:bg-slate-50');
+                    if (type === 'good') {
+                        btn.classList.add('bg-brand-pink', 'text-white', 'border-brand-pink', 'shadow-md', 'shadow-brand-pink/20');
+                    } else {
+                        btn.classList.add('bg-slate-700', 'text-white', 'border-slate-700', 'shadow-md');
+                    }
+                } else {
+                    if (type === 'good') {
+                        btn.classList.remove('bg-brand-pink', 'text-white', 'border-brand-pink', 'shadow-md', 'shadow-brand-pink/20');
+                    } else {
+                        btn.classList.remove('bg-slate-700', 'text-white', 'border-slate-700', 'shadow-md');
+                    }
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200', 'hover:bg-slate-50');
+                }
+            } else {
+                if (isSelected) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+                    btn.classList.add('bg-brand-dark', 'text-white', 'border-brand-dark');
+                } else {
+                    btn.classList.remove('bg-brand-dark', 'text-white', 'border-brand-dark');
+                    btn.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                }
+            }
+        }
+
+        // 4개 카운트 텍스트 업데이트
+        if (isMatchLimit) {
+            const countSpan = document.getElementById(`count-${category}`);
+            if(countSpan) countSpan.innerText = `(${todayRecord[category].length}/4)`;
+        }
+    }
+
+    function saveRecord() {
+        console.log("저장된 일기 데이터:", todayRecord);
+        showToast('오늘 하루 기록이 저장되었습니다!');
+    }
+
+    function getLongBadgeHTML(item, category) {
+        const isSelected = todayRecord[category].includes(item.id);
+        const activeClass = isSelected 
+            ? (item.type === 'good' ? 'bg-brand-pink text-white border-brand-pink shadow-md shadow-brand-pink/20' : 'bg-slate-700 text-white border-slate-700 shadow-md')
+            : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+        
+        return `
+            <button id="badge-${category}-${item.id}" data-type="${item.type}" onclick="toggleSelection('${category}', '${item.id}')" 
+                    class="w-full text-left px-4 py-3.5 rounded-xl border-[1.5px] transition-all duration-200 ${activeClass}">
+                <span class="font-bold text-[0.92rem] leading-snug block tracking-tight">${item.label}</span>
+            </button>
+        `;
+    }
+
+    function getShortBadgeHTML(item, category) {
+        const isSelected = todayRecord[category].includes(item.id);
+        const btnClass = isSelected ? 'bg-brand-dark text-white border-brand-dark' : 'bg-white text-slate-600 border-slate-200';
+        return `
+            <button id="badge-${category}-${item.id}" onclick="toggleSelection('${category}', '${item.id}')" 
+                    class="px-3.5 py-2 rounded-xl text-[0.85rem] font-bold border transition-all duration-200 ${btnClass}">
+                ${item.label}
+            </button>
+        `;
+    }
+
+    function getVideoUploadHTML(title) {
+        return `
+            <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                <div class="flex items-center gap-2 mb-2">
+                    <i class="fas fa-video text-brand-dark"></i>
+                    <h3 class="font-extrabold text-slate-800">${title} 인상 깊은 장면</h3>
+                </div>
+                <p class="text-xs text-slate-400 mb-4 tracking-tight">가장 잘했다고 생각하는 30초 이하 영상을 올려주세요. (선택)</p>
+                <label class="flex flex-col items-center justify-center w-full h-24 border-2 border-dashed border-slate-200 rounded-xl cursor-pointer bg-[#f8fafc] text-slate-400 hover:border-brand-dark transition-colors">
+                    <i class="fas fa-plus text-xl mb-1"></i>
+                    <span class="text-xs font-bold">터치하여 동영상 추가</span>
+                    <input type="file" accept="video/*" class="hidden">
+                </label>
+            </div>
+        `;
+    }
+
+    function getRecordHTML() {
+        let html = `
+            <div class="fade-in">
+                <!-- 상단 탭 (라운드 줄임) -->
+                <div class="flex bg-[#e2e8f0] rounded-xl p-1 mb-6 shadow-inner">
+                    <button onclick="switchRecordTab('rest')" class="flex-1 py-2.5 text-center rounded-lg text-sm transition-all duration-200 ${currentRecordTab === 'rest' ? 'bg-white text-brand-dark font-extrabold shadow-sm' : 'text-slate-500 font-bold'}">
+                        휴식
+                    </button>
+                    <button onclick="switchRecordTab('training')" class="flex-1 py-2.5 text-center rounded-lg text-sm transition-all duration-200 ${currentRecordTab === 'training' ? 'bg-white text-brand-dark font-extrabold shadow-sm' : 'text-slate-500 font-bold'}">
+                        훈련
+                    </button>
+                    <button onclick="switchRecordTab('match')" class="flex-1 py-2.5 text-center rounded-lg text-sm transition-all duration-200 ${currentRecordTab === 'match' ? 'bg-white text-brand-dark font-extrabold shadow-sm' : 'text-slate-500 font-bold'}">
+                        경기
+                    </button>
+                </div>
+
+                <!-- 1. 공통 멘탈 체크 최상단 -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5 relative overflow-hidden">
+                    <h3 class="font-extrabold text-lg text-brand-dark mb-1">오늘의 멘탈 체크</h3>
+                    <p class="text-xs font-bold text-slate-400 mb-4">해당하는 모든 감정을 솔직하게 골라주세요.</p>
+                    <div class="flex flex-col gap-2.5 relative z-10">
+                        ${mentalTags.map(m => getLongBadgeHTML(m, 'mentals')).join('')}
+                    </div>
+                </div>
+        `;
+
+        if (currentRecordTab === 'rest') {
+            html += `
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-lg text-brand-dark mb-1">피지컬 체크</h3>
+                    <p class="text-xs font-bold text-slate-400 mb-4">현재 몸에서 불편한 곳이 있나요?</p>
+                    <div class="flex flex-wrap gap-2 mt-3">
+                        ${physicalSymptoms.map(p => getShortBadgeHTML(p, 'symptoms')).join('')}
+                    </div>
+                </div>
+            `;
+        } else if (currentRecordTab === 'training') {
+            html += `
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-base text-brand-dark mb-3">오늘 특별히 잘된 점</h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${trainingItems.map(t => getShortBadgeHTML(t, 'trainingGood')).join('')}
+                    </div>
+                </div>
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-base text-brand-dark mb-3">내일 꼭 보완할 점</h3>
+                    <div class="flex flex-wrap gap-2">
+                        ${trainingItems.map(t => getShortBadgeHTML(t, 'trainingBad')).join('')}
+                    </div>
+                </div>
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-lg text-brand-dark mb-3">훈련 후 피지컬 체크</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        ${physicalSymptoms.map(p => getShortBadgeHTML(p, 'symptoms')).join('')}
+                    </div>
+                </div>
+            `;
+            html += getVideoUploadHTML('개인 훈련');
+
+        } else if (currentRecordTab === 'match') {
+            const timePercent = (todayRecord.matchTime / 90) * 100;
+             html += `
+                <!-- 포지션 및 시간 -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <div class="mb-5">
+                        <p class="text-xs font-bold text-slate-500 mb-3">출전 포지션</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            ${positions.map(p => `
+                                <button id="pos-${p.id}" onclick="setMatchPosition('${p.id}')" 
+                                        class="py-2.5 rounded-xl text-sm font-bold border transition-colors ${todayRecord.matchPosition === p.id ? 'bg-brand-dark text-white border-brand-dark shadow-md' : 'bg-[#f8fafc] text-slate-600 border-slate-200'}">
+                                    ${p.label}
+                                </button>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between items-center mb-4">
+                            <p class="text-xs font-bold text-slate-500">출전 시간</p>
+                            <span id="match-time-display" class="font-extrabold text-brand-dark text-lg">${todayRecord.matchTime}분</span>
+                        </div>
+                        <div class="px-1">
+                            <input type="range" id="match-time-slider" min="0" max="90" step="5" value="${todayRecord.matchTime}" oninput="updateMatchTime(this.value)"
+                                   class="w-full" style="background: linear-gradient(to right, #1a1d24 0%, #1a1d24 ${timePercent}%, #e2e8f0 ${timePercent}%, #e2e8f0 100%);">
+                        </div>
+                        <div class="flex justify-between text-[10px] text-slate-400 font-bold mt-2 px-1">
+                            <span>0분</span><span>45분</span><span>90분</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 경기 돋보인 점 (최대 4개) -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <div class="flex justify-between items-end mb-4">
+                        <h3 class="font-extrabold text-base text-brand-dark">경기에서 돋보인 플레이</h3>
+                        <span id="count-matchGood" class="text-xs font-bold text-brand-pink">(${todayRecord.matchGood.length}/4)</span>
+                    </div>
+                    ${Object.keys(matchItems).map(category => `
+                        <div class="mb-4 last:mb-0">
+                            <h4 class="text-[0.7rem] font-bold text-slate-400 mb-2">${category}</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${matchItems[category].map(m => getShortBadgeHTML(m, 'matchGood')).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                
+                <!-- 경기 아쉬운 점 (최대 4개) -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <div class="flex justify-between items-end mb-4">
+                        <h3 class="font-extrabold text-base text-brand-dark">경기에서 아쉬웠던 플레이</h3>
+                        <span id="count-matchBad" class="text-xs font-bold text-slate-400">(${todayRecord.matchBad.length}/4)</span>
+                    </div>
+                    ${Object.keys(matchItems).map(category => `
+                        <div class="mb-4 last:mb-0">
+                            <h4 class="text-[0.7rem] font-bold text-slate-400 mb-2">${category}</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${matchItems[category].map(m => getShortBadgeHTML(m, 'matchBad')).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-lg text-brand-dark mb-3">경기 후 피지컬 체크</h3>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        ${physicalSymptoms.map(p => getShortBadgeHTML(p, 'symptoms')).join('')}
+                    </div>
+                </div>
+            `;
+            html += getVideoUploadHTML('시합 중');
+        }
+
+        html += `
+            <button onclick="saveRecord()" class="w-full bg-brand-dark text-white font-extrabold text-base py-4 rounded-xl shadow-lg shadow-brand-dark/20 active:scale-95 transition-all mb-4">
+                오늘 하루 기록 저장하기
+            </button>
+            </div>
+        `;
+        return html;
+    }
+
+    function getDashboardHTML() {
+        return `
+            <div class="fade-in">
+                <!-- 상단 날짜 선택 (경쟁사 UI 벤치마킹) -->
+                <div class="bg-white px-4 py-5 mb-5 rounded-[1.25rem] border border-slate-100 shadow-sm">
+                    <div class="flex justify-between items-center mb-5">
+                        <div class="flex items-center gap-2 cursor-pointer">
+                            <h2 class="text-2xl font-extrabold text-brand-dark">6월</h2>
+                            <i class="fas fa-caret-down text-slate-400"></i>
+                        </div>
+                        <button class="px-4 py-1.5 bg-[#f8fafc] border border-slate-200 rounded-full text-xs font-bold text-slate-600 shadow-sm">오늘</button>
+                    </div>
+                    <div class="flex justify-between items-center text-center px-1">
+                        <div class="flex flex-col items-center"><span class="text-xs text-brand-pink mb-2 font-bold">일</span><div class="w-9 h-9 rounded-full bg-brand-dark text-white flex items-center justify-center font-bold text-sm shadow-md">21</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">월</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">22</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">화</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">23</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">수</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">24</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">목</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">25</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">금</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">26</div></div>
+                        <div class="flex flex-col items-center"><span class="text-xs text-slate-400 mb-2 font-semibold">토</span><div class="w-9 h-9 rounded-full text-slate-600 flex items-center justify-center font-bold text-sm">27</div></div>
+                    </div>
+                </div>
+                
+                <!-- 요약 카드 (컨디션 & 누적 장점) -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-base text-brand-dark mb-5">운동 체크 요약</h3>
+                    
+                    <div class="flex items-stretch justify-between">
+                        <!-- 좌측: 컨디션 및 멘탈 준비도 -->
+                        <div class="flex flex-col items-center w-[45%] border-r border-slate-100 pr-4">
+                            <p class="text-xs font-bold text-slate-500 mb-3 self-start">컨디션</p>
+                            <div class="relative w-24 h-24">
+                                <svg viewBox="0 0 36 36" class="w-full h-full" style="transform: rotate(-90deg);">
+                                    <path class="text-[#f8fafc]" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    <path class="text-brand-pink" style="stroke-dasharray: 55, 100;" stroke-width="4" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                </svg>
+                                <div class="absolute inset-0 flex items-center justify-center">
+                                    <span class="text-2xl font-extrabold text-brand-dark">55</span>
+                                </div>
+                            </div>
+                            <div class="w-full mt-6">
+                                <p class="text-[10px] font-bold text-slate-400 mb-1">멘탈 준비도 (MGI)</p>
+                                <p class="text-sm font-extrabold text-orange-500">주의 <span class="text-brand-dark ml-1">76점</span></p>
+                            </div>
+                        </div>
+
+                        <!-- 우측: 누적 장점 리스트 -->
+                        <div class="w-[55%] pl-4 flex flex-col justify-start h-full">
+                            <p class="text-xs font-bold text-slate-500 mb-3">나의 누적 장점</p>
+                            <div class="flex flex-col gap-2.5">
+                                <div class="bg-brand-pink_light text-brand-pink px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between border border-red-100">
+                                    <span class="truncate">🔥 자신감 폭발</span> 
+                                    <span class="text-[10px] bg-white px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">5회</span>
+                                </div>
+                                <div class="bg-[#f8fafc] text-slate-600 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between border border-slate-100">
+                                    <span class="truncate">💪 실수 털어내기</span> 
+                                    <span class="text-[10px] text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200 whitespace-nowrap">4회</span>
+                                </div>
+                                <div class="bg-[#f8fafc] text-slate-600 px-3 py-2.5 rounded-xl text-xs font-bold flex items-center justify-between border border-slate-100">
+                                    <span class="truncate">🧠 이미지 트레이닝</span> 
+                                    <span class="text-[10px] text-slate-400 bg-white px-1.5 py-0.5 rounded border border-slate-200 whitespace-nowrap">3회</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 차트 영역 (MGI 가로 라인) -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm p-5 mb-5 border border-slate-100">
+                    <h3 class="font-extrabold text-base text-brand-dark mb-4">주간 멘탈지수 흐름</h3>
+                    <div class="h-44 w-full relative">
+                        <canvas id="mentalChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- 나의 목표 (최하단) -->
+                <div class="bg-white rounded-[1.25rem] shadow-sm border border-slate-100 p-5 mb-5">
+                    <h3 class="font-extrabold text-base text-brand-dark mb-3">나의 목표 다짐</h3>
+                    <textarea class="w-full bg-[#f8fafc] border border-slate-200 rounded-xl p-3.5 text-sm font-medium text-slate-700 focus:outline-none focus:border-brand-dark transition-colors resize-none placeholder-slate-400" rows="3" placeholder="이번 주 달성하고 싶은 훈련 목표나 다짐을 적어보세요..."></textarea>
+                    <div class="flex justify-end mt-3">
+                        <button onclick="showToast('목표가 단단하게 저장되었습니다!')" class="bg-slate-800 text-white px-5 py-2.5 rounded-lg text-xs font-bold shadow-md hover:bg-black transition-colors">목표 저장</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderContent() {
+        const main = document.getElementById('main-content');
+        main.innerHTML = '';
+
+        if (currentNav === 'record') {
+            main.innerHTML = getRecordHTML();
+        } else if (currentNav === 'dashboard') {
+            main.innerHTML = getDashboardHTML();
+            setTimeout(initChart, 100); 
+        } else {
+            main.innerHTML = `
+                <div class="flex flex-col items-center justify-center h-full text-slate-300 fade-in">
+                    <i class="fas fa-id-card text-6xl mb-4 text-brand-pink_light"></i>
+                    <p class="font-bold text-slate-400 text-lg">내 정보 준비 중입니다</p>
+                </div>
+            `;
+        }
+    }
+
+    function initChart() {
+        const ctx = document.getElementById('mentalChart');
+        if(!ctx) return;
+        
+        // MGI 기준점(76점) 가로 라인 데이터 생성
+        const mgiBaseline = Array(7).fill(76);
+        const dataScores = [85, 78, 92, 65, 88, 80, 75];
+        const labels = ['05/06', '05/07', '05/08', '05/09', '05/10', '05/11', '05/12'];
+
+        new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '나의 멘탈 점수',
+                        data: dataScores,
+                        borderColor: '#E95851', // brand-pink
+                        backgroundColor: 'rgba(233, 88, 81, 0.08)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#ffffff',
+                        pointBorderColor: '#E95851',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.3,
+                        order: 1
+                    },
+                    {
+                        label: 'MPS MGI 기준 (76점)',
+                        data: mgiBaseline,
+                        borderColor: '#f59e0b', // yellow/orange
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false,
+                        order: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { 
+                        display: true,
+                        position: 'bottom',
+                        labels: { usePointStyle: true, boxWidth: 8, font: { size: 10, family: 'Pretendard', weight: 'bold' } }
+                    }
+                },
+                scales: {
+                    y: {
+                        min: 50,
+                        max: 100,
+                        ticks: { stepSize: 10, font: { size: 10, family: 'Pretendard', weight: 'bold' }, color: '#9ca3af' },
+                        grid: { borderDash: [4, 4], color: '#f1f5f9' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { size: 10, family: 'Pretendard', weight: 'bold' }, color: '#9ca3af' }
+                    }
+                }
+            }
+        });
+    }
+
+</script>
+</body>
+</html>

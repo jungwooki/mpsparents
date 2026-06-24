@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>해온 다이어트 H-SCORE 문진</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <style>
+    * { font-family: 'Pretendard', sans-serif; box-sizing: border-box; }
+    body { margin: 0; background: #f8fafc; }
+    .animate-fade-in { animation: fadeIn .28s ease; }
+    .animate-fade-in-up { animation: fadeInUp .34s ease; }
+    .custom-scrollbar::-webkit-scrollbar { width: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #f9a8d4; border-radius: 999px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
+    .option-card { transition: all .18s ease; }
+    .option-card:hover { transform: translateY(-1px); }
+    .step-panel { min-height: 520px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="flex w-full h-screen bg-slate-50 overflow-hidden"></div>
+
+  <script>
+    const initialFormData = {
+      name: '',
+      targetWeight: '',
+      maritalStatus: '',
+      dietReason: '',
+      recentDietHistory: '',
+      obesityTxHistory: '',
+      medSideEffects: '',
+      caffeineSymptoms: [],
+      coffeeAmount: '',
+      immunity: '',
+      familyHistory: [],
+      familyTime: '',
+      mainCompanion: '',
+      livingAlone: false,
+      stressLevel: '',
+      personality: '',
+      socialStyle: '',
+      hobby: '',
+      screenTime: '',
+      workStyle: [],
+      eatingHabits: [],
+      foodPrefs: [],
+      appetitePattern: [],
+      alcoholFreq: '',
+      alcoholAmount: '',
+      smoking: '',
+      sleepHabits: [],
+      wakeUpFreq: '',
+      sleepTime: '',
+      wakeTime: '',
+      nap: false,
+      sexLife: '',
+      history3Years: '',
+      geneticDisease: '',
+      allergy: '',
+      sysLiver: [],
+      sysHeart: [],
+      sysSpleen: [],
+      sysLung: [],
+      sysKidney: [],
+      isFemale: false,
+      periodDate: '',
+      periodCycle: '',
+      periodFlow: '',
+      periodPain: '',
+      periodClots: '',
+      pmsBreast: ''
+    };
+
+    let step = 1;
+    const totalSteps = 9;
+    let formData = JSON.parse(JSON.stringify(initialFormData));
+    let copied = false;
+    let showResetConfirm = false;
+    let chartData = [];
+
+    const app = document.getElementById('app');
+
+    function normalize(val) {
+      return Math.min(100, Math.max(20, val));
+    }
+
+    function calculateDiagnosis() {
+      const f = formData;
+      const scoreQiDef = 20 + ((f.sysLiver.includes('쉽게 피로함') ? 20 : 0) + (f.sysSpleen.includes('입맛 없음') || f.sysSpleen.includes('잘 체함') ? 20 : 0) + (f.sysLung.includes('잦은 감기') ? 20 : 0) + (f.sysHeart.includes('안색 창백') ? 20 : 0));
+      const scoreQiStag = 20 + ((f.stressLevel === '심함' || f.stressLevel === '매우 심함' ? 30 : 0) + (f.sysLiver.includes('짜증/화가 많음') ? 30 : 0) + (f.pmsBreast === '심함' ? 20 : 0));
+      const scoreQiCounter = 20 + ((f.sysSpleen.includes('멀미') ? 30 : 0) + (f.sysHeart.includes('가슴 두근거림') ? 20 : 0) + (f.sysHeart.includes('잘 놀람') ? 20 : 0));
+      const scoreBloodDef = 20 + ((f.sysLiver.includes('어지럼/두통') ? 20 : 0) + (f.sysLiver.includes('눈 침침함') ? 20 : 0) + (f.sysHeart.includes('손발 냉증') ? 20 : 0) + (f.periodFlow === '적음' ? 20 : 0));
+      const scoreBloodStasis = 20 + ((f.sysLiver.includes('근육통') ? 20 : 0) + (f.sysKidney.includes('다크서클') ? 20 : 0) + (f.periodClots === '많음' ? 30 : (f.periodClots === '약간' ? 10 : 0)) + (f.periodPain === '심함' ? 20 : 0));
+      const scoreFluid = 20 + ((f.sysKidney.includes('부종') ? 30 : 0) + (f.sysLung.includes('기침/가래') ? 20 : 0) + (f.sysSpleen.includes('복통/설사') ? 20 : 0));
+      const scoreYinDef = 20 + ((f.sysLung.includes('피부 건조') ? 20 : 0) + (f.sysKidney.includes('탈모/모발 약함') ? 20 : 0));
+
+      chartData = [
+        { subject: '기허(氣虛)', A: normalize(scoreQiDef) },
+        { subject: '기울(氣鬱)', A: normalize(scoreQiStag) },
+        { subject: '기역(氣逆)', A: normalize(scoreQiCounter) },
+        { subject: '혈허(血虛)', A: normalize(scoreBloodDef) },
+        { subject: '어혈(瘀血)', A: normalize(scoreBloodStasis) },
+        { subject: '수체(水滯)', A: normalize(scoreFluid) },
+        { subject: '음허(陰虛)', A: normalize(scoreYinDef) }
+      ];
+    }
+
+    function getActiveGroup() {
+      if (step <= 3) return 1;
+      if (step <= 6) return 2;
+      if (step <= 8) return 3;
+      return 4;
+    }
+
+    function formatList(list) {
+      return list && list.length > 0 ? list.join(', ') : '-';
+    }
+
+    function generateSummary() {
+      const f = formData;
+      let summary = `[해온 다이어트 H-SCORE 결과]\n이름: ${f.name} (${new Date().toLocaleDateString()})\n\n■ 1. 기본정보\n희망체중: ${f.targetWeight || '-'}kg / 결혼: ${f.maritalStatus || '-'}\n이유: ${f.dietReason || '-'}\n최근시도: ${f.recentDietHistory || '-'}\n\n■ 2. 신체반응\n카페인: ${formatList(f.caffeineSymptoms)} (${f.coffeeAmount || '-'}잔)\n가족력: ${formatList(f.familyHistory)}\n\n■ 3. 습관\n식사: ${formatList(f.eatingHabits)}\n선호: ${formatList(f.foodPrefs)}\n식욕패턴: ${formatList(f.appetitePattern)}\n취침: ${f.sleepTime || '-'} ~ 기상: ${f.wakeTime || '-'}\n\n■ 4. 변증 증상\n[간] ${formatList(f.sysLiver)}\n[심] ${formatList(f.sysHeart)}\n[비] ${formatList(f.sysSpleen)}\n[폐] ${formatList(f.sysLung)}\n[신] ${formatList(f.sysKidney)}`;
+      if (f.isFemale) summary += `\n\n■ 여성건강\n주기: ${f.periodCycle || '-'} / 통증: ${f.periodPain || '-'} / 혈괴: ${f.periodClots || '-'}`;
+      return summary;
+    }
+
+    function nextStep() {
+      if (step < totalSteps) {
+        step += 1;
+        if (step === 9) calculateDiagnosis();
+        render();
+      }
+    }
+
+    function prevStep() {
+      if (step > 1) {
+        step -= 1;
+        render();
+      }
+    }
+
+    function executeReset() {
+      formData = JSON.parse(JSON.stringify(initialFormData));
+      step = 1;
+      copied = false;
+      showResetConfirm = false;
+      chartData = [];
+      render();
+    }
+
+    function setValue(name, value) {
+      formData[name] = value;
+      syncControls();
+      refreshDerivedUI();
+    }
+
+    function toggleCheckbox(category, value) {
+      const list = formData[category] || [];
+      if (list.includes(value)) {
+        formData[category] = list.filter(item => item !== value);
+      } else {
+        formData[category] = [...list, value];
+      }
+      syncControls();
+      refreshDerivedUI();
+    }
+
+    function downloadImage() {
+      const el = document.getElementById('resultCapture');
+      if (!el || !window.html2canvas) return;
+      html2canvas(el, {
+        scale: 2,
+        backgroundColor: '#ffffff',
+        logging: false,
+        useCORS: true,
+        windowWidth: 1200
+      }).then(canvas => {
+        const image = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.href = image;
+        link.download = `H-SCORE_결과_${formData.name || 'result'}.png`;
+        link.click();
+      }).catch(err => console.error(err));
+    }
+
+    function copyToClipboard() {
+      const text = generateSummary();
+      navigator.clipboard.writeText(text).then(() => {
+        copied = true;
+        refreshResultButtons();
+        setTimeout(() => {
+          copied = false;
+          refreshResultButtons();
+        }, 3000);
+      });
+    }
+
+    function radioGroup(items, category, name) {
+      return `
+        <div class="flex flex-wrap gap-2">
+          ${items.map(item => `
+            <label class="radio-label flex-1 min-w-[80px] text-center p-3 rounded-xl border-2 cursor-pointer transition-all font-bold text-sm ${formData[category] === item ? 'bg-pink-500 text-white border-pink-500' : 'bg-white text-slate-400 border-slate-100 hover:border-pink-200'}" data-category="${category}" data-value="${item}">
+              <input type="radio" name="${name}" class="hidden js-radio" data-category="${category}" value="${item}" ${formData[category] === item ? 'checked' : ''} />
+              ${item}
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkboxGroup(items, category, cols = 1) {
+      const colsClass = cols === 3 ? 'grid-cols-3' : cols === 2 ? 'grid-cols-2' : 'grid-cols-1';
+      return `
+        <div class="grid ${colsClass} gap-2">
+          ${items.map(item => `
+            <label class="check-label option-card flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${formData[category]?.includes(item) ? 'bg-pink-50 border-pink-500 shadow-sm' : 'bg-white border-slate-100 hover:bg-pink-50/20'}" data-category="${category}" data-value="${item}">
+              <input type="checkbox" class="hidden js-check" data-category="${category}" value="${item}" ${formData[category]?.includes(item) ? 'checked' : ''} />
+              <div class="check-mark mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${formData[category]?.includes(item) ? 'bg-pink-500 border-pink-500' : 'border-slate-300'}">
+                ${formData[category]?.includes(item) ? '<span class="text-white text-[10px]">✓</span>' : ''}
+              </div>
+              <span class="check-text text-sm font-bold ${formData[category]?.includes(item) ? 'text-pink-900' : 'text-slate-600'}">${item}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function diagnosisRadarChart(data) {
+      const size = 300;
+      const center = size / 2;
+      const radius = 100;
+      const angleSlice = (Math.PI * 2) / data.length;
+      const getCoords = (v, i) => {
+        const a = i * angleSlice - Math.PI / 2;
+        const r = (v / 100) * radius;
+        return { x: center + r * Math.cos(a), y: center + r * Math.sin(a) };
+      };
+      const points = data.map((d, i) => {
+        const c = getCoords(d.A, i);
+        return `${c.x},${c.y}`;
+      }).join(' ');
+
+      return `
+        <svg width="300" height="300" viewBox="0 0 300 300">
+          ${[0.2, 0.4, 0.6, 0.8, 1].map((l) => `
+            <polygon points="${data.map((_, idx) => {
+              const c = getCoords(l * 100, idx);
+              return `${c.x},${c.y}`;
+            }).join(' ')}" fill="none" stroke="#f1f5f9" stroke-width="1" />
+          `).join('')}
+          ${data.map((_, i) => {
+            const c = getCoords(100, i);
+            return `<line x1="${center}" y1="${center}" x2="${c.x}" y2="${c.y}" stroke="#f1f5f9" stroke-width="1" />`;
+          }).join('')}
+          <polygon points="${points}" fill="rgba(236,72,153,0.3)" stroke="#ec4899" stroke-width="2" />
+          ${data.map((d, i) => {
+            const a = i * angleSlice - Math.PI / 2;
+            const lr = radius + 25;
+            const x = center + lr * Math.cos(a);
+            const y = center + lr * Math.sin(a);
+            return `
+              <g>
+                <text x="${x}" y="${y}" text-anchor="middle" font-size="11" font-weight="700" fill="#64748b">${d.subject}</text>
+                <text x="${x}" y="${y + 12}" text-anchor="middle" font-size="9" font-weight="700" fill="#ec4899">${d.A}</text>
+              </g>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function stepContent() {
+      if (step === 1) {
+        return `
+          <div class="animate-fade-in flex flex-col items-center text-center py-10 step-panel">
+            <div class="w-20 h-20 bg-pink-50 text-pink-500 rounded-3xl flex items-center justify-center mb-8 shadow-xl rotate-3 ring-4 ring-pink-100 text-3xl">✦</div>
+            <h2 class="text-4xl font-black text-slate-800 mb-6">건강한 다이어트 <br/><span class="text-pink-500">해온</span>이 함께합니다.</h2>
+            <div class="bg-slate-50 p-8 rounded-3xl border border-slate-100 text-left mb-10 w-full">
+              <p class="font-bold text-slate-700 mb-2">체계적인 다이어트의 시작, H-SCORE</p>
+              <p class="text-slate-500 text-sm leading-relaxed">전문의, 교수가 함께 만들었습니다.<br/>본 설문은 체질을 분석하여 최적의 감량 솔루션을 제공하기 위한 핵심 과정입니다.</p>
+              <div class="mt-8">
+                <label class="text-xs font-black text-slate-400 uppercase ml-1">성함을 입력해주세요</label>
+                <input type="text" data-model="name" value="${escapeHtml(formData.name)}" class="js-model-input w-full mt-2 p-4 border-2 border-slate-200 rounded-2xl bg-white focus:border-pink-500 outline-none font-bold text-xl" placeholder="성함" />
+              </div>
+            </div>
+            <button id="startBtn" onclick="if(formData.name.trim()) nextStep()" ${!formData.name.trim() ? 'disabled' : ''} class="px-12 py-4 bg-pink-500 text-white rounded-2xl font-bold text-xl hover:bg-pink-600 shadow-xl shadow-pink-100 transform hover:-translate-y-1 transition-all disabled:bg-slate-200">시작하기</button>
+          </div>
+        `;
+      }
+
+      if (step === 2) {
+        return `
+          <div class="animate-fade-in space-y-8 step-panel">
+            <div class="flex items-center gap-3"><h3 class="text-2xl font-black text-slate-800">다이어트 목표</h3></div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="bg-white p-6 rounded-2xl border-2 border-slate-100">
+                <label class="text-xs font-bold text-slate-400 block mb-2">희망 체중</label>
+                <div class="flex items-center gap-2">
+                  <input type="number" data-model="targetWeight" value="${escapeHtml(formData.targetWeight)}" class="js-model-input w-full text-3xl font-black text-pink-500 border-b-2 border-slate-100 focus:border-pink-500 outline-none py-1" placeholder="00" />
+                  <span class="font-bold text-slate-300">kg</span>
+                </div>
+              </div>
+              <div class="bg-white p-6 rounded-2xl border-2 border-slate-100">
+                <label class="text-xs font-bold text-slate-400 block mb-2">결혼 유무</label>
+                ${radioGroup(['미혼', '기혼'], 'maritalStatus', 'maritalStatus')}
+              </div>
+            </div>
+            <div class="space-y-4">
+              <label class="font-bold text-slate-700 block">다이어트를 꼭 해야 하는 이유</label>
+              <textarea data-model="dietReason" class="js-model-input w-full h-32 p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:bg-white focus:border-pink-500 outline-none transition-all" placeholder="예: 건강 회복, 결혼 준비 등">${escapeHtml(formData.dietReason)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step === 3) {
+        return `
+          <div class="animate-fade-in space-y-8 step-panel">
+            <div class="flex items-center gap-3"><h3 class="text-2xl font-black text-slate-800">민감도 및 병력</h3></div>
+            <div class="bg-pink-50 p-6 rounded-3xl border border-pink-100">
+              <h4 class="font-bold text-pink-700 mb-4">카페인 반응 (커피/녹차)</h4>
+              ${checkboxGroup(['어지러움', '불면', '두통', '손떨림', '가슴 두근거림'], 'caffeineSymptoms', 3)}
+            </div>
+            <div class="grid grid-cols-2 gap-6">
+              <div class="col-span-2">
+                <label class="text-sm font-bold text-slate-700 mb-2 block">비만 치료 경험</label>
+                ${radioGroup(['없음', '양약', '한약', '시술'], 'obesityTxHistory', 'tx')}
+              </div>
+              <div class="col-span-2">
+                <label class="text-sm font-bold text-slate-700 mb-2 block">가족력/질환</label>
+                ${checkboxGroup(['고혈압', '당뇨', '고지혈증', '신장질환', '지방간'], 'familyHistory', 3)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step === 4) {
+        return `
+          <div class="animate-fade-in space-y-6 step-panel">
+            <div class="flex items-center gap-3 mb-4"><h3 class="text-2xl font-black text-slate-800">생활 및 스트레스</h3></div>
+            ${radioGroup(['낮음', '보통', '심함', '매우 심함'], 'stressLevel', 'stress')}
+            ${checkboxGroup(['출퇴근 자유', '야근 잦음', '회식 잦음', '활동량 적음'], 'workStyle', 2)}
+          </div>
+        `;
+      }
+
+      if (step === 5) {
+        return `
+          <div class="animate-fade-in space-y-6 step-panel">
+            <div class="flex items-center gap-3 mb-4"><h3 class="text-2xl font-black text-slate-800">식습관 분석</h3></div>
+            ${checkboxGroup(['식사 즐거움', '입이 짧음', '편식 심함', '과식/폭식', '아침 거름', '야식 즐김'], 'eatingHabits', 2)}
+            <div class="mt-6">
+              <p class="font-bold mb-3 text-slate-700">식욕 패턴</p>
+              ${checkboxGroup(['배 불러도 먹음', '배 고플 때만 먹음', '스트레스로 먹음'], 'appetitePattern', 3)}
+            </div>
+          </div>
+        `;
+      }
+
+      if (step === 6) {
+        return `
+          <div class="animate-fade-in space-y-6 step-panel">
+            <div class="flex items-center gap-3 mb-4"><h3 class="text-2xl font-black text-slate-800">수면 상태</h3></div>
+            <div class="flex gap-4 mb-4">
+              <div class="flex-1">
+                <label class="text-xs font-bold text-slate-400">취침</label>
+                <input type="text" data-model="sleepTime" value="${escapeHtml(formData.sleepTime)}" class="js-model-input w-full p-3 border-b-2 border-slate-100 focus:border-pink-500 outline-none font-bold" placeholder="23:00" />
+              </div>
+              <div class="flex-1">
+                <label class="text-xs font-bold text-slate-400">기상</label>
+                <input type="text" data-model="wakeTime" value="${escapeHtml(formData.wakeTime)}" class="js-model-input w-full p-3 border-b-2 border-slate-100 focus:border-pink-500 outline-none font-bold" placeholder="07:00" />
+              </div>
+            </div>
+            ${checkboxGroup(['혼자 잠', '함께 잠', '코골이', '꿈이 많음'], 'sleepHabits', 2)}
+          </div>
+        `;
+      }
+
+      if (step === 7) {
+        return `
+          <div class="animate-fade-in space-y-6 step-panel">
+            <div class="flex items-center gap-3 mb-4"><h3 class="text-2xl font-black text-slate-800">장부 체크 (1)</h3></div>
+            <div class="grid grid-cols-1 gap-6">
+              <div class="p-5 border-l-4 border-green-500 bg-white shadow-sm rounded-r-2xl">
+                <h4 class="font-bold text-green-700 mb-3">간(Liver) / 피로</h4>
+                ${checkboxGroup(['쉽게 피로함', '어지럼/두통', '짜증/화가 많음', '근육통', '눈 침침함'], 'sysLiver', 2)}
+              </div>
+              <div class="p-5 border-l-4 border-red-500 bg-white shadow-sm rounded-r-2xl">
+                <h4 class="font-bold text-red-700 mb-3">심(Heart) / 정신</h4>
+                ${checkboxGroup(['안색 창백', '가슴 두근거림', '잘 놀람', '자주 깸', '손발 냉증'], 'sysHeart', 2)}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step === 8) {
+        return `
+          <div class="animate-fade-in space-y-6 step-panel">
+            <div class="flex items-center gap-3 mb-4"><h3 class="text-2xl font-black text-slate-800">장부 체크 (2)</h3></div>
+            <div class="grid grid-cols-1 gap-4">
+              <div class="p-4 border-t-4 border-yellow-400 bg-white shadow-sm rounded-b-2xl">
+                <h4 class="font-bold text-yellow-700 mb-2 text-sm">비(소화)</h4>
+                ${checkboxGroup(['입맛 없음', '건망증', '멀미', '복통/설사', '잘 체함'], 'sysSpleen', 3)}
+              </div>
+              <div class="p-4 border-t-4 border-slate-400 bg-white shadow-sm rounded-b-2xl">
+                <h4 class="font-bold text-slate-700 mb-2 text-sm">폐(호흡)</h4>
+                ${checkboxGroup(['잦은 감기', '기침/가래', '비염/천식', '피부 건조'], 'sysLung', 3)}
+              </div>
+              <div class="p-4 border-t-4 border-blue-400 bg-white shadow-sm rounded-b-2xl">
+                <h4 class="font-bold text-blue-700 mb-2 text-sm">신(비뇨)</h4>
+                ${checkboxGroup(['부종', '다크서클', '소변 이상', '탈모/모발 약함'], 'sysKidney', 3)}
+              </div>
+            </div>
+            <div class="mt-6 p-5 bg-pink-50 rounded-2xl border border-pink-100">
+              <div class="flex items-center justify-between mb-4">
+                <div class="font-bold text-pink-700">여성 건강 (해당자만)</div>
+                <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-1.5 rounded-lg shadow-sm border border-pink-200">
+                  <input type="checkbox" id="femaleCheck" ${formData.isFemale ? 'checked' : ''} class="w-4 h-4 text-pink-500 rounded" />
+                  <span class="text-xs font-bold text-pink-600">여성 체크</span>
+                </label>
+              </div>
+              <div id="femaleFields" class="${formData.isFemale ? '' : 'hidden'}">
+                <div class="animate-fade-in grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 pt-4 border-t border-pink-100">
+                  <div>
+                    <p class="text-xs font-bold text-pink-400 mb-1.5">월경 주기</p>
+                    <input type="text" data-model="periodCycle" value="${escapeHtml(formData.periodCycle)}" class="js-model-input w-full p-2 border-b-2 border-pink-200 focus:border-pink-500 outline-none font-bold text-pink-900" placeholder="예) 28일" />
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-pink-400 mb-1.5">월경량</p>
+                    ${radioGroup(['적음', '보통', '많음'], 'periodFlow', 'periodFlow')}
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-pink-400 mb-1.5">월경통</p>
+                    ${radioGroup(['없음', '약간', '심함'], 'periodPain', 'periodPain')}
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-pink-400 mb-1.5">혈괴(덩어리)</p>
+                    ${radioGroup(['없음', '약간', '많음'], 'periodClots', 'periodClots')}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (step === 9) {
+        return `
+          <div class="animate-fade-in-up step-panel">
+            <div id="resultCapture" class="bg-white p-10 rounded-[2.5rem] shadow-2xl border border-slate-50 mb-8 min-w-[800px]">
+              <div class="flex items-center justify-between mb-10 border-b border-slate-50 pb-6">
+                <div class="flex items-center gap-4">
+                  <div class="w-14 h-14 bg-pink-500 rounded-2xl flex items-center justify-center shadow-lg rotate-3 text-white text-2xl">⚖</div>
+                  <div>
+                    <h2 class="text-3xl font-black text-slate-900 tracking-tight">H-SCORE ANALYSIS</h2>
+                    <p class="text-sm text-pink-500 font-black mt-1">HAEON DIET CLINIC DIAGNOSIS</p>
+                  </div>
+                </div>
+                <div class="text-right">
+                  <p class="text-2xl font-black text-slate-800">${escapeHtml(formData.name)}님</p>
+                  <p class="text-sm text-slate-400 font-bold">${new Date().toLocaleDateString()} 검사</p>
+                </div>
+              </div>
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="flex flex-col items-center">
+                  <div class="w-full flex justify-center mb-6">${diagnosisRadarChart(chartData)}</div>
+                  <div class="bg-pink-50 p-6 rounded-3xl border border-pink-100 w-full">
+                    <h3 class="text-base font-black text-pink-800 mb-3">기혈수(氣血水) 변증 분석</h3>
+                    <p class="text-xs text-pink-900/70 leading-relaxed font-bold">
+                      그래프가 바깥으로 확장될수록 해당 체질적 경향성이 높음을 시사합니다.<br/>
+                      해온한의원은 본 진단 데이터를 바탕으로 1:1 맞춤 감량 처방을 제안드립니다.
+                    </p>
+                  </div>
+                </div>
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 h-fit">
+                  <h3 class="font-black text-slate-800 mb-6 border-b border-slate-200 pb-3">문진 요약 데이터</h3>
+                  <div id="summaryText" class="text-[13px] text-slate-600 leading-relaxed font-bold whitespace-pre-wrap">${escapeHtml(generateSummary())}</div>
+                </div>
+              </div>
+              <div class="mt-12 pt-6 border-t border-slate-50 text-center">
+                <p class="text-slate-300 font-black text-sm tracking-widest">HAEON CLINIC OFFICIAL H-SCORE REPORT</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-5">
+              <div class="flex gap-4 w-full max-w-lg">
+                <button onclick="downloadImage()" class="flex-1 flex items-center justify-center gap-3 px-8 py-4 bg-slate-900 text-white rounded-2xl font-bold text-lg hover:bg-slate-800 shadow-xl transition-all transform hover:-translate-y-1">결과 이미지 저장</button>
+                <button id="copyBtn" onclick="copyToClipboard()" class="flex-1 flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-xl ${copied ? 'bg-green-500 text-white' : 'bg-pink-500 text-white hover:bg-pink-600 shadow-pink-100'}">${copied ? '복사 완료' : '결과 복제'}</button>
+              </div>
+              <button onclick="showResetConfirm = true; render();" class="text-slate-300 hover:text-slate-500 text-sm font-bold flex items-center gap-1">새로 작성하기</button>
+              ${showResetConfirm ? `
+                <div class="mt-4 p-4 bg-red-50 rounded-2xl border border-red-100 text-center animate-fade-in">
+                  <p class="text-red-600 font-bold text-sm mb-3">모든 데이터가 초기화됩니다. 정말인가요?</p>
+                  <div class="flex gap-2 justify-center">
+                    <button onclick="executeReset()" class="px-4 py-2 bg-red-500 text-white rounded-xl font-bold text-xs">초기화</button>
+                    <button onclick="showResetConfirm = false; render();" class="px-4 py-2 bg-slate-200 text-slate-600 rounded-xl font-bold text-xs">취소</button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    function shellHtml() {
+      const progress = (step / totalSteps) * 100;
+      return `
+        <div class="w-[260px] bg-pink-500 text-white flex flex-col p-6 shrink-0 shadow-2xl relative">
+          <div class="mb-8 flex items-center gap-2">
+            <div class="w-8 h-8 p-1.5 bg-white text-pink-500 rounded-lg shadow-md flex items-center justify-center">⚖</div>
+            <span class="font-extrabold text-lg">해온 다이어트</span>
+          </div>
+          <h1 class="text-2xl font-black leading-tight mb-8">H-SCORE<br/><span class="text-pink-200">다이어트 문진</span></h1>
+          <div class="space-y-3">
+            ${['기본 정보', '생활 습관', '오장육부', '분석 결과'].map((l, i) => `
+              <div class="p-4 rounded-xl border-2 transition-all ${getActiveGroup() === i + 1 ? 'bg-white text-pink-600 border-white shadow-lg' : 'border-pink-400/30 text-pink-100 opacity-60'}">
+                <span class="font-bold text-sm">${l}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex-1 flex flex-col relative bg-white">
+          <div class="h-1.5 bg-slate-100 w-full"><div class="h-full bg-pink-500 transition-all duration-500" style="width:${progress}%"></div></div>
+          <div class="flex-1 overflow-y-auto p-12 custom-scrollbar">
+            <div class="max-w-4xl mx-auto w-full" id="stepContainer">
+              ${stepContent()}
+            </div>
+          </div>
+          ${step < totalSteps && step > 1 ? `
+            <div class="h-[90px] border-t border-slate-50 bg-white/80 backdrop-blur-md px-12 flex justify-between items-center shrink-0">
+              <button onclick="prevStep()" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-slate-400 hover:text-slate-800 hover:bg-slate-50 transition-all">이전</button>
+              <button onclick="nextStep()" class="flex items-center gap-3 px-10 py-4 bg-pink-500 text-white rounded-2xl font-black text-lg hover:bg-pink-600 shadow-lg shadow-pink-100 transform hover:-translate-y-1 transition-all">
+                ${step === totalSteps - 1 ? '결과 확인하기' : '다음 단계'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render() {
+      app.innerHTML = shellHtml();
+      bindDynamicEvents();
+    }
+
+    function bindDynamicEvents() {
+      document.querySelectorAll('.js-model-input').forEach(el => {
+        el.addEventListener('input', (e) => {
+          const key = e.target.dataset.model;
+          formData[key] = e.target.value;
+          refreshDerivedUI();
+        });
+      });
+
+      document.querySelectorAll('.js-radio').forEach(el => {
+        el.addEventListener('change', (e) => {
+          formData[e.target.dataset.category] = e.target.value;
+          syncControls();
+          refreshDerivedUI();
+        });
+      });
+
+      document.querySelectorAll('.js-check').forEach(el => {
+        el.addEventListener('change', (e) => {
+          const category = e.target.dataset.category;
+          const value = e.target.value;
+          const list = formData[category] || [];
+          if (e.target.checked) {
+            if (!list.includes(value)) formData[category] = [...list, value];
+          } else {
+            formData[category] = list.filter(item => item !== value);
+          }
+          syncControls();
+          refreshDerivedUI();
+        });
+      });
+
+      const femaleCheck = document.getElementById('femaleCheck');
+      if (femaleCheck) {
+        femaleCheck.addEventListener('change', (e) => {
+          formData.isFemale = e.target.checked;
+          const femaleFields = document.getElementById('femaleFields');
+          if (femaleFields) {
+            femaleFields.classList.toggle('hidden', !formData.isFemale);
+            if (formData.isFemale) render();
+          }
+        });
+      }
+    }
+
+    function syncControls() {
+      document.querySelectorAll('.js-model-input').forEach(el => {
+        const key = el.dataset.model;
+        if (el.value !== String(formData[key] ?? '')) {
+          el.value = formData[key] ?? '';
+        }
+      });
+
+      document.querySelectorAll('.js-radio').forEach(input => {
+        const category = input.dataset.category;
+        const checked = formData[category] === input.value;
+        input.checked = checked;
+        const label = input.closest('.radio-label');
+        if (label) {
+          label.className = `radio-label flex-1 min-w-[80px] text-center p-3 rounded-xl border-2 cursor-pointer transition-all font-bold text-sm ${checked ? 'bg-pink-500 text-white border-pink-500' : 'bg-white text-slate-400 border-slate-100 hover:border-pink-200'}`;
+        }
+      });
+
+      document.querySelectorAll('.js-check').forEach(input => {
+        const category = input.dataset.category;
+        const checked = (formData[category] || []).includes(input.value);
+        input.checked = checked;
+        const label = input.closest('.check-label');
+        if (label) {
+          label.className = `check-label option-card flex items-start gap-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${checked ? 'bg-pink-50 border-pink-500 shadow-sm' : 'bg-white border-slate-100 hover:bg-pink-50/20'}`;
+          const mark = label.querySelector('.check-mark');
+          const text = label.querySelector('.check-text');
+          if (mark) {
+            mark.className = `check-mark mt-0.5 w-5 h-5 rounded-full border-2 flex items-center justify-center ${checked ? 'bg-pink-500 border-pink-500' : 'border-slate-300'}`;
+            mark.innerHTML = checked ? '<span class="text-white text-[10px]">✓</span>' : '';
+          }
+          if (text) {
+            text.className = `check-text text-sm font-bold ${checked ? 'text-pink-900' : 'text-slate-600'}`;
+          }
+        }
+      });
+    }
+
+    function refreshDerivedUI() {
+      const startBtn = document.getElementById('startBtn');
+      if (startBtn) startBtn.disabled = !formData.name.trim();
+      const summaryText = document.getElementById('summaryText');
+      if (summaryText) summaryText.textContent = generateSummary();
+    }
+
+    function refreshResultButtons() {
+      const copyBtn = document.getElementById('copyBtn');
+      if (!copyBtn) return;
+      copyBtn.textContent = copied ? '복사 완료' : '결과 복제';
+      copyBtn.className = `flex-1 flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-xl ${copied ? 'bg-green-500 text-white' : 'bg-pink-500 text-white hover:bg-pink-600 shadow-pink-100'}`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    window.nextStep = nextStep;
+    window.prevStep = prevStep;
+    window.downloadImage = downloadImage;
+    window.copyToClipboard = copyToClipboard;
+    window.executeReset = executeReset;
+    window.formData = formData;
+
+    render();
+  </script>
+</body>
+</html>

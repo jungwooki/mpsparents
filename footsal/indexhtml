@@ -1,0 +1,2337 @@
+.gitignore
+Copynode_modules
+dist
+.env
+package.json
+Copy{
+  "name": "futsal-ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^11.0.0",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^2.5.1",
+    "lucide-react": "^0.468.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.2.1",
+    "autoprefixer": "^10.4.19",
+    "postcss": "^8.4.38",
+    "tailwindcss": "^3.4.3",
+    "typescript": "^5.2.2",
+    "vite": "^5.2.0"
+  }
+}
+Copy
+index.html
+Copy<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>풋살AI 자가진단 솔루션</title>
+    <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+tailwind.config.js
+Copy/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        fitness: {
+          green: '#b6ff00',
+          dark: '#050505',
+          card: '#111111',
+          line: '#262626'
+        },
+        gold: {
+          light: '#f8e7b0',
+          DEFAULT: '#c79b3b',
+          dark: '#8a6117'
+        }
+      },
+      fontFamily: {
+        sans: [
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Pretendard',
+          'Apple SD Gothic Neo',
+          'Segoe UI',
+          'sans-serif'
+        ]
+      },
+      boxShadow: {
+        neon: '0 0 30px rgba(182, 255, 0, 0.35)'
+      }
+    }
+  },
+  plugins: []
+};
+Copy
+postcss.config.js
+Copyexport default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {}
+  }
+};
+vite.config.ts
+Copyimport { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+
+export default defineConfig({
+  plugins: [react()]
+});
+src/main.tsx
+Copyimport React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+src/index.css
+Copy@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #050505;
+  color: #f5f5f5;
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Pretendard',
+    'Apple SD Gothic Neo',
+    'Segoe UI',
+    sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
+
+  html,
+  body {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  #print-area,
+  #print-area * {
+    visibility: visible !important;
+  }
+
+  #print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+Copy
+src/types/index.ts
+Copyexport type YesNo = '' | '예' | '아니오';
+
+export type PhotoKey = 'photoClose' | 'photoSide' | 'photoFloor';
+
+export interface PhotoInfo {
+  name: string;
+  size: number;
+  type: string;
+  dataUrl: string;
+  uploadedAt: string;
+}
+
+export interface FormData {
+  futsalCenterName: string;
+  courtName: string;
+  ownerName: string;
+  address: string;
+  addressDetail: string;
+  website: string;
+  email: string;
+  phone: string;
+  mobile: string;
+  openedAt: string;
+  parkingSpaces: string;
+  publicTransportMinutes: string;
+
+  fieldLength: string;
+  fieldWidth: string;
+  baseConstruction: string;
+  turfType: string;
+  turfManufacturer: string;
+  turfModel: string;
+  pileLength: string;
+  shockPad: YesNo;
+  infillMaterials: string[];
+  wearScore: string;
+  turfFlatness: string;
+  lineDistance: string;
+  lastRepairDate: string;
+
+  lighting: YesNo;
+  illuminationLux: string;
+  fence: YesNo;
+  fenceHeight: string;
+  goalSizeOk: YesNo;
+  goalFixed: YesNo;
+  goalPadding: YesNo;
+  fireAndFirstAid: YesNo;
+  aed: YesNo;
+  liabilityInsurance: YesNo;
+  safetyManager: YesNo;
+
+  residentStaff: YesNo;
+  dailyUsageHours: string;
+  convenienceFacilities: string[];
+  hourlyFee: string;
+  reservationMethods: string[];
+
+  photoClose: PhotoInfo | null;
+  photoSide: PhotoInfo | null;
+  photoFloor: PhotoInfo | null;
+}
+
+export const createEmptyFormData = (): FormData => ({
+  futsalCenterName: '',
+  courtName: '',
+  ownerName: '',
+  address: '',
+  addressDetail: '',
+  website: '',
+  email: '',
+  phone: '',
+  mobile: '',
+  openedAt: '',
+  parkingSpaces: '',
+  publicTransportMinutes: '',
+
+  fieldLength: '',
+  fieldWidth: '',
+  baseConstruction: '',
+  turfType: '',
+  turfManufacturer: '',
+  turfModel: '',
+  pileLength: '',
+  shockPad: '',
+  infillMaterials: [],
+  wearScore: '',
+  turfFlatness: '',
+  lineDistance: '',
+  lastRepairDate: '',
+
+  lighting: '',
+  illuminationLux: '',
+  fence: '',
+  fenceHeight: '',
+  goalSizeOk: '',
+  goalFixed: '',
+  goalPadding: '',
+  fireAndFirstAid: '',
+  aed: '',
+  liabilityInsurance: '',
+  safetyManager: '',
+
+  residentStaff: '',
+  dailyUsageHours: '',
+  convenienceFacilities: [],
+  hourlyFee: '',
+  reservationMethods: [],
+
+  photoClose: null,
+  photoSide: null,
+  photoFloor: null
+});
+Copy
+src/utils/scoring.ts
+Copyimport type { FormData } from '../types';
+
+export type Grade = 'A+' | 'A' | 'B+' | 'B' | 'C+' | 'C' | 'D' | 'F';
+
+export interface CategoryScores {
+  basic: number;
+  facility: number;
+  safety: number;
+  service: number;
+  photo: number;
+}
+
+export interface RadarData {
+  subject: string;
+  score: number;
+  fullMark: number;
+}
+
+export interface ScoreResult {
+  total: number;
+  grade: Grade;
+  categoryScores: CategoryScores;
+  radarData: RadarData[];
+  feedback: string[];
+  certificateNo: string;
+  issuedAt: string;
+}
+
+const clamp = (value: number, min = 0, max = 100) => {
+  return Math.min(Math.max(value, min), max);
+};
+
+const num = (value: string) => {
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : 0;
+};
+
+const filled = (value: unknown) => {
+  if (Array.isArray(value)) return value.length > 0;
+  if (value === null || value === undefined) return false;
+  return String(value).trim().length > 0;
+};
+
+const avg = (items: number[]) => {
+  if (!items.length) return 0;
+  const sum = items.reduce((acc, item) => acc + clamp(item), 0);
+  return Math.round(sum / items.length);
+};
+
+const yesScore = (value: string) => (value === '예' ? 100 : 0);
+
+const getGrade = (score: number): Grade => {
+  if (score >= 95) return 'A+';
+  if (score >= 90) return 'A';
+  if (score >= 85) return 'B+';
+  if (score >= 80) return 'B';
+  if (score >= 70) return 'C+';
+  if (score >= 60) return 'C';
+  if (score >= 50) return 'D';
+  return 'F';
+};
+
+const getRepairScore = (dateValue: string) => {
+  if (!dateValue) return 0;
+
+  const timestamp = Date.parse(dateValue);
+  if (Number.isNaN(timestamp)) return 50;
+
+  const now = new Date().getTime();
+  const months = (now - timestamp) / 1000 / 60 / 60 / 24 / 30;
+
+  if (months <= 12) return 100;
+  if (months <= 24) return 85;
+  if (months <= 36) return 70;
+  return 55;
+};
+
+const makeCertificateNo = (data: FormData) => {
+  const raw = [
+    data.futsalCenterName,
+    data.courtName,
+    data.mobile,
+    data.address
+  ].join('|');
+
+  let hash = 0;
+
+  for (let i = 0; i < raw.length; i += 1) {
+    hash = (hash << 5) - hash + raw.charCodeAt(i);
+    hash |= 0;
+  }
+
+  const code = String(Math.abs(hash) % 1000000).padStart(6, '0');
+  return `KFG-AI-${new Date().getFullYear()}-${code}`;
+};
+
+export const calculateScore = (data: FormData): ScoreResult => {
+  const parking = num(data.parkingSpaces);
+  const publicTransport = num(data.publicTransportMinutes);
+
+  const basicScore = avg([
+    filled(data.futsalCenterName) ? 100 : 0,
+    filled(data.courtName) ? 100 : 0,
+    filled(data.ownerName) ? 100 : 0,
+    filled(data.address) ? 100 : 0,
+    filled(data.addressDetail) ? 100 : 0,
+    filled(data.phone) ? 100 : 0,
+    filled(data.mobile) ? 100 : 0,
+    filled(data.email) ? 100 : 0,
+    filled(data.website) ? 100 : 0,
+    filled(data.openedAt) ? 100 : 0,
+    parking >= 20 ? 100 : parking > 0 ? Math.round((parking / 20) * 100) : 0,
+    publicTransport > 0 && publicTransport <= 3
+      ? 100
+      : publicTransport > 3 && publicTransport <= 10
+        ? 70
+        : publicTransport > 10
+          ? 40
+          : 0
+  ]);
+
+  const fieldLength = num(data.fieldLength);
+  const fieldWidth = num(data.fieldWidth);
+  const pileLength = num(data.pileLength);
+  const wear = num(data.wearScore);
+  const lineDistance = num(data.lineDistance);
+
+  const dimensionScore =
+    fieldLength >= 40 && fieldWidth >= 20
+      ? 100
+      : fieldLength > 0 && fieldWidth > 0
+        ? clamp(Math.round(((fieldLength / 40 + fieldWidth / 20) / 2) * 100), 0, 90)
+        : 0;
+
+  const pileScore =
+    pileLength >= 35 && pileLength <= 60
+      ? 100
+      : pileLength > 0
+        ? 70
+        : 0;
+
+  const wearScore =
+    wear >= 8
+      ? 100
+      : wear >= 6
+        ? 80
+        : wear >= 4
+          ? 60
+          : wear > 0
+            ? 40
+            : 0;
+
+  const flatnessScore =
+    data.turfFlatness === '우수'
+      ? 100
+      : data.turfFlatness === '양호'
+        ? 90
+        : data.turfFlatness === '보통'
+          ? 70
+          : data.turfFlatness === '미흡'
+            ? 40
+            : 0;
+
+  const lineScore =
+    lineDistance >= 2
+      ? 100
+      : lineDistance > 0
+        ? 60
+        : 0;
+
+  const facilityScore = avg([
+    dimensionScore,
+    filled(data.baseConstruction) ? 100 : 0,
+    filled(data.turfType) ? 100 : 0,
+    filled(data.turfManufacturer) ? 100 : 0,
+    filled(data.turfModel) ? 100 : 0,
+    pileScore,
+    yesScore(data.shockPad),
+    data.infillMaterials.length > 0 ? 100 : 0,
+    wearScore,
+    flatnessScore,
+    lineScore,
+    getRepairScore(data.lastRepairDate)
+  ]);
+
+  const lux = num(data.illuminationLux);
+  const fenceHeight = num(data.fenceHeight);
+
+  const lightingScore =
+    data.lighting === '예'
+      ? lux >= 300
+        ? 100
+        : lux >= 200
+          ? 80
+          : lux > 0
+            ? 60
+            : 50
+      : 0;
+
+  const fenceScore =
+    data.fence === '예'
+      ? fenceHeight >= 4
+        ? 100
+        : fenceHeight >= 3
+          ? 80
+          : fenceHeight > 0
+            ? 60
+            : 50
+      : 0;
+
+  const safetyScore = avg([
+    lightingScore,
+    fenceScore,
+    yesScore(data.goalSizeOk),
+    yesScore(data.goalFixed),
+    yesScore(data.goalPadding),
+    yesScore(data.fireAndFirstAid),
+    yesScore(data.aed),
+    yesScore(data.liabilityInsurance),
+    yesScore(data.safetyManager)
+  ]);
+
+  const usageHours = num(data.dailyUsageHours);
+
+  const serviceScore = avg([
+    yesScore(data.residentStaff),
+    usageHours >= 4 ? 100 : usageHours > 0 ? 70 : 0,
+    data.convenienceFacilities.length > 0
+      ? clamp(Math.round((data.convenienceFacilities.length / 8) * 100))
+      : 0,
+    filled(data.hourlyFee) ? 100 : 0,
+    data.reservationMethods.length > 0
+      ? clamp(Math.round((data.reservationMethods.length / 5) * 100))
+      : 0
+  ]);
+
+  const photoCount = [data.photoClose, data.photoSide, data.photoFloor].filter(Boolean).length;
+  const photoUploadScore = Math.round((photoCount / 3) * 100);
+  const photoScore = Math.round(photoUploadScore * 0.7 + wearScore * 0.3);
+
+  const categoryScores: CategoryScores = {
+    basic: basicScore,
+    facility: facilityScore,
+    safety: safetyScore,
+    service: serviceScore,
+    photo: photoScore
+  };
+
+  const total = Math.round(
+    categoryScores.basic * 0.1 +
+      categoryScores.facility * 0.3 +
+      categoryScores.safety * 0.3 +
+      categoryScores.service * 0.1 +
+      categoryScores.photo * 0.2
+  );
+
+  const feedback: string[] = [];
+
+  if (fieldLength < 40 || fieldWidth < 20) {
+    feedback.push(
+      '경기장 규격은 권장 기준인 40m x 20m에 맞춰 확보하는 것이 인증 등급 향상에 중요합니다.'
+    );
+  }
+
+  if (data.shockPad !== '예') {
+    feedback.push(
+      '바닥충격패드는 선수 부상 방지와 시설 안전성 확보를 위해 설치를 권장합니다.'
+    );
+  }
+
+  if (wear < 7) {
+    feedback.push(
+      '인조잔디 마모도 점수가 낮은 편이므로 부분 보수 또는 잔디 교체 계획을 검토하는 것이 좋습니다.'
+    );
+  }
+
+  if (data.lighting !== '예' || lux < 300) {
+    feedback.push(
+      '야간 이용 품질과 안전사고 예방을 위해 조명 설치 및 평균 조도 300lux 이상 확보를 권장합니다.'
+    );
+  }
+
+  if (data.fence !== '예' || fenceHeight < 4) {
+    feedback.push(
+      '공 이탈과 외부 충돌 위험을 줄이기 위해 충분한 높이의 펜스 설치 상태를 점검해야 합니다.'
+    );
+  }
+
+  if (data.goalFixed !== '예' || data.goalPadding !== '예') {
+    feedback.push(
+      '골대 고정 상태와 골대 보호대는 안전 인증의 핵심 항목이므로 즉시 점검하는 것이 필요합니다.'
+    );
+  }
+
+  if (data.fireAndFirstAid !== '예' || data.aed !== '예') {
+    feedback.push(
+      '소방 장비, 구급함, AED 등 응급대응 장비는 이용자 안전을 위해 현장 배치를 권장합니다.'
+    );
+  }
+
+  if (data.liabilityInsurance !== '예') {
+    feedback.push(
+      '시설배상책임보험 가입 여부는 운영 안정성과 사고 대응 능력을 보여주는 주요 인증 요소입니다.'
+    );
+  }
+
+  if (data.residentStaff !== '예') {
+    feedback.push(
+      '상주 관리 인력 배치는 이용자 응대, 안전 점검, 긴급 상황 대응 측면에서 등급 개선에 도움이 됩니다.'
+    );
+  }
+
+  if (photoCount < 3) {
+    feedback.push(
+      '사진 업로드는 근접 사진, 측면 인조잔디 사진, 바닥 노면 사진 3장을 모두 제출해야 판독 신뢰도가 높아집니다.'
+    );
+  }
+
+  if (total >= 90) {
+    feedback.unshift(
+      '현재 시설은 예비 인증 기준에서 우수한 수준으로 평가되며, 정기 점검 체계를 유지하면 상위 등급 유지가 가능합니다.'
+    );
+  }
+
+  const defaultFeedback = [
+    '월 1회 이상 잔디 마모, 라인 상태, 평탄성, 골대 고정 상태를 기록하는 정기 점검표 운영을 권장합니다.',
+    '예약, 요금, 환불, 안전수칙을 온라인 채널에 명확히 안내하면 이용자 만족도와 서비스 평가가 개선됩니다.',
+    '시설 사진과 보수 이력을 주기적으로 보관하면 향후 정식 인증 심사에서 증빙 자료로 활용할 수 있습니다.'
+  ];
+
+  for (const item of defaultFeedback) {
+    if (feedback.length >= 3) break;
+    feedback.push(item);
+  }
+
+  return {
+    total,
+    grade: getGrade(total),
+    categoryScores,
+    radarData: [
+      { subject: '기본정보', score: categoryScores.basic, fullMark: 100 },
+      { subject: '경기장', score: categoryScores.facility, fullMark: 100 },
+      { subject: '안전', score: categoryScores.safety, fullMark: 100 },
+      { subject: '서비스', score: categoryScores.service, fullMark: 100 },
+      { subject: '마모도', score: categoryScores.photo, fullMark: 100 }
+    ],
+    feedback: feedback.slice(0, 6),
+    certificateNo: makeCertificateNo(data),
+    issuedAt: new Intl.DateTimeFormat('ko-KR', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    }).format(new Date())
+  };
+};
+Copy
+src/App.tsx
+Copyimport { useEffect, useState } from 'react';
+import SplashPage from './components/SplashPage';
+import BasicInfoForm from './components/BasicInfoForm';
+import FacilityForm from './components/FacilityForm';
+import SafetyForm from './components/SafetyForm';
+import ServiceForm from './components/ServiceForm';
+import PhotoUpload from './components/PhotoUpload';
+import ConfirmPage from './components/ConfirmPage';
+import ResultPage from './components/ResultPage';
+import type { FormData } from './types';
+import { createEmptyFormData } from './types';
+
+const DATA_STORAGE_KEY = 'futsal-ai-form-data';
+const STEP_STORAGE_KEY = 'futsal-ai-current-step';
+const START_STORAGE_KEY = 'futsal-ai-started';
+
+const steps = [
+  '기본정보',
+  '경기장시설',
+  '안전시설',
+  '서비스시설',
+  '사진업로드',
+  '최종확인',
+  '결과'
+];
+
+const loadInitialData = (): FormData => {
+  try {
+    const saved = localStorage.getItem(DATA_STORAGE_KEY);
+    if (!saved) return createEmptyFormData();
+
+    const parsed = JSON.parse(saved);
+
+    return {
+      ...createEmptyFormData(),
+      ...parsed,
+      infillMaterials: Array.isArray(parsed.infillMaterials) ? parsed.infillMaterials : [],
+      convenienceFacilities: Array.isArray(parsed.convenienceFacilities)
+        ? parsed.convenienceFacilities
+        : [],
+      reservationMethods: Array.isArray(parsed.reservationMethods)
+        ? parsed.reservationMethods
+        : []
+    };
+  } catch {
+    return createEmptyFormData();
+  }
+};
+
+function App() {
+  const [started, setStarted] = useState(() => {
+    return localStorage.getItem(START_STORAGE_KEY) === 'true';
+  });
+
+  const [step, setStep] = useState(() => {
+    const saved = Number(localStorage.getItem(STEP_STORAGE_KEY));
+    return Number.isFinite(saved) ? saved : 0;
+  });
+
+  const [data, setData] = useState<FormData>(() => loadInitialData());
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify(data));
+    } catch {
+      console.warn('localStorage 저장 공간이 부족합니다.');
+    }
+  }, [data]);
+
+  useEffect(() => {
+    localStorage.setItem(STEP_STORAGE_KEY, String(step));
+  }, [step]);
+
+  const scrollTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const next = () => {
+    setStep((prev) => Math.min(prev + 1, steps.length - 1));
+    scrollTop();
+  };
+
+  const prev = () => {
+    setStep((prev) => Math.max(prev - 1, 0));
+    scrollTop();
+  };
+
+  const reset = () => {
+    localStorage.removeItem(DATA_STORAGE_KEY);
+    localStorage.removeItem(STEP_STORAGE_KEY);
+    localStorage.removeItem(START_STORAGE_KEY);
+    setData(createEmptyFormData());
+    setStep(0);
+    setStarted(false);
+    scrollTop();
+  };
+
+  const start = () => {
+    localStorage.setItem(START_STORAGE_KEY, 'true');
+    setStarted(true);
+    setStep(0);
+  };
+
+  if (!started) {
+    return <SplashPage onStart={start} />;
+  }
+
+  const renderStep = () => {
+    switch (step) {
+      case 0:
+        return <BasicInfoForm data={data} setData={setData} onNext={next} />;
+      case 1:
+        return <FacilityForm data={data} setData={setData} onNext={next} onPrev={prev} />;
+      case 2:
+        return <SafetyForm data={data} setData={setData} onNext={next} onPrev={prev} />;
+      case 3:
+        return <ServiceForm data={data} setData={setData} onNext={next} onPrev={prev} />;
+      case 4:
+        return <PhotoUpload data={data} setData={setData} onNext={next} onPrev={prev} />;
+      case 5:
+        return (
+          <ConfirmPage
+            data={data}
+            onPrev={prev}
+            onSubmit={() => {
+              setStep(6);
+              scrollTop();
+            }}
+          />
+        );
+      case 6:
+        return <ResultPage data={data} onPrev={prev} onRestart={reset} />;
+      default:
+        return <BasicInfoForm data={data} setData={setData} onNext={next} />;
+    }
+  };
+
+  const progress = ((step + 1) / steps.length) * 100;
+
+  return (
+    <main className="min-h-screen bg-[#050505] text-white">
+      <div className="mx-auto max-w-6xl px-5 py-6 md:px-8">
+        <header className="mb-8 rounded-[32px] border border-white/10 bg-white/[0.04] p-5 backdrop-blur">
+          <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+            <div className="flex items-center gap-4">
+              <img
+                src="/555.png"
+                alt="한국풋살연맹 로고"
+                className="h-14 w-14 rounded-2xl bg-white object-contain p-2"
+              />
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.28em] text-lime-300">
+                  Futsal AI Certification
+                </p>
+                <h1 className="mt-1 text-2xl font-black tracking-tight md:text-3xl">
+                  풋살구장 AI 인증 자가진단 솔루션
+                </h1>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={reset}
+              className="rounded-full border border-white/15 px-5 py-3 text-sm font-bold text-zinc-300 transition hover:border-lime-300 hover:text-lime-300"
+            >
+              처음부터 다시
+            </button>
+          </div>
+
+          <div className="mt-6">
+            <div className="mb-3 flex items-center justify-between text-xs font-bold text-zinc-400">
+              <span>
+                STEP {step + 1} / {steps.length}
+              </span>
+              <span>{steps[step]}</span>
+            </div>
+            <div className="h-3 overflow-hidden rounded-full bg-zinc-800">
+              <div
+                className="h-full rounded-full bg-lime-300 shadow-neon transition-all duration-500"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+
+            <div className="mt-4 hidden grid-cols-7 gap-2 md:grid">
+              {steps.map((item, index) => (
+                <div
+                  key={item}
+                  className={`rounded-full px-3 py-2 text-center text-xs font-bold ${
+                    index <= step
+                      ? 'bg-lime-300 text-black'
+                      : 'bg-zinc-900 text-zinc-500'
+                  }`}
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+          </div>
+        </header>
+
+        {renderStep()}
+      </div>
+    </main>
+  );
+}
+
+export default App;
+Copy
+src/components/SplashPage.tsx
+Copyimport { useState } from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+
+interface SplashPageProps {
+  onStart: () => void;
+}
+
+export default function SplashPage({ onStart }: SplashPageProps) {
+  const [agreed, setAgreed] = useState(false);
+
+  const handleStart = () => {
+    if (!agreed) {
+      alert('개인정보 수집 및 이용에 동의해 주세요.');
+      return;
+    }
+
+    onStart();
+  };
+
+  return (
+    <main className="relative min-h-screen overflow-hidden bg-[#050505] text-white">
+      <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-lime-300/20 blur-[140px]" />
+      <div className="absolute bottom-0 right-0 h-[360px] w-[360px] rounded-full bg-lime-400/10 blur-[120px]" />
+
+      <section className="relative z-10 mx-auto flex min-h-screen max-w-6xl flex-col justify-center px-6 py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center"
+        >
+          <div>
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-lime-300/30 bg-lime-300/10 px-4 py-2 text-sm font-bold text-lime-300">
+              <Sparkles size={18} />
+              K-풋살 그라운드 인증제
+            </div>
+
+            <h1 className="text-5xl font-black leading-[1.05] tracking-tight md:text-7xl">
+              풋살구장
+              <br />
+              <span className="text-lime-300">AI 인증</span>
+              <br />
+              자가진단 솔루션
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 md:text-xl">
+              풋살구장 운영자가 시설 정보, 안전 기준, 서비스 환경, 현장 사진을 입력하면
+              AI 기반 예비 인증 등급과 개선 솔루션을 제공합니다.
+            </p>
+
+            <div className="mt-9 grid gap-3 sm:grid-cols-3">
+              {[
+                'A+ ~ F 예비등급',
+                '레이더 차트 분석',
+                '예비인증서 출력'
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 text-sm font-bold text-zinc-200"
+                >
+                  <CheckCircle2 className="mb-3 text-lime-300" size={22} />
+                  {item}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-9 rounded-[28px] border border-white/10 bg-white/[0.04] p-5">
+              <label className="flex cursor-pointer items-start gap-3">
+                <input
+                  type="checkbox"
+                  checked={agreed}
+                  onChange={(event) => setAgreed(event.target.checked)}
+                  className="mt-1 h-5 w-5 accent-lime-300"
+                />
+                <span className="text-sm leading-6 text-zinc-300">
+                  AI 자가진단을 위해 입력한 시설 정보와 사진이 예비 인증 평가 목적으로
+                  활용되는 것에 동의합니다.
+                </span>
+              </label>
+
+              <button
+                type="button"
+                onClick={handleStart}
+                className="mt-5 flex w-full items-center justify-center gap-3 rounded-full bg-lime-300 px-7 py-4 text-lg font-black text-black shadow-neon transition hover:scale-[1.01]"
+              >
+                카카오 로그인으로 시작
+                <ArrowRight size={22} />
+              </button>
+            </div>
+          </div>
+
+          <div className="rounded-[42px] border border-white/10 bg-white/[0.04] p-8 shadow-2xl backdrop-blur">
+            <div className="rounded-[34px] bg-black p-8">
+              <div className="mx-auto flex h-48 w-48 items-center justify-center rounded-[42px] bg-white p-8">
+                <img src="/555.png" alt="한국풋살연맹 로고" className="h-full w-full object-contain" />
+              </div>
+
+              <div className="mt-8 rounded-[32px] border border-lime-300/20 bg-lime-300/10 p-6">
+                <ShieldCheck className="mb-4 text-lime-300" size={38} />
+                <h2 className="text-2xl font-black">AI Preliminary Certification</h2>
+                <p className="mt-3 text-sm leading-6 text-zinc-300">
+                  기본정보 10%, 경기장시설 30%, 안전시설 30%, 서비스시설 10%,
+                  사진업로드 판독 20% 가중치 기반으로 예비 등급을 산출합니다.
+                </p>
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-4">
+                <div className="rounded-3xl bg-zinc-900 p-5">
+                  <p className="text-xs text-zinc-500">최고등급</p>
+                  <p className="mt-2 text-4xl font-black text-lime-300">A+</p>
+                </div>
+                <div className="rounded-3xl bg-zinc-900 p-5">
+                  <p className="text-xs text-zinc-500">평가항목</p>
+                  <p className="mt-2 text-4xl font-black text-white">41</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </section>
+    </main>
+  );
+}
+Copy
+src/components/BasicInfoForm.tsx
+Copyimport type { Dispatch, ReactNode, SetStateAction } from 'react';
+import type { FormData } from '../types';
+
+declare global {
+  interface Window {
+    daum?: any;
+  }
+}
+
+interface BasicInfoFormProps {
+  data: FormData;
+  setData: Dispatch<SetStateAction<FormData>>;
+  onNext: () => void;
+}
+
+const inputClass =
+  'w-full rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-300';
+
+const labelClass = 'mb-2 block text-sm font-bold text-zinc-200';
+
+function Field({
+  label,
+  children,
+  hint
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
+  return (
+    <label className="block">
+      <span className={labelClass}>{label}</span>
+      {children}
+      {hint && <span className="mt-2 block text-xs leading-5 text-zinc-500">{hint}</span>}
+    </label>
+  );
+}
+
+export default function BasicInfoForm({ data, setData, onNext }: BasicInfoFormProps) {
+  const update = (field: keyof FormData, value: string) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const openAddressSearch = () => {
+    if (!window.daum?.Postcode) {
+      alert('주소 검색 스크립트를 불러오지 못했습니다.');
+      return;
+    }
+
+    new window.daum.Postcode({
+      oncomplete: (addressData: any) => {
+        update('address', addressData.address);
+      }
+    }).open();
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onNext();
+      }}
+      className="space-y-8"
+    >
+      <section className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Basic Information
+        </p>
+        <h2 className="mt-3 text-3xl font-black">기본정보</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          풋살구장 운영 정보와 주소, 연락처, 접근성 정보를 입력합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Field label="풋살구장명">
+            <input
+              className={inputClass}
+              value={data.futsalCenterName}
+              onChange={(event) => update('futsalCenterName', event.target.value)}
+              placeholder="예: 서울 풋살파크"
+            />
+          </Field>
+
+          <Field label="구장이름 / 면 이름">
+            <input
+              className={inputClass}
+              value={data.courtName}
+              onChange={(event) => update('courtName', event.target.value)}
+              placeholder="예: A구장, 1번면"
+            />
+          </Field>
+
+          <Field label="대표자 / 운영자명">
+            <input
+              className={inputClass}
+              value={data.ownerName}
+              onChange={(event) => update('ownerName', event.target.value)}
+              placeholder="예: 홍길동"
+            />
+          </Field>
+
+          <Field label="개장일">
+            <input
+              type="date"
+              className={inputClass}
+              value={data.openedAt}
+              onChange={(event) => update('openedAt', event.target.value)}
+            />
+          </Field>
+
+          <div className="md:col-span-2">
+            <Field label="주소">
+              <div className="flex flex-col gap-3 md:flex-row">
+                <input
+                  className={inputClass}
+                  value={data.address}
+                  onChange={(event) => update('address', event.target.value)}
+                  placeholder="주소 검색 버튼을 눌러 입력"
+                />
+                <button
+                  type="button"
+                  onClick={openAddressSearch}
+                  className="shrink-0 rounded-2xl bg-lime-300 px-5 py-3 font-black text-black"
+                >
+                  주소 검색
+                </button>
+              </div>
+            </Field>
+          </div>
+
+          <div className="md:col-span-2">
+            <Field label="상세주소">
+              <input
+                className={inputClass}
+                value={data.addressDetail}
+                onChange={(event) => update('addressDetail', event.target.value)}
+                placeholder="예: 옥상층, 3층, A동 등"
+              />
+            </Field>
+          </div>
+
+          <Field label="대표 연락처">
+            <input
+              className={inputClass}
+              value={data.phone}
+              onChange={(event) => update('phone', event.target.value)}
+              placeholder="예: 02-000-0000"
+            />
+          </Field>
+
+          <Field label="휴대폰번호">
+            <input
+              className={inputClass}
+              value={data.mobile}
+              onChange={(event) => update('mobile', event.target.value)}
+              placeholder="예: 010-0000-0000"
+            />
+          </Field>
+
+          <Field label="이메일">
+            <input
+              type="email"
+              className={inputClass}
+              value={data.email}
+              onChange={(event) => update('email', event.target.value)}
+              placeholder="예: futsal@example.com"
+            />
+          </Field>
+
+          <Field label="웹사이트 / SNS">
+            <input
+              className={inputClass}
+              value={data.website}
+              onChange={(event) => update('website', event.target.value)}
+              placeholder="예: 홈페이지, 인스타그램, 네이버 예약 링크"
+            />
+          </Field>
+
+          <Field label="주차 가능 대수" hint="인증 기준 참고값: 20대 이상">
+            <input
+              type="number"
+              min="0"
+              className={inputClass}
+              value={data.parkingSpaces}
+              onChange={(event) => update('parkingSpaces', event.target.value)}
+              placeholder="예: 20"
+            />
+          </Field>
+
+          <Field label="대중교통 도보 접근 시간(분)" hint="인증 기준 참고값: 도보 3분 이내">
+            <input
+              type="number"
+              min="0"
+              className={inputClass}
+              value={data.publicTransportMinutes}
+              onChange={(event) => update('publicTransportMinutes', event.target.value)}
+              placeholder="예: 3"
+            />
+          </Field>
+        </div>
+      </section>
+
+      <div className="flex justify-end">
+        <button
+          type="submit"
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          다음 단계
+        </button>
+      </div>
+    </form>
+  );
+}
+Copy
+src/components/FacilityForm.tsx
+Copyimport type { Dispatch, ReactNode, SetStateAction } from 'react';
+import type { FormData, YesNo } from '../types';
+
+interface FacilityFormProps {
+  data: FormData;
+  setData: Dispatch<SetStateAction<FormData>>;
+  onNext: () => void;
+  onPrev: () => void;
+}
+
+const inputClass =
+  'w-full rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-300';
+
+const selectClass = inputClass;
+
+function Field({
+  label,
+  children,
+  hint
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-bold text-zinc-200">{label}</span>
+      {children}
+      {hint && <span className="mt-2 block text-xs leading-5 text-zinc-500">{hint}</span>}
+    </label>
+  );
+}
+
+const baseOptions = ['콘크리트', '아스콘', '쇄석 다짐', '복합기초', '기타'];
+const turfOptions = ['모노필라멘트', '피브릴레이트', '복합사', '천연잔디', '기타'];
+const infillOptions = ['규사', 'EPDM', 'SEBS', 'TPE', '코르크', '무충진', '기타'];
+const flatnessOptions = ['우수', '양호', '보통', '미흡'];
+const yesNoOptions: YesNo[] = ['예', '아니오'];
+
+export default function FacilityForm({
+  data,
+  setData,
+  onNext,
+  onPrev
+}: FacilityFormProps) {
+  const update = (field: keyof FormData, value: string | string[]) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const toggleInfill = (value: string) => {
+    setData((prev) => {
+      const selected = prev.infillMaterials.includes(value);
+
+      return {
+        ...prev,
+        infillMaterials: selected
+          ? prev.infillMaterials.filter((item) => item !== value)
+          : [...prev.infillMaterials, value]
+      };
+    });
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onNext();
+      }}
+      className="space-y-8"
+    >
+      <section className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Facility
+        </p>
+        <h2 className="mt-3 text-3xl font-black">경기장 시설</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          구장 규격, 바닥 기초공사, 인조잔디, 충격패드, 충진재, 마모도 정보를 입력합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Field label="구장 가로 길이(m)" hint="권장 기준: 40m 이상">
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              className={inputClass}
+              value={data.fieldLength}
+              onChange={(event) => update('fieldLength', event.target.value)}
+              placeholder="예: 40"
+            />
+          </Field>
+
+          <Field label="구장 세로 길이(m)" hint="권장 기준: 20m 이상">
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              className={inputClass}
+              value={data.fieldWidth}
+              onChange={(event) => update('fieldWidth', event.target.value)}
+              placeholder="예: 20"
+            />
+          </Field>
+
+          <Field label="바닥 기초공사">
+            <select
+              className={selectClass}
+              value={data.baseConstruction}
+              onChange={(event) => update('baseConstruction', event.target.value)}
+            >
+              <option value="">선택</option>
+              {baseOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="잔디 형태">
+            <select
+              className={selectClass}
+              value={data.turfType}
+              onChange={(event) => update('turfType', event.target.value)}
+            >
+              <option value="">선택</option>
+              {turfOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="잔디 제조사">
+            <input
+              className={inputClass}
+              value={data.turfManufacturer}
+              onChange={(event) => update('turfManufacturer', event.target.value)}
+              placeholder="예: 제조사명"
+            />
+          </Field>
+
+          <Field label="잔디 품번">
+            <input
+              className={inputClass}
+              value={data.turfModel}
+              onChange={(event) => update('turfModel', event.target.value)}
+              placeholder="예: 모델명 / 품번"
+            />
+          </Field>
+
+          <Field label="파일 길이(mm)" hint="인조잔디 파일 높이를 입력합니다. 권장 범위: 35~60mm">
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              className={inputClass}
+              value={data.pileLength}
+              onChange={(event) => update('pileLength', event.target.value)}
+              placeholder="예: 45"
+            />
+          </Field>
+
+          <Field label="바닥충격패드 설치 여부">
+            <select
+              className={selectClass}
+              value={data.shockPad}
+              onChange={(event) => update('shockPad', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <div className="md:col-span-2">
+            <span className="mb-3 block text-sm font-bold text-zinc-200">
+              충진재 선택, 중복 선택 가능
+            </span>
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+              {infillOptions.map((item) => {
+                const selected = data.infillMaterials.includes(item);
+
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => toggleInfill(item)}
+                    className={`rounded-2xl border px-4 py-3 text-sm font-bold transition ${
+                      selected
+                        ? 'border-lime-300 bg-lime-300 text-black'
+                        : 'border-zinc-800 bg-zinc-950 text-zinc-300'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <Field label="마모도 점수(1~10)" hint="10점에 가까울수록 잔디 상태가 양호합니다.">
+            <input
+              type="number"
+              min="1"
+              max="10"
+              step="1"
+              className={inputClass}
+              value={data.wearScore}
+              onChange={(event) => update('wearScore', event.target.value)}
+              placeholder="예: 8"
+            />
+          </Field>
+
+          <Field label="잔디 평탄성">
+            <select
+              className={selectClass}
+              value={data.turfFlatness}
+              onChange={(event) => update('turfFlatness', event.target.value)}
+            >
+              <option value="">선택</option>
+              {flatnessOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="라인 이격거리(m)" hint="라인과 장애물 사이의 안전 이격거리를 입력합니다.">
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              className={inputClass}
+              value={data.lineDistance}
+              onChange={(event) => update('lineDistance', event.target.value)}
+              placeholder="예: 2"
+            />
+          </Field>
+
+          <Field label="최신 보수일">
+            <input
+              type="date"
+              className={inputClass}
+              value={data.lastRepairDate}
+              onChange={(event) => update('lastRepairDate', event.target.value)}
+            />
+          </Field>
+        </div>
+      </section>
+
+      <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={onPrev}
+          className="rounded-full border border-white/15 px-8 py-4 font-black text-zinc-300"
+        >
+          이전
+        </button>
+        <button
+          type="submit"
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          다음 단계
+        </button>
+      </div>
+    </form>
+  );
+}
+Copy
+src/components/SafetyForm.tsx
+Copyimport type { Dispatch, ReactNode, SetStateAction } from 'react';
+import type { FormData, YesNo } from '../types';
+
+interface SafetyFormProps {
+  data: FormData;
+  setData: Dispatch<SetStateAction<FormData>>;
+  onNext: () => void;
+  onPrev: () => void;
+}
+
+const inputClass =
+  'w-full rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-300';
+
+const yesNoOptions: YesNo[] = ['예', '아니오'];
+
+function Field({
+  label,
+  children,
+  hint
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-bold text-zinc-200">{label}</span>
+      {children}
+      {hint && <span className="mt-2 block text-xs leading-5 text-zinc-500">{hint}</span>}
+    </label>
+  );
+}
+
+export default function SafetyForm({ data, setData, onNext, onPrev }: SafetyFormProps) {
+  const update = (field: keyof FormData, value: string) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const updateLighting = (value: YesNo) => {
+    setData((prev) => ({
+      ...prev,
+      lighting: value,
+      illuminationLux: value === '예' ? prev.illuminationLux : ''
+    }));
+  };
+
+  const updateFence = (value: YesNo) => {
+    setData((prev) => ({
+      ...prev,
+      fence: value,
+      fenceHeight: value === '예' ? prev.fenceHeight : ''
+    }));
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onNext();
+      }}
+      className="space-y-8"
+    >
+      <section className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Safety
+        </p>
+        <h2 className="mt-3 text-3xl font-black">안전 시설</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          조명, 펜스, 골대, 응급 장비, 보험, 안전 관리 인력 정보를 입력합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Field label="조명 설치 여부">
+            <select
+              className={inputClass}
+              value={data.lighting}
+              onChange={(event) => updateLighting(event.target.value as YesNo)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="조도(lux)" hint="조명 설치 시 입력, 권장 기준: 300lux 이상">
+            <input
+              type="number"
+              min="0"
+              className={`${inputClass} ${data.lighting !== '예' ? 'opacity-40' : ''}`}
+              value={data.illuminationLux}
+              disabled={data.lighting !== '예'}
+              onChange={(event) => update('illuminationLux', event.target.value)}
+              placeholder="예: 300"
+            />
+          </Field>
+
+          <Field label="펜스 설치 여부">
+            <select
+              className={inputClass}
+              value={data.fence}
+              onChange={(event) => updateFence(event.target.value as YesNo)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="펜스 높이(m)" hint="펜스 설치 시 입력, 권장 기준: 4m 이상">
+            <input
+              type="number"
+              min="0"
+              step="0.1"
+              className={`${inputClass} ${data.fence !== '예' ? 'opacity-40' : ''}`}
+              value={data.fenceHeight}
+              disabled={data.fence !== '예'}
+              onChange={(event) => update('fenceHeight', event.target.value)}
+              placeholder="예: 4"
+            />
+          </Field>
+
+          <Field label="골대 규격 3m x 2m 충족 여부">
+            <select
+              className={inputClass}
+              value={data.goalSizeOk}
+              onChange={(event) => update('goalSizeOk', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="골대 고정 여부">
+            <select
+              className={inputClass}
+              value={data.goalFixed}
+              onChange={(event) => update('goalFixed', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="골대 보호대 설치 여부">
+            <select
+              className={inputClass}
+              value={data.goalPadding}
+              onChange={(event) => update('goalPadding', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="소방 장비 / 구급함 구비 여부">
+            <select
+              className={inputClass}
+              value={data.fireAndFirstAid}
+              onChange={(event) => update('fireAndFirstAid', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="AED 설치 여부">
+            <select
+              className={inputClass}
+              value={data.aed}
+              onChange={(event) => update('aed', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="시설배상책임보험 가입 여부">
+            <select
+              className={inputClass}
+              value={data.liabilityInsurance}
+              onChange={(event) => update('liabilityInsurance', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="안전 관리 상주인력 여부">
+            <select
+              className={inputClass}
+              value={data.safetyManager}
+              onChange={(event) => update('safetyManager', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+        </div>
+      </section>
+
+      <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={onPrev}
+          className="rounded-full border border-white/15 px-8 py-4 font-black text-zinc-300"
+        >
+          이전
+        </button>
+        <button
+          type="submit"
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          다음 단계
+        </button>
+      </div>
+    </form>
+  );
+}
+Copy
+src/components/ServiceForm.tsx
+Copyimport type { Dispatch, ReactNode, SetStateAction } from 'react';
+import type { FormData, YesNo } from '../types';
+
+interface ServiceFormProps {
+  data: FormData;
+  setData: Dispatch<SetStateAction<FormData>>;
+  onNext: () => void;
+  onPrev: () => void;
+}
+
+const inputClass =
+  'w-full rounded-2xl border border-zinc-800 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-lime-300';
+
+const yesNoOptions: YesNo[] = ['예', '아니오'];
+
+const convenienceOptions = [
+  '탈의실',
+  '샤워실',
+  '화장실',
+  'CCTV',
+  '매점',
+  '대기공간',
+  '음수대',
+  '주차안내'
+];
+
+const reservationOptions = [
+  '전화예약',
+  '네이버예약',
+  '자체 웹사이트',
+  '모바일 앱 / 플랫폼',
+  '현장접수'
+];
+
+function Field({
+  label,
+  children,
+  hint
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: string;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-sm font-bold text-zinc-200">{label}</span>
+      {children}
+      {hint && <span className="mt-2 block text-xs leading-5 text-zinc-500">{hint}</span>}
+    </label>
+  );
+}
+
+export default function ServiceForm({
+  data,
+  setData,
+  onNext,
+  onPrev
+}: ServiceFormProps) {
+  const update = (field: keyof FormData, value: string) => {
+    setData((prev) => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const toggleArray = (
+    field: 'convenienceFacilities' | 'reservationMethods',
+    value: string
+  ) => {
+    setData((prev) => {
+      const selected = prev[field].includes(value);
+
+      return {
+        ...prev,
+        [field]: selected
+          ? prev[field].filter((item) => item !== value)
+          : [...prev[field], value]
+      };
+    });
+  };
+
+  return (
+    <form
+      onSubmit={(event) => {
+        event.preventDefault();
+        onNext();
+      }}
+      className="space-y-8"
+    >
+      <section className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Service
+        </p>
+        <h2 className="mt-3 text-3xl font-black">서비스 시설</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          상주인력, 이용 빈도, 편의시설, 이용료, 예약방식 정보를 입력합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <Field label="상주인력 여부">
+            <select
+              className={inputClass}
+              value={data.residentStaff}
+              onChange={(event) => update('residentStaff', event.target.value)}
+            >
+              <option value="">선택</option>
+              {yesNoOptions.map((item) => (
+                <option key={item} value={item}>
+                  {item}
+                </option>
+              ))}
+            </select>
+          </Field>
+
+          <Field label="1일 사용 빈도시간" hint="하루 평균 실제 사용 시간을 입력합니다.">
+            <input
+              type="number"
+              min="0"
+              step="0.5"
+              className={inputClass}
+              value={data.dailyUsageHours}
+              onChange={(event) => update('dailyUsageHours', event.target.value)}
+              placeholder="예: 6"
+            />
+          </Field>
+
+          <Field label="1시간 이용료(원)">
+            <input
+              type="number"
+              min="0"
+              className={inputClass}
+              value={data.hourlyFee}
+              onChange={(event) => update('hourlyFee', event.target.value)}
+              placeholder="예: 80000"
+            />
+          </Field>
+
+          <div className="md:col-span-2">
+            <span className="mb-3 block text-sm font-bold text-zinc-200">
+              편의시설, 중복 선택 가능
+            </span>
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4">
+              {convenienceOptions.map((item) => {
+                const selected = data.convenienceFacilities.includes(item);
+
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => toggleArray('convenienceFacilities', item)}
+                    className={`rounded-2xl border px-4 py-3 text-sm font-bold transition ${
+                      selected
+                        ? 'border-lime-300 bg-lime-300 text-black'
+                        : 'border-zinc-800 bg-zinc-950 text-zinc-300'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="md:col-span-2">
+            <span className="mb-3 block text-sm font-bold text-zinc-200">
+              예약방식, 중복 선택 가능
+            </span>
+            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-5">
+              {reservationOptions.map((item) => {
+                const selected = data.reservationMethods.includes(item);
+
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    onClick={() => toggleArray('reservationMethods', item)}
+                    className={`rounded-2xl border px-4 py-3 text-sm font-bold transition ${
+                      selected
+                        ? 'border-lime-300 bg-lime-300 text-black'
+                        : 'border-zinc-800 bg-zinc-950 text-zinc-300'
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={onPrev}
+          className="rounded-full border border-white/15 px-8 py-4 font-black text-zinc-300"
+        >
+          이전
+        </button>
+        <button
+          type="submit"
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          다음 단계
+        </button>
+      </div>
+    </form>
+  );
+}
+Copy
+src/components/PhotoUpload.tsx
+Copyimport type { Dispatch, SetStateAction } from 'react';
+import { ImagePlus, Trash2 } from 'lucide-react';
+import type { FormData, PhotoInfo, PhotoKey } from '../types';
+
+interface PhotoUploadProps {
+  data: FormData;
+  setData: Dispatch<SetStateAction<FormData>>;
+  onNext: () => void;
+  onPrev: () => void;
+}
+
+const photoSlots: {
+  key: PhotoKey;
+  title: string;
+  description: string;
+}[] = [
+  {
+    key: 'photoClose',
+    title: '근접 사진',
+    description: '잔디 파일, 충진재, 마모 상태가 보이도록 촬영'
+  },
+  {
+    key: 'photoSide',
+    title: '측면 인조잔디 사진',
+    description: '잔디 높이와 평탄성이 보이도록 측면에서 촬영'
+  },
+  {
+    key: 'photoFloor',
+    title: '바닥 노면 사진',
+    description: '라인, 바닥 상태, 들뜸 여부가 보이도록 촬영'
+  }
+];
+
+const fileToDataUrl = (file: File) => {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+};
+
+export default function PhotoUpload({
+  data,
+  setData,
+  onNext,
+  onPrev
+}: PhotoUploadProps) {
+  const handleFile = async (key: PhotoKey, file?: File) => {
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      alert('이미지 파일만 업로드할 수 있습니다.');
+      return;
+    }
+
+    const dataUrl = await fileToDataUrl(file);
+
+    const photo: PhotoInfo = {
+      name: file.name,
+      size: file.size,
+      type: file.type,
+      dataUrl,
+      uploadedAt: new Date().toISOString()
+    };
+
+    setData((prev) => ({
+      ...prev,
+      [key]: photo
+    }));
+  };
+
+  const removePhoto = (key: PhotoKey) => {
+    setData((prev) => ({
+      ...prev,
+      [key]: null
+    }));
+  };
+
+  const allUploaded = Boolean(data.photoClose && data.photoSide && data.photoFloor);
+
+  const submit = () => {
+    if (!allUploaded) {
+      alert('사진 3장을 모두 업로드해 주세요.');
+      return;
+    }
+
+    onNext();
+  };
+
+  return (
+    <section className="space-y-8">
+      <div className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Photo Upload
+        </p>
+        <h2 className="mt-3 text-3xl font-black">사진 업로드</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          AI 예비 판독을 위해 근접 사진, 측면 인조잔디 사진, 바닥 노면 사진 총 3장을
+          필수로 업로드합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
+          {photoSlots.map((slot) => {
+            const photo = data[slot.key];
+
+            return (
+              <div
+                key={slot.key}
+                className="overflow-hidden rounded-[28px] border border-zinc-800 bg-zinc-950"
+              >
+                <div className="aspect-[4/3] bg-zinc-900">
+                  {photo ? (
+                    <img
+                      src={photo.dataUrl}
+                      alt={slot.title}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center text-zinc-500">
+                      <ImagePlus size={42} />
+                      <span className="mt-3 text-sm font-bold">사진 없음</span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="p-5">
+                  <h3 className="text-lg font-black">{slot.title}</h3>
+                  <p className="mt-2 min-h-[44px] text-sm leading-6 text-zinc-400">
+                    {slot.description}
+                  </p>
+
+                  {photo && (
+                    <p className="mt-3 truncate rounded-xl bg-white/[0.04] px-3 py-2 text-xs text-zinc-300">
+                      {photo.name}
+                    </p>
+                  )}
+
+                  <div className="mt-4 flex gap-2">
+                    <label className="flex flex-1 cursor-pointer items-center justify-center rounded-full bg-lime-300 px-4 py-3 text-sm font-black text-black">
+                      업로드
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        onChange={(event) => handleFile(slot.key, event.target.files?.[0])}
+                      />
+                    </label>
+
+                    {photo && (
+                      <button
+                        type="button"
+                        onClick={() => removePhoto(slot.key)}
+                        className="rounded-full border border-red-400/40 px-4 text-red-300"
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 rounded-3xl border border-lime-300/20 bg-lime-300/10 p-5 text-sm leading-6 text-lime-100">
+          사진 3장이 모두 업로드되어야 최종 확인 단계로 이동할 수 있습니다.
+        </div>
+      </div>
+
+      <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={onPrev}
+          className="rounded-full border border-white/15 px-8 py-4 font-black text-zinc-300"
+        >
+          이전
+        </button>
+        <button
+          type="button"
+          onClick={submit}
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          다음 단계
+        </button>
+      </div>
+    </section>
+  );
+}
+Copy
+src/components/ConfirmPage.tsx
+Copyimport type { ReactNode } from 'react';
+import type { FormData, PhotoInfo } from '../types';
+
+interface ConfirmPageProps {
+  data: FormData;
+  onPrev: () => void;
+  onSubmit: () => void;
+}
+
+const safeStr = (value: unknown) => {
+  if (Array.isArray(value)) {
+    return value.length > 0 ? value.join(', ') : '-';
+  }
+
+  if (value && typeof value === 'object' && 'name' in value) {
+    return (value as PhotoInfo).name;
+  }
+
+  if (value === null || value === undefined || value === '') {
+    return '-';
+  }
+
+  return String(value);
+};
+
+function Section({
+  title,
+  rows
+}: {
+  title: string;
+  rows: [string, ReactNode][];
+}) {
+  return (
+    <div className="rounded-[28px] border border-white/10 bg-zinc-950 p-5">
+      <h3 className="mb-5 text-xl font-black text-lime-300">{title}</h3>
+      <div className="grid gap-3">
+        {rows.map(([label, value]) => (
+          <div
+            key={label}
+            className="grid gap-2 rounded-2xl border border-white/5 bg-white/[0.03] p-4 md:grid-cols-[180px_1fr]"
+          >
+            <span className="text-sm font-bold text-zinc-500">{label}</span>
+            <span className="text-sm leading-6 text-zinc-100">{value}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default function ConfirmPage({ data, onPrev, onSubmit }: ConfirmPageProps) {
+  return (
+    <section className="space-y-8">
+      <div className="rounded-[32px] border border-white/10 bg-white/[0.04] p-6 md:p-8">
+        <p className="text-sm font-black uppercase tracking-[0.28em] text-lime-300">
+          Confirmation
+        </p>
+        <h2 className="mt-3 text-3xl font-black">최종 제출 전 확인</h2>
+        <p className="mt-3 text-sm leading-6 text-zinc-400">
+          입력한 전체 내용을 확인한 후 AI 자가진단 결과를 생성합니다.
+        </p>
+
+        <div className="mt-8 grid gap-5">
+          <Section
+            title="기본정보"
+            rows={[
+              ['풋살구장명', safeStr(data.futsalCenterName)],
+              ['구장이름 / 면 이름', safeStr(data.courtName)],
+              ['대표자 / 운영자명', safeStr(data.ownerName)],
+              ['주소', safeStr(data.address)],
+              ['상세주소', safeStr(data.addressDetail)],
+              ['대표 연락처', safeStr(data.phone)],
+              ['휴대폰번호', safeStr(data.mobile)],
+              ['이메일', safeStr(data.email)],
+              ['웹사이트 / SNS', safeStr(data.website)],
+              ['개장일', safeStr(data.openedAt)],
+              ['주차 가능 대수', safeStr(data.parkingSpaces)],
+              ['대중교통 도보 접근 시간', safeStr(data.publicTransportMinutes)]
+            ]}
+          />
+
+          <Section
+            title="경기장 시설"
+            rows={[
+              ['구장 가로 길이(m)', safeStr(data.fieldLength)],
+              ['구장 세로 길이(m)', safeStr(data.fieldWidth)],
+              ['바닥 기초공사', safeStr(data.baseConstruction)],
+              ['잔디 형태', safeStr(data.turfType)],
+              ['잔디 제조사', safeStr(data.turfManufacturer)],
+              ['잔디 품번', safeStr(data.turfModel)],
+              ['파일 길이(mm)', safeStr(data.pileLength)],
+              ['바닥충격패드', safeStr(data.shockPad)],
+              ['충진재', safeStr(data.infillMaterials)],
+              ['마모도 점수', safeStr(data.wearScore)],
+              ['잔디 평탄성', safeStr(data.turfFlatness)],
+              ['라인 이격거리(m)', safeStr(data.lineDistance)],
+              ['최신 보수일', safeStr(data.lastRepairDate)]
+            ]}
+          />
+
+          <Section
+            title="안전 시설"
+            rows={[
+              ['조명 설치 여부', safeStr(data.lighting)],
+              ['조도(lux)', safeStr(data.illuminationLux)],
+              ['펜스 설치 여부', safeStr(data.fence)],
+              ['펜스 높이(m)', safeStr(data.fenceHeight)],
+              ['골대 규격 3m x 2m', safeStr(data.goalSizeOk)],
+              ['골대 고정 여부', safeStr(data.goalFixed)],
+              ['골대 보호대', safeStr(data.goalPadding)],
+              ['소방 장비 / 구급함', safeStr(data.fireAndFirstAid)],
+              ['AED', safeStr(data.aed)],
+              ['시설배상책임보험', safeStr(data.liabilityInsurance)],
+              ['안전 관리 상주인력', safeStr(data.safetyManager)]
+            ]}
+          />
+
+          <Section
+            title="서비스 시설"
+            rows={[
+              ['상주인력', safeStr(data.residentStaff)],
+              ['1일 사용 빈도시간', safeStr(data.dailyUsageHours)],
+              ['편의시설', safeStr(data.convenienceFacilities)],
+              ['1시간 이용료', safeStr(data.hourlyFee)],
+              ['예약방식', safeStr(data.reservationMethods)]
+            ]}
+          />
+
+          <Section
+            title="사진 업로드"
+            rows={[
+              ['근접 사진', safeStr(data.photoClose)],
+              ['측면 인조잔디 사진', safeStr(data.photoSide)],
+              ['바닥 노면 사진', safeStr(data.photoFloor)]
+            ]}
+          />
+        </div>
+      </div>
+
+      <div className="flex justify-between">
+        <button
+          type="button"
+          onClick={onPrev}
+          className="rounded-full border border-white/15 px-8 py-4 font-black text-zinc-300"
+        >
+          이전
+        </button>
+        <button
+          type="button"
+          onClick={onSubmit}
+          className="rounded-full bg-lime-300 px-8 py-4 text-lg font-black text-black shadow-neon"
+        >
+          AI 자가진단 결과 보기
+        </button>
+      </div>
+    </section>
+  );
+}
+Copy
+src/components/ResultPage.tsx
+Copyimport { useMemo, useState } from 'react';
+import {
+  Award,
+  CheckCircle2,
+  Printer,
+  RefreshCw,
+  Trophy,
+  X
+} from 'lucide

@@ -1,0 +1,603 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { 
+  Clipboard, Check, User, Activity, Heart, AlertCircle, ArrowRight, ArrowLeft, 
+  Mail, RefreshCw, Baby, Home, Utensils, Moon, Smile, Brain, 
+  Wind, Droplets, Thermometer, Sun, Stethoscope, Bath, Lock, Info, X, Download, FileText
+} from 'lucide-react';
+
+// External script for image generation
+const HTML2CANVAS_URL = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+
+const App = () => {
+  // --- Initial State Definition ---
+  const initialFormData = {
+    name: '',
+    weight: '',
+    height: '',
+    healthStatus: '',
+    frequentColds: false,
+    suddenWeakness: false,
+    chiefComplaint: '',
+    birthWeight: '',
+    isNaturalBirth: '',
+    birthIssues: '',
+    breastFeedingMonth: '',
+    momPregnancyIllness: '',
+    caregivers: [], 
+    caregiversOther: '',
+    playTime: '', 
+    mainPlaymate: '',
+    favoritePerson: '',
+    parentingStyle: [], 
+    pottyStatus: [], 
+    stoolStatus: [], 
+    stoolFreq: '', 
+    dietHabits: [], 
+    foodPrefs: [], 
+    allergyFood: '',
+    sleepHabits: [], 
+    sleepTime: '', 
+    socialType: [], 
+    screenTime: '', 
+    emotionType: [], 
+    angerExpression: [], 
+    education: '', 
+    institutionTime: '', 
+    surgeryHistory: false,
+    hospitalHistory: false,
+    geneticDisease: '',
+    specialConstitution: [], 
+    homeMedsFever: '',
+    homeMedsDigest: '',
+    sysLiver: [], 
+    sysHeart: [], 
+    sysSpleen: [], 
+    sysLung: [], 
+    sysKidney: [], 
+    guardianName: '',
+  };
+
+  // --- State Management ---
+  const [step, setStep] = useState(1);
+  const totalSteps = 11; 
+  const [formData, setFormData] = useState(initialFormData);
+  const [copied, setCopied] = useState(false);
+  const [showResetConfirm, setShowResetConfirm] = useState(false);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const resultRef = useRef(null);
+
+  // Load html2canvas dynamically
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = HTML2CANVAS_URL;
+    script.async = true;
+    document.body.appendChild(script);
+  }, []);
+
+  // --- Logic: Analysis Calculations ---
+  const calculateAnalysis = () => {
+    const { sysLiver, sysHeart, sysSpleen, sysLung, sysKidney, frequentColds, suddenWeakness, dietHabits, sleepHabits } = formData;
+    
+    // 1. Five Organs (0-100 scale)
+    const organScores = {
+      간: Math.min(100, (sysLiver.length * 20) + 10),
+      심: Math.min(100, (sysHeart.length * 20) + 10),
+      비: Math.min(100, (sysSpleen.length * 20) + 10),
+      폐: Math.min(100, (sysLung.length * 20) + 10),
+      신: Math.min(100, (sysKidney.length * 20) + 10),
+    };
+
+    // 2. Qi/Blood/Fluid Patterns (기혈수)
+    const patternScores = {
+      기허: (sysSpleen.length + sysLung.length > 3 || suddenWeakness) ? 80 : 30,
+      기울: (sysLiver.includes('짜증/화가 많아요') || formData.emotionType.includes('고집이 셈')) ? 75 : 25,
+      기역: (sysLung.includes('기침/가래가 있어요') || sysSpleen.includes('설사/구토가 있어요')) ? 65 : 20,
+      혈허: (sysLiver.includes('안색이 좋지 않아요') || sysHeart.includes('자다가 자주 깨요')) ? 70 : 35,
+      어혈: (sysKidney.includes('성장통/요통이 있어요') || sysLiver.includes('코피가 자주나요')) ? 60 : 15,
+      수체: (sysKidney.includes('눈 주위가 자주 부어요') || sysSpleen.includes('무른 변')) ? 70 : 25,
+      음허: (sysHeart.includes('손발에 땀이 나요') || sleepHabits.includes('자다 자주 깸')) ? 85 : 40,
+    };
+
+    return { organScores, patternScores };
+  };
+
+  // --- Summary Generation ---
+  const generateSummary = () => {
+    const f = formData;
+    const formatList = (list) => list && list.length > 0 ? list.join(', ') : '-';
+    
+    return `
+[해온한의원 한방소아과 문진 결과]
+이름: ${f.name} (작성일: ${new Date().toLocaleDateString()})
+
+■ 1. 기본정보
+신체: ${f.height}cm / ${f.weight}kg
+건강상태: ${f.healthStatus} ${f.frequentColds ? '/ 감기 잦음' : ''} ${f.suddenWeakness ? '/ 최근 허약' : ''}
+주소증: ${f.chiefComplaint || '없음'}
+출생: ${f.birthWeight}kg / ${f.isNaturalBirth} / 모유수유 ${f.breastFeedingMonth}개월
+출생특이: ${f.birthIssues || '없음'} (모친병력: ${f.momPregnancyIllness || '없음'})
+
+■ 2. 생활환경 & 습관
+동거인: ${formatList(f.caregivers)} ${f.caregiversOther ? '('+f.caregiversOther+')' : ''}
+놀이: 주 양육자(${f.mainPlaymate}) / 하루 ${f.playTime}시간
+대소변: ${formatList(f.pottyStatus)} / 변 상태: ${formatList(f.stoolStatus)} (${f.stoolFreq}회/주)
+식사: ${formatList(f.dietHabits)} / 선호: ${formatList(f.foodPrefs)} / 알러지(${f.allergyFood})
+수면: ${formatList(f.sleepHabits)} (취침: ${f.sleepTime})
+성향: 사회성[${formatList(f.socialType)}] / 정서[${formatList(f.emotionType)}] / 분노표현[${formatList(f.angerExpression)}]
+교육: 기관생활(${f.institutionTime}시간/일) / 활동(${f.education})
+
+■ 3. 건강 체크 (오장 육부)
+과거력: 수술(${f.surgeryHistory ? '있음' : '없음'}) / 입원(${f.hospitalHistory ? '있음' : '없음'}) / 유전(${f.geneticDisease})
+특이체질: ${formatList(f.specialConstitution)}
+[간/근육] ${formatList(f.sysLiver)}
+[심/정신] ${formatList(f.sysHeart)}
+[비/소화] ${formatList(f.sysSpleen)}
+[폐/호흡] ${formatList(f.sysLung)}
+[신/비뇨] ${formatList(f.sysKidney)}
+
+■ 보호자: ${f.guardianName}
+`.trim();
+  };
+
+  // --- Handlers ---
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (category, value) => {
+    setFormData(prev => {
+      const list = prev[category] || [];
+      if (list.includes(value)) {
+        return { ...prev, [category]: list.filter(item => item !== value) };
+      } else {
+        return { ...prev, [category]: [...list, value] };
+      }
+    });
+  };
+
+  const handleRadioLikeChange = (category, value) => {
+      setFormData(prev => ({ ...prev, [category]: value }));
+  };
+
+  const executeReset = () => {
+    setFormData(initialFormData);
+    setStep(1);
+    setShowResetConfirm(false);
+  };
+
+  const nextStep = () => {
+    if (step < totalSteps) setStep(prev => prev + 1);
+  };
+
+  const prevStep = () => {
+    if (step > 1) setStep(prev => prev - 1);
+  };
+
+  const copyToClipboard = () => {
+    const text = generateSummary();
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      console.error('Failed to copy', err);
+    }
+    document.body.removeChild(textArea);
+  };
+
+  const downloadResultImage = () => {
+    if (!window.html2canvas) return;
+    setIsGeneratingImage(true);
+    const target = resultRef.current;
+    
+    window.html2canvas(target, {
+      backgroundColor: "#f8fafc",
+      scale: 2,
+      useCORS: true,
+    }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `해온한의원_문진결과_${formData.name || '우리 아이'}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      setIsGeneratingImage(false);
+    });
+  };
+
+  // --- UI Components ---
+  const SectionTitle = ({ icon: Icon, title, subtitle }) => (
+    <div className="mb-3 flex items-center gap-3">
+      <div className="p-1.5 rounded-lg bg-[#ffcc00] text-slate-900 shadow-sm shrink-0">
+          {Icon && <Icon className="w-5 h-5" />}
+      </div>
+      <div className="flex flex-col justify-center">
+          <h3 className="text-xl font-extrabold text-slate-800 leading-snug py-1">{title}</h3>
+          {subtitle && <p className="text-sm text-slate-500 font-medium leading-normal">{subtitle}</p>}
+      </div>
+    </div>
+  );
+
+  const CheckboxGroup = ({ items, category, cols = 1 }) => (
+    <div className={`grid grid-cols-${cols} gap-2`}>
+      {items.map((item, idx) => (
+        <label key={idx} className={`
+          flex items-start gap-2.5 p-3 rounded-lg border-2 cursor-pointer transition-all active:scale-[0.98] shadow-sm
+          ${formData[category]?.includes(item) 
+            ? 'bg-[#fff9e0] border-[#ffcc00] ring-1 ring-[#ffcc00]' 
+            : 'bg-white border-slate-200 hover:border-[#ffe066] hover:bg-[#fffdf5]'}
+        `}>
+          <input
+            type="checkbox"
+            className="mt-0.5 w-4 h-4 text-[#ffcc00] focus:ring-[#ffcc00] border-gray-300 rounded"
+            checked={formData[category]?.includes(item)}
+            onChange={() => handleCheckboxChange(category, item)}
+          />
+          <span className={`leading-snug text-sm font-bold ${formData[category]?.includes(item) ? 'text-slate-900' : 'text-slate-600'}`}>
+            {item}
+          </span>
+        </label>
+      ))}
+    </div>
+  );
+
+  // Custom Radar Chart Component (SVG)
+  const RadarChart = ({ data, size = 300 }) => {
+    const keys = Object.keys(data);
+    const points = keys.length;
+    const center = size / 2;
+    const radius = (size / 2) * 0.7;
+    
+    const getCoordinates = (value, index) => {
+      const angle = (Math.PI * 2 * index) / points - Math.PI / 2;
+      const r = (value / 100) * radius;
+      return {
+        x: center + r * Math.cos(angle),
+        y: center + r * Math.sin(angle)
+      };
+    };
+
+    const polygonPoints = keys.map((key, i) => {
+      const { x, y } = getCoordinates(data[key], i);
+      return `${x},${y}`;
+    }).join(' ');
+
+    const webLevels = [0.2, 0.4, 0.6, 0.8, 1];
+
+    return (
+      <div className="relative flex items-center justify-center">
+        <svg width={size} height={size} className="overflow-visible">
+          {webLevels.map((lvl, i) => (
+            <polygon
+              key={i}
+              points={keys.map((_, idx) => {
+                const angle = (Math.PI * 2 * idx) / points - Math.PI / 2;
+                const r = lvl * radius;
+                return `${center + r * Math.cos(angle)},${center + r * Math.sin(angle)}`;
+              }).join(' ')}
+              fill="none"
+              stroke="#e2e8f0"
+              strokeWidth="1"
+            />
+          ))}
+          {keys.map((_, i) => {
+            const angle = (Math.PI * 2 * i) / points - Math.PI / 2;
+            return (
+              <line
+                key={i}
+                x1={center}
+                y1={center}
+                x2={center + radius * Math.cos(angle)}
+                y2={center + radius * Math.sin(angle)}
+                stroke="#e2e8f0"
+                strokeWidth="1"
+              />
+            );
+          })}
+          <polygon
+            points={polygonPoints}
+            fill="rgba(255, 204, 0, 0.3)"
+            stroke="#ffcc00"
+            strokeWidth="3"
+            strokeLinejoin="round"
+          />
+          {keys.map((key, i) => {
+            const angle = (Math.PI * 2 * i) / points - Math.PI / 2;
+            const r = radius + 25;
+            const x = center + r * Math.cos(angle);
+            const y = center + r * Math.sin(angle);
+            return (
+              <text
+                key={i}
+                x={x}
+                y={y}
+                textAnchor="middle"
+                dominantBaseline="middle"
+                className="text-xs font-bold fill-slate-500"
+              >
+                {key}
+              </text>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  };
+
+  const getActiveGroup = () => {
+      if (step === 1) return 0;
+      if (step <= 3) return 1;
+      if (step <= 7) return 2;
+      if (step <= 10) return 3;
+      return 4;
+  };
+
+  return (
+    <>
+      <style>
+        {`@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");`}
+      </style>
+      
+      <div className="flex w-full h-screen bg-slate-100 overflow-hidden" style={{ fontFamily: "'Pretendard', sans-serif" }}>
+        
+        {/* --- LEFT PANEL --- */}
+        <div className="w-[260px] bg-[#ffcc00] text-slate-900 flex flex-col justify-between p-6 relative shadow-xl z-20 shrink-0">
+           <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-6">
+                    <div className="w-9 h-9 bg-white/90 rounded-full flex items-center justify-center shadow-sm">
+                        <Baby className="w-5 h-5 text-slate-900" />
+                    </div>
+                    <span className="font-extrabold tracking-wider text-sm text-slate-900 leading-tight">HAEON<br/>PEDIATRICS</span>
+                </div>
+                
+                <h1 className="text-2xl font-extrabold leading-tight mb-2 text-slate-900">
+                    우리 아이<br/>
+                    <span className="text-white drop-shadow-md">건강 문진표</span>
+                </h1>
+                
+                <div className="mt-6 space-y-2">
+                    {[
+                        { id: 1, label: "기본 정보", sub: "이름/출생" },
+                        { id: 2, label: "생활 습관", sub: "환경/식사/수면" },
+                        { id: 3, label: "건강 체크", sub: "병력/오장육부" },
+                        { id: 4, label: "분석 결과", sub: "우리 아이 패턴" }
+                    ].map((group) => (
+                        <div key={group.id} className={`p-3 rounded-lg transition-all duration-300 border-2 ${getActiveGroup() === group.id ? 'bg-slate-900 border-slate-900 text-[#ffcc00] shadow-md' : 'border-slate-900/10 text-slate-900 opacity-60'}`}>
+                            <div className="flex items-center justify-between mb-0.5">
+                                <span className="font-extrabold text-base">{group.label}</span>
+                                {getActiveGroup() === group.id && <Check className="w-4 h-4" />}
+                            </div>
+                            <div className={`text-[11px] font-medium ${getActiveGroup() === group.id ? 'text-white/80' : 'text-slate-800'}`}>
+                                {group.sub}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+           </div>
+
+           <div className="relative z-10 bg-white/40 p-3 rounded-lg border border-white/50 shadow-sm">
+                <div className="flex items-start gap-2">
+                    <AlertCircle className="w-4 h-4 text-slate-900 shrink-0 mt-0.5" />
+                    <p className="text-slate-900 text-xs font-bold leading-relaxed">
+                        전문의가 분석한<br/>결과를 확인하세요.
+                    </p>
+                </div>
+           </div>
+        </div>
+
+        {/* --- RIGHT PANEL --- */}
+        <div id="right-panel" className="flex-1 h-full bg-slate-50 relative flex flex-col">
+            <div className="h-1 bg-slate-200 w-full shrink-0">
+                <div className="h-full bg-[#ffcc00] transition-all duration-500" style={{ width: `${(step / totalSteps) * 100}%` }}></div>
+            </div>
+
+            <div className="flex-1 flex flex-col items-center overflow-y-auto px-12 pt-10 pb-4">
+                <div className="w-full max-w-5xl h-full flex flex-col justify-center">
+                    
+                    {/* Intro, Steps 2-9 omitted for conciseness but functionally identical */}
+                    {step === 1 && (
+                        <div className="animate-fade-in flex flex-col items-center max-w-2xl mx-auto text-center">
+                            <div className="w-20 h-20 bg-[#ffcc00] rounded-3xl flex items-center justify-center mb-8 shadow-lg rotate-3">
+                                <Info className="w-10 h-10 text-slate-900" />
+                            </div>
+                            <h2 className="text-3xl font-extrabold text-slate-800 mb-6 leading-tight">안녕하세요, <br/><span className="text-[#ff9900]">해온한의원</span>입니다.</h2>
+                            <div className="bg-white p-8 rounded-3xl border border-slate-200 shadow-xl space-y-6 relative overflow-hidden text-left">
+                                <div className="absolute top-0 left-0 w-2 h-full bg-[#ffcc00]"></div>
+                                <p className="text-lg text-slate-700 leading-relaxed font-medium">이 설문지는 아이의 몸과 마음의 건강상태를 <br/>종합적으로 점검하기 위한 사전 설문지입니다.</p>
+                                <p className="text-base text-slate-600 leading-relaxed">해온한의원은 한방소아청소년과 진료 경험이 풍부한 <br/><strong className="text-slate-800">전문의 및 전현직 교수</strong>가 진료합니다. <br/>해당되는 부분에 한해 성심껏 기록해주세요. 감사합니다.</p>
+                            </div>
+                            <button onClick={nextStep} className="mt-12 group flex items-center gap-3 px-12 py-5 bg-slate-900 text-[#ffcc00] rounded-2xl font-extrabold text-xl hover:bg-slate-800 shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95">설문 시작하기 <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" /></button>
+                        </div>
+                    )}
+
+                    {/* STEPS 2-9 (Kept same as previous logic) */}
+                    {step === 2 && (
+                        <div className="animate-fade-in flex flex-col gap-5">
+                            <SectionTitle icon={User} title="기본 정보" subtitle="아이의 현재 상태를 입력해주세요." />
+                            <div className="grid grid-cols-3 gap-5">
+                                <div><label className="block text-sm font-bold text-slate-700 mb-1.5">이름</label><input type="text" name="name" value={formData.name} onChange={handleInputChange} className="w-full p-3.5 border-2 border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none font-bold text-lg" placeholder="아이 이름" /></div>
+                                <div><label className="block text-sm font-bold text-slate-700 mb-1.5">체중 (kg)</label><input type="number" name="weight" value={formData.weight} onChange={handleInputChange} className="w-full p-3.5 border-2 border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none font-bold text-lg" placeholder="0" /></div>
+                                <div><label className="block text-sm font-bold text-slate-700 mb-1.5">키 (cm)</label><input type="number" name="height" value={formData.height} onChange={handleInputChange} className="w-full p-3.5 border-2 border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none font-bold text-lg" placeholder="0" /></div>
+                            </div>
+                            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                <label className="text-sm font-bold text-slate-700 mb-2.5 block">평소 건강 상태</label>
+                                <div className="flex gap-3 mb-3">{['건강한 편', '보통', '허약한 편'].map(opt => (<button key={opt} onClick={() => handleRadioLikeChange('healthStatus', opt)} className={`flex-1 py-2.5 rounded-xl border-2 font-bold text-base transition-all ${formData.healthStatus === opt ? 'bg-[#ffcc00] text-slate-900 border-[#ffcc00] shadow-md' : 'bg-white text-slate-500 border-slate-200 hover:border-[#ffcc00]'}`}>{opt}</button>))}</div>
+                                <div className="flex gap-5">
+                                    <label className="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" className="w-5 h-5 text-[#ffcc00] rounded focus:ring-[#ffcc00]" checked={formData.frequentColds} onChange={(e) => setFormData(p => ({...p, frequentColds: e.target.checked}))} /><span className="text-slate-800 font-bold text-sm">감기에 자주 걸림</span></label>
+                                    <label className="flex items-center gap-2.5 cursor-pointer"><input type="checkbox" className="w-5 h-5 text-[#ffcc00] rounded focus:ring-[#ffcc00]" checked={formData.suddenWeakness} onChange={(e) => setFormData(p => ({...p, suddenWeakness: e.target.checked}))} /><span className="text-slate-800 font-bold text-sm">최근 갑자기 허약해짐</span></label>
+                                </div>
+                            </div>
+                            <div className="flex-1">
+                                <label className="flex items-center gap-2 text-lg font-extrabold text-slate-800 mb-2"><div className="w-1.5 h-5 bg-red-500 rounded-full"></div>가장 불편한 증상 (주소증)</label>
+                                <textarea name="chiefComplaint" value={formData.chiefComplaint} onChange={handleInputChange} className="w-full h-28 p-4 border-2 border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none resize-none text-slate-800 font-medium text-lg placeholder-slate-400 shadow-sm" placeholder="어디가 불편해서 오셨나요?"></textarea>
+                            </div>
+                        </div>
+                    )}
+                    {step === 3 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Baby} title="출생 정보" subtitle="태어날 때의 기억을 떠올려주세요." /> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md grid grid-cols-2 gap-6"> <div> <label className="block text-sm font-bold text-slate-700 mb-1.5">출생 체중</label> <div className="flex items-center gap-3 bg-slate-50 rounded-xl border border-slate-300 p-3.5"> <input type="text" name="birthWeight" value={formData.birthWeight} onChange={handleInputChange} className="flex-1 outline-none text-right font-bold text-slate-800 bg-transparent text-lg" placeholder="0" /> <span className="text-slate-500 font-bold text-sm">kg</span> </div> </div> <div> <label className="block text-sm font-bold text-slate-700 mb-1.5">모유 수유 기간</label> <div className="flex items-center gap-3 bg-slate-50 rounded-xl border border-slate-300 p-3.5"> <input type="text" name="breastFeedingMonth" value={formData.breastFeedingMonth} onChange={handleInputChange} className="flex-1 outline-none text-right font-bold text-slate-800 bg-transparent text-lg" placeholder="0" /> <span className="text-slate-500 font-bold text-sm">개월</span> </div> </div> <div className="col-span-2"> <label className="block text-sm font-bold text-slate-700 mb-2">분만 형태</label> <div className="flex gap-4"> {['자연분만', '제왕절개'].map(opt => ( <label key={opt} className={`flex-1 flex items-center justify-center gap-2 p-3.5 rounded-xl border-2 cursor-pointer transition-all ${formData.isNaturalBirth === opt ? 'border-[#ffcc00] bg-[#fff9e0]' : 'border-slate-200 hover:bg-slate-50'}`}> <input type="radio" name="isNaturalBirth" value={opt} checked={formData.isNaturalBirth === opt} onChange={handleInputChange} className="w-5 h-5 text-[#ffcc00] focus:ring-[#ffcc00]" /> <span className="text-slate-800 font-bold text-base">{opt}</span> </label> ))} </div> </div> <div className="col-span-2 space-y-4"> <div> <label className="block text-sm font-bold text-slate-700 mb-1.5">출생 직후 특이사항 (황달, 감염 등)</label> <input type="text" name="birthIssues" value={formData.birthIssues} onChange={handleInputChange} className="w-full p-3.5 border border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none text-slate-800 text-base" placeholder="특이사항이 없다면 비워두세요" /> </div> <div> <label className="block text-sm font-bold text-slate-700 mb-1.5">임신 중 모친 질환</label> <input type="text" name="momPregnancyIllness" value={formData.momPregnancyIllness} onChange={handleInputChange} className="w-full p-3.5 border border-slate-300 rounded-xl bg-white focus:border-[#ffcc00] outline-none text-slate-800 text-base" placeholder="없으면 비워두세요" /> </div> </div> </div> </div> )}
+                    {step === 4 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Home} title="생활 환경 & 양육" subtitle="아이의 양육 환경을 체크합니다." /> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-3 text-base border-b border-slate-100 pb-2">함께 사는 사람 (다중선택)</h4> <CheckboxGroup category="caregivers" items={['아빠', '엄마', '조부모', '형제/자매', '육아도우미']} cols={3} /> <input type="text" name="caregiversOther" value={formData.caregiversOther} onChange={handleInputChange} className="mt-3 w-full p-3 text-sm border-2 border-slate-200 rounded-xl outline-none focus:border-[#ffcc00]" placeholder="기타 동거인 직접 입력" /> </div> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-3 text-base border-b border-slate-100 pb-2">놀이 환경</h4> <div className="grid grid-cols-2 gap-5"> <div> <label className="text-sm font-bold text-slate-500 block mb-1.5">주 양육자</label> <input type="text" name="mainPlaymate" value={formData.mainPlaymate} onChange={handleInputChange} className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800" placeholder="주로 놀아주는 사람" /> </div> <div className="flex items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200"> <span className="text-sm text-slate-600 font-bold shrink-0">하루 평균</span> <input type="text" name="playTime" value={formData.playTime} onChange={handleInputChange} className="flex-1 p-1 text-center border-b-2 border-[#ffcc00] bg-transparent outline-none font-extrabold text-lg text-slate-900" /> <span className="text-sm text-slate-1500 font-bold">시간 놀이</span> </div> <div className="col-span-2"> <label className="text-sm font-bold text-slate-500 block mb-2">양육 방식</label> <CheckboxGroup category="parentingStyle" items={['자유로운 편', '엄격한 편']} cols={2} /> </div> </div> </div> </div> )}
+                    {step === 5 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Bath} title="대소변 및 배변습관" subtitle="아이의 배변 상태를 확인합니다." /> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md grid grid-cols-2 gap-6"> <div> <p className="text-base font-bold text-slate-800 mb-3">대소변 가리기</p> <CheckboxGroup category="pottyStatus" items={['대변 가림', '소변 가림', '밤에 소변 실수(야뇨)', '못 가림(기저귀)']} /> </div> <div className="border-l border-slate-100 pl-6"> <p className="text-base font-bold text-slate-800 mb-3">변 상태 Check</p> <CheckboxGroup category="stoolStatus" items={['무른 변', '변비 (토끼똥)', '항생제 복용시 설사', '잦은 설사/복통']} /> <div className="mt-6 flex items-center gap-3 bg-[#fff9e0] p-3.5 rounded-xl border border-[#ffcc00] justify-center"> <span className="text-sm font-bold text-slate-800">일주일 평균</span> <input type="text" name="stoolFreq" value={formData.stoolFreq} onChange={handleInputChange} className="w-14 p-1 text-center border-b-2 border-[#ffcc00] bg-white font-extrabold text-xl text-slate-900" /> <span className="text-sm font-bold text-slate-800">회 대변</span> </div> </div> </div> </div> )}
+                    {step === 6 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Utensils} title="식사 & 수면 습관" subtitle="잘 먹고 잘 자는지 확인합니다." /> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2 text-base border-b border-slate-100 pb-2"> <Utensils className="w-4 h-4 text-amber-500" /> 식사 습관 </h4> <div className="mb-4"> <CheckboxGroup category="dietHabits" items={['식사를 즐겨함', '억지로 먹어야 함', '편식이 심함', '과식하는 편', '아침을 잘 안 먹음']} cols={2} /> </div> <div> <p className="text-sm font-bold text-slate-600 mb-2">선호 음식 & 알레르기</p> <div className="flex gap-4 mb-2"> <div className="flex-1"><CheckboxGroup category="foodPrefs" items={['육류 위주', '탄산음료', '과자/단 음식 과다']} cols={1} /></div> <div className="flex-1"> <input type="text" name="allergyFood" value={formData.allergyFood} onChange={handleInputChange} className="w-full h-full p-3.5 text-base border-2 border-slate-200 rounded-xl outline-none focus:border-[#ffcc00] bg-slate-50" placeholder="알레르기 음식 (직접 입력)" /> </div> </div> </div> </div> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-3 flex items-center gap-2 text-base border-b border-slate-100 pb-2"> <Moon className="w-4 h-4 text-indigo-500" /> 수면 습관 </h4> <div className="grid grid-cols-2 gap-6"> <CheckboxGroup category="sleepHabits" items={['혼자 잠', '부모와 함께 잠', '11시 이후 취침', '낮잠을 잠', '자다 자주 깸']} /> <div className="flex flex-col justify-center bg-indigo-50 p-5 rounded-2xl border border-indigo-100"> <label className="text-base font-bold text-indigo-900 mb-1.5 text-center">평균 취침 시각</label> <input type="text" name="sleepTime" value={formData.sleepTime} onChange={handleInputChange} className="w-full p-3 bg-white border-2 border-indigo-200 rounded-xl text-center font-extrabold text-indigo-900 text-xl" placeholder="밤 10시" /> </div> </div> </div> </div> )}
+                    {step === 7 && ( <div className="animate-fade-in flex flex-col gap-3"> <SectionTitle icon={Smile} title="정서 & 교육" subtitle="아이의 마음과 생활을 확인합니다." /> <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-md space-y-5"> <div> <p className="text-sm font-bold text-slate-500 mb-2">사회성</p> <CheckboxGroup category="socialType" items={['친구와 잘 어울림', '혼자 놀기 좋아함', '트러블 잦음', '친구가 많음']} cols={2} /> </div> <div> <p className="text-sm font-bold text-slate-500 mb-2">성격/기질</p> <CheckboxGroup category="emotionType" items={['낯을 심하게 가림', '겁/무서움 많음', '잘 우는 편', '잘 흥분함', '고집이 셈', '짜증 섞인 표현']} cols={3} /> </div> <div> <p className="text-sm font-bold text-slate-500 mb-2">화났을 때 행동</p> <CheckboxGroup category="angerExpression" items={['말을 안 함', '물건 던짐', '욕설/나쁜말', '혼자 도망감']} cols={4} /> </div> </div> <div className="p-6 rounded-2xl border-2 border-slate-200 bg-white shadow-sm space-y-3"> <div className="flex items-center gap-4"> <label className="text-base font-bold text-slate-800 w-24">영상 시청</label> <input type="text" name="screenTime" value={formData.screenTime} onChange={handleInputChange} className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-900" placeholder="하루 O시간" /> </div> <div className="flex items-center gap-4"> <label className="text-base font-bold text-slate-800 w-24">기관 생활</label> <input type="text" name="institutionTime" value={formData.institutionTime} onChange={handleInputChange} className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-900" placeholder="어린이집/유치원 하루 O시간" /> </div> <div className="flex items-center gap-4"> <label className="text-base font-bold text-slate-800 w-24">교육/활동</label> <input type="text" name="education" value={formData.education} onChange={handleInputChange} className="flex-1 p-3 bg-slate-50 border border-slate-200 rounded-xl text-base font-bold text-slate-900" placeholder="영어, 미술, 태권도 등" /> </div> </div> </div> )}
+                    {step === 8 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Stethoscope} title="과거력 & 체질" subtitle="아이의 병력을 체크합니다." /> <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-5 text-lg border-b border-slate-100 pb-2">병력 확인</h4> <div className="flex gap-5 mb-5"> <label className="flex-1 flex items-center justify-center gap-3 cursor-pointer bg-slate-50 px-5 py-4 rounded-xl border border-slate-200 hover:bg-white hover:border-[#ffcc00] transition-colors shadow-sm"> <input type="checkbox" className="w-5 h-5 text-[#ffcc00] rounded" checked={formData.surgeryHistory} onChange={(e) => setFormData(p => ({...p, surgeryHistory: e.target.checked}))} /> <span className="text-slate-800 font-bold text-base">수술 경험</span> </label> <label className="flex-1 flex items-center justify-center gap-3 cursor-pointer bg-slate-50 px-5 py-4 rounded-xl border border-slate-200 hover:bg-white hover:border-[#ffcc00] transition-colors shadow-sm"> <input type="checkbox" className="w-5 h-5 text-[#ffcc00] rounded" checked={formData.hospitalHistory} onChange={(e) => setFormData(p => ({...p, hospitalHistory: e.target.checked}))} /> <span className="text-slate-800 font-bold text-base">입원 경험</span> </label> </div> <input type="text" name="geneticDisease" value={formData.geneticDisease} onChange={handleInputChange} className="w-full p-4 bg-slate-50 border-2 border-slate-200 rounded-xl outline-none focus:border-[#ffcc00]" placeholder="유전 질환 혹은 기타 병력 직접 입력" /> </div> <div className="p-6 bg-white rounded-2xl border border-slate-200 shadow-md"> <h4 className="font-bold text-slate-800 mb-5 text-lg border-b border-slate-100 pb-2">특이 체질 (알레르기)</h4> <CheckboxGroup category="specialConstitution" items={['아토피 피부염', '천식', '비염/알레르기']} cols={3} /> </div> </div> )}
+                    {step === 9 && ( <div className="animate-fade-in flex flex-col gap-6"> <SectionTitle icon={Activity} title="오장육부 체크" subtitle="해당되는 증상을 모두 선택해주세요." /> <div className="grid grid-cols-2 gap-3.5"> <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white"> <div className="bg-slate-600 px-4 py-2 flex items-center gap-2"><Activity className="w-4 h-4 text-white" /><span className="font-extrabold text-white text-base">간(肝)</span></div> <div className="p-4"><CheckboxGroup category="sysLiver" items={['짜증/화가 많아요', '근육통이 있어요', '코피가 자주나요', '눈이 피로해요', '안색이 좋지 않아요']} /></div> </div> <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white"> <div className="bg-rose-500 px-4 py-2 flex items-center gap-2"><Heart className="w-4 h-4 text-white" /><span className="font-extrabold text-white text-base">심(心)</span></div> <div className="p-4"><CheckboxGroup category="sysHeart" items={['두근거림이 있어요', '자다가 자주 깨요', '잘 놀라요', '손발에 땀이 나요', '구내염이 잦아요']} /></div> </div> <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white"> <div className="bg-[#ffcc00] px-4 py-2 flex items-center gap-2"><Utensils className="w-4 h-4 text-slate-900" /><span className="font-extrabold text-slate-900 text-base">비(脾)</span></div> <div className="p-4"><CheckboxGroup category="sysSpleen" items={['입맛이 없어요', '복통/멀미가 있어요', '설사/구토가 있어요', '혀가 자주 갈라져요', '얼굴이 누렇게 떠요']} /></div> </div> <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white"> <div className="bg-sky-500 px-4 py-2 flex items-center gap-2"><Wind className="w-4 h-4 text-white" /><span className="font-extrabold text-white text-base">폐(肺)</span></div> <div className="p-4"><CheckboxGroup category="sysLung" items={['감기가 잦아요', '기침/가래가 있어요', '추위에 민감해요', '비염이 있어요', '폐렴으로 입원한 적이 있어요']} /></div> </div> <div className="border border-slate-200 rounded-2xl overflow-hidden shadow-sm bg-white col-span-2"> <div className="bg-slate-800 px-4 py-2 flex items-center gap-2"><Droplets className="w-4 h-4 text-white" /><span className="font-extrabold text-white text-base">신(腎)</span></div> <div className="p-4"><CheckboxGroup category="sysKidney" items={['눈 주위가 자주 부어요', '소변 볼 때 불편해요', '머리카락, 손톱이 약해요', '신우신염 걸린 적이 있어요', '성장통/요통이 있어요']} cols={3} /></div> </div> </div> </div> )}
+
+                    {/* STEP 10: Completion & Name Input */}
+                    {step === 10 && (
+                        <div className="animate-fade-in h-full flex flex-col items-center justify-center text-center">
+                            <div className="w-24 h-24 bg-[#fff9e0] text-[#ffcc00] rounded-full flex items-center justify-center mb-6 shadow-2xl ring-4 ring-[#ffcc00]">
+                                <Smile className="w-12 h-12" />
+                            </div>
+                            <h2 className="text-3xl font-extrabold text-slate-900 mb-3">꼼꼼한 답변 감사합니다.</h2>
+                            <p className="text-slate-600 mb-10 text-xl font-medium">보호자 성함을 입력 해주세요.</p>
+                            
+                            <div className="w-full max-w-lg bg-white p-6 rounded-3xl border border-slate-200 shadow-xl mb-8">
+                                <label className="block text-left text-base font-bold text-slate-600 mb-3">보호자 성함</label>
+                                <input type="text" name="guardianName" value={formData.guardianName} onChange={handleInputChange} className="w-full p-4 border-2 border-slate-300 rounded-2xl bg-slate-50 focus:bg-white focus:border-[#ffcc00] text-xl outline-none font-bold text-slate-900" placeholder="어머니/아버지 성함" />
+                            </div>
+
+                            <p className="text-slate-500 mb-12 text-lg font-medium max-w-lg">작성하신 내용을 바탕으로 전문가의 보다 섬세한 진료로 보답하겠습니다.</p>
+                            
+                            <button onClick={nextStep} className="group flex items-center gap-3 px-16 py-5 bg-[#ffcc00] text-slate-900 rounded-2xl font-extrabold text-xl hover:bg-[#e6b800] shadow-2xl transition-all transform hover:-translate-y-1 active:scale-95">작성 완료 및 결과 분석 <ArrowRight className="w-6 h-6 group-hover:translate-x-1" /></button>
+                        </div>
+                    )}
+
+                    {/* STEP 11: Result Analysis Dashboard */}
+                    {step === 11 && (
+                        <div className="animate-fade-in w-full h-full flex flex-col py-6">
+                            <div className="flex justify-between items-end mb-6">
+                                <div>
+                                    <h2 className="text-3xl font-black text-slate-800 flex items-center gap-2">
+                                        <FileText className="text-[#ffcc00]" /> {formData.name || '우리 아이'} 건강 분석 리포트
+                                    </h2>
+                                    <p className="text-slate-500 font-medium mt-1">해온한의원에서 분석한 아이의 현재 건강 패턴입니다.</p>
+                                </div>
+                                <div className="flex gap-2">
+                                    {/* Added: Text Copy Button restored next to Image Download button */}
+                                    <button 
+                                        onClick={copyToClipboard} 
+                                        className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all shadow-md active:scale-95 border-2 ${copied ? 'bg-green-50 border-green-500 text-green-700' : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'}`}
+                                    >
+                                        {copied ? <Check className="w-4 h-4" /> : <Clipboard className="w-4 h-4" />}
+                                        {copied ? '복사 완료!' : '결과 텍스트 복사'}
+                                    </button>
+                                    <button 
+                                        onClick={downloadResultImage} 
+                                        disabled={isGeneratingImage}
+                                        className="flex items-center gap-2 px-6 py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-700 transition-all shadow-md active:scale-95"
+                                    >
+                                        {isGeneratingImage ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                                        이미지로 저장하기
+                                    </button>
+                                </div>
+                            </div>
+
+                            {/* Result Card for Capturing */}
+                            <div ref={resultRef} id="result-card" className="bg-white p-10 rounded-[40px] border border-slate-200 shadow-2xl flex flex-col gap-10">
+                                <div className="flex justify-between items-start border-b border-slate-100 pb-8">
+                                    <div className="flex gap-12">
+                                        <div><span className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">NAME</span><span className="text-2xl font-black text-slate-800">{formData.name || '-'}</span></div>
+                                        <div><span className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">BODY</span><span className="text-2xl font-black text-slate-800">{formData.height || '-'}cm / {formData.weight || '-'}kg</span></div>
+                                        <div><span className="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">DATE</span><span className="text-2xl font-black text-slate-800">{new Date().toLocaleDateString()}</span></div>
+                                    </div>
+                                    <div className="text-right">
+                                        <div className="inline-block px-4 py-1.5 rounded-full bg-[#fff9e0] text-[#ffcc00] text-sm font-black mb-1">보호자: {formData.guardianName || '-'}</div>
+                                        <div className="text-xs font-bold text-slate-400">HAEON PEDIATRICS CLINIC</div>
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-12 gap-12">
+                                    <div className="col-span-5 flex flex-col items-center justify-center bg-slate-50/50 rounded-[30px] p-8 border border-slate-50">
+                                        <h4 className="text-lg font-black text-slate-800 mb-8 flex items-center gap-2">
+                                            <div className="w-2 h-2 rounded-full bg-[#ffcc00]"></div> 오장육부 평형 패턴
+                                        </h4>
+                                        <RadarChart data={calculateAnalysis().organScores} />
+                                        <div className="mt-8 text-center space-y-2">
+                                            <p className="text-sm font-bold text-slate-500 leading-relaxed italic">
+                                                * 점수가 높을수록 해당 장기의 기운이 <br/> 세심한 관리가 필요함을 뜻합니다.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="col-span-7 flex flex-col gap-8">
+                                        <div className="bg-[#fffdf5] p-8 rounded-[30px] border border-[#ffed99]/30">
+                                            <h4 className="text-lg font-black text-slate-800 mb-6 flex items-center gap-2">
+                                                <Heart className="w-5 h-5 text-rose-500 fill-rose-500" /> 기혈수(氣血水) 변증 분석
+                                            </h4>
+                                            <div className="space-y-4">
+                                                {Object.entries(calculateAnalysis().patternScores).map(([key, value]) => (
+                                                    <div key={key}>
+                                                        <div className="flex justify-between items-center mb-1.5 px-1">
+                                                            <span className="text-sm font-bold text-slate-700">{key}</span>
+                                                            <span className="text-xs font-black text-slate-400">{value}%</span>
+                                                        </div>
+                                                        <div className="h-3 bg-slate-200/50 rounded-full overflow-hidden">
+                                                            <div 
+                                                                className={`h-full rounded-full transition-all duration-1000 ${value > 60 ? 'bg-[#ffcc00]' : 'bg-slate-300'}`}
+                                                                style={{ width: `${value}%` }}
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        <div className="bg-slate-50 p-8 rounded-[30px] border border-slate-100">
+                                            <h4 className="text-lg font-black text-slate-800 mb-4 flex items-center gap-2">
+                                                <Stethoscope className="w-5 h-5 text-sky-500" /> 진료 가이드 제언
+                                            </h4>
+                                            <p className="text-slate-600 font-medium leading-relaxed">
+                                                작성해주신 주소증(<span className="text-slate-900 font-bold">{formData.chiefComplaint || '상담 요청'}</span>)과 
+                                                패턴 분석 결과, 아이는 현재 <span className="text-indigo-600 font-bold">오장의 불균형이 시작된 상태</span>로 보입니다. 
+                                                진료실에서 보다 세밀한 복진과 맥진을 통해 맞춤형 한방 치료 계획을 수립하겠습니다.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="text-center pt-4 opacity-50 flex items-center justify-center gap-4">
+                                    <div className="h-px flex-1 bg-slate-200"></div>
+                                    <span className="text-[10px] font-bold tracking-[0.3em] text-slate-400">AUTHENTICATED BY HAEON CLINIC SPECIALIST TEAM</span>
+                                    <div className="h-px flex-1 bg-slate-200"></div>
+                                </div>
+                            </div>
+
+                            <div className="mt-12 flex justify-center gap-4">
+                                <button 
+                                    onClick={() => setShowResetConfirm(true)} 
+                                    className="px-8 py-4 rounded-2xl border-2 border-slate-200 text-slate-400 hover:text-slate-600 hover:border-slate-300 flex items-center gap-2 text-base transition-all font-bold"
+                                >
+                                    <RefreshCw className="w-5 h-5" /> 문진표 새로 작성
+                                </button>
+                                {showResetConfirm && (
+                                    <div className="flex items-center gap-2 animate-in fade-in slide-in-from-left-2">
+                                        <button onClick={executeReset} className="px-5 py-3 bg-red-500 text-white rounded-xl font-bold text-sm">진짜 초기화</button>
+                                        <button onClick={() => setShowResetConfirm(false)} className="px-5 py-3 bg-slate-200 text-slate-700 rounded-xl font-bold text-sm">취소</button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* Footer Nav */}
+            {![1, 10, 11].includes(step) && (
+                <div className="h-[80px] border-t border-slate-200 bg-white px-8 flex justify-between items-center shrink-0 shadow-[0_-5px_15px_rgba(0,0,0,0.02)] z-30">
+                    <button onClick={prevStep} className="flex items-center gap-2 px-8 py-3 rounded-xl font-bold text-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all">
+                        <ArrowLeft className="w-6 h-6" /> 이전
+                    </button>
+                    <button onClick={nextStep} className="flex items-center gap-3 px-10 py-3 bg-[#ffcc00] text-slate-900 rounded-xl font-extrabold text-lg hover:bg-[#e6b800] shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5 active:scale-95">
+                        다음 단계 <ArrowRight className="w-6 h-6" />
+                    </button>
+                </div>
+            )}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default App;

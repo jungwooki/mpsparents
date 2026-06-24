@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MPS Mini App</title>
+  </head>
+  <body>
+    <h1>MPS Mini App</h1>
+
+    <label>메모:</label><br />
+    <input id="memo" type="text" placeholder="예: 무릎 통증, 2주, 운동 시 악화" style="width: 420px;" />
+    <button id="btn">보내기</button>
+
+    <p id="result" style="margin-top: 16px;"></p>
+
+    <script>
+  const memoEl = document.getElementById("memo");
+  const resultEl = document.getElementById("result");
+  const btn = document.getElementById("btn");
+
+  btn.addEventListener("click", async () => {
+    const memo = memoEl.value;
+
+    const res = await fetch("/api/generate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ memo }),
+    });
+
+    const data = await res.json();
+    resultEl.textContent = data.text;
+  });
+</script>
+  </body>
+</html>

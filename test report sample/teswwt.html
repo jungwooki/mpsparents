@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>해온한의원 통증 재활 클리닉 문진표</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- html2canvas (이미지 저장용) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Pretendard Font -->
+    <link
+        rel="stylesheet"
+        as="style"
+        crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css"
+    />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            primary: '#FDCB02',
+                            primaryHover: '#E5B700',
+                        },
+                        ink: {
+                            main: '#222222',
+                            muted: '#555555',
+                        },
+                        bg: {
+                            main: '#F8F9FA',
+                            surface: '#FFFFFF',
+                        },
+                        accent: {
+                            main: '#E9ECEF',
+                            hover: '#DEE2E6',
+                        }
+                    },
+                    borderRadius: {
+                        md: '6px',
+                        lg: '8px',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F8F9FA;
+            font-family: 'Pretendard', sans-serif;
+            color: #222222;
+            -webkit-font-smoothing: antialiased;
+            font-size: 1.1rem;
+        }
+
+        .chip-checkbox input[type="checkbox"],
+        .chip-radio input[type="radio"] {
+            display: none;
+        }
+
+        .chip-checkbox label,
+        .chip-radio label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1.2rem;
+            background-color: #E9ECEF;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 1.1rem;
+            color: #222222;
+            font-weight: 500;
+        }
+
+        .chip-checkbox label:hover,
+        .chip-radio label:hover {
+            background-color: #DEE2E6;
+        }
+
+        .chip-checkbox input[type="checkbox"]:checked + label,
+        .chip-radio input[type="radio"]:checked + label {
+            background-color: #FFFFFF;
+            color: #222222;
+            border-color: #FDCB02;
+            font-weight: 700;
+            box-shadow: 0 0 0 1px #FDCB02;
+        }
+
+        .scale-radio input[type="radio"] {
+            display: none;
+        }
+
+        .scale-radio label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3.5rem;
+            height: 3.5rem;
+            background-color: #FFFFFF;
+            border: 2px solid #E9ECEF;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #222222;
+        }
+
+        .scale-radio label:hover {
+            background-color: #E9ECEF;
+        }
+
+        .scale-radio input[type="radio"]:checked + label {
+            background-color: #FDCB02;
+            color: #222222;
+            border-color: #FDCB02;
+            transform: scale(1.05);
+            font-weight: 800;
+        }
+
+        .section-title {
+            color: #222222;
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border-bottom: 2px solid #E9ECEF;
+            padding-bottom: 0.8rem;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            background-color: #FDCB02;
+            border-radius: 2px;
+        }
+
+        .input-focus {
+            background-color: #E9ECEF;
+            border: 2px solid transparent;
+        }
+
+        .input-focus:focus {
+            outline: none;
+            background-color: #FFFFFF;
+            border-color: #FDCB02;
+            box-shadow: 0 0 0 1px #FDCB02;
+        }
+
+        .step-container {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== 인체 맵 ===== */
+        #interactive-body-map,
+        .result-body-map {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #FFFFFF;
+            border-radius: 8px;
+            border: 2px solid #E9ECEF;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        #interactive-body-map {
+            cursor: crosshair;
+            touch-action: none;
+        }
+
+        #interactive-body-map.viewer-mode,
+        .result-body-map.viewer-mode {
+            cursor: default;
+        }
+
+        #interactive-body-map img,
+        .result-body-map img {
+            display: block;
+            width: 100%;
+            height: auto;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .pain-marker {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background-color: rgba(253, 203, 2, 0.7);
+            border: 3px solid #FDCB02;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        .pain-marker::after {
+            content: '×';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #222222;
+            font-size: 16px;
+            font-weight: 900;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .pain-marker:hover::after {
+            opacity: 1;
+        }
+
+        .result-body-map .pain-marker {
+            pointer-events: none;
+            cursor: default;
+        }
+
+        .result-body-map .pain-marker::after {
+            display: none;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-10 flex justify-center min-h-screen">
+
+    <!-- 토스트 -->
+    <div
+        id="toast"
+        class="fixed top-10 left-1/2 transform -translate-x-1/2 bg-ink-main text-white font-bold px-8 py-4 rounded-full shadow-2xl transition-all duration-300 opacity-0 pointer-events-none z-50 text-center text-lg"
+    >
+        메시지
+    </div>
+
+    <!-- 메인 컨테이너 -->
+    <div
+        id="app"
+        class="w-full max-w-4xl bg-bg-surface shadow-lg border border-accent-main rounded-lg overflow-hidden flex flex-col"
+    >
+        <div class="h-2 w-full bg-ink-main"></div>
+
+        <!-- 헤더 영역 -->
+        <div class="bg-white pt-8 pb-6 px-8 text-center border-b border-accent-main relative">
+            <h1 class="text-3xl font-extrabold mb-2 text-ink-main tracking-tight">통증 재활 클리닉 문진표</h1>
+            <p class="text-ink-muted text-lg font-medium">통증 너머의 일상을 찾다, <strong class="text-ink-main">해온한의원</strong></p>
+
+            <div class="mt-8 max-w-2xl mx-auto">
+                <div class="flex justify-between text-sm font-bold text-ink-muted mb-2 px-1">
+                    <span id="step-text-1" class="text-brand-primary">1. 기본정보 & 부위</span>
+                    <span id="step-text-2">2. 증상 상세</span>
+                    <span id="step-text-3">3. 생활 및 기저질환</span>
+                </div>
+                <div class="w-full h-3 bg-accent-main rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-brand-primary transition-all duration-500 ease-out" style="width: 33.33%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 폼 -->
+        <form id="questionnaire-form" class="flex-grow flex flex-col relative">
+            <!-- ================= STEP 1 ================= -->
+            <div id="step-1" class="step-container p-8 md:p-12 space-y-12">
+                <div>
+                    <h2 class="section-title">기본 정보</h2>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="flex-1 max-w-md">
+                            <label class="block text-lg font-bold text-ink-main mb-3">성함을 입력해주세요 <span class="text-red-500">*</span></label>
+                            <input type="text" id="patient_name" name="patient_name" placeholder="예) 홍길동" class="w-full p-4 rounded-md input-focus transition-all text-ink-main font-bold text-lg placeholder-ink-muted/50" />
+                            <p id="name-error" class="text-red-500 text-sm mt-2 hidden font-bold">성함을 꼭 입력해주세요.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">1. 불편한 부위를 알려주세요.</h2>
+
+                    <div class="mb-10">
+                        <p class="text-lg font-bold text-ink-main mb-2">이미지 터치로 아픈 부위 표시</p>
+                        <p class="text-base text-ink-muted mb-5 font-medium">
+                            아래 그림에서 <strong class="text-brand-primary">아픈 부위를 터치(클릭)</strong>하여 표시해주세요.<br />
+                            잘못 누른 경우 점을 다시 누르면 지워집니다.
+                        </p>
+
+                        <div id="interactive-body-map">
+                            <img
+                                src="image_d7d850.png"
+                                alt="인체 그림 (좌측, 후면, 전면, 우측)"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="mb-8 p-6 bg-bg-main rounded-md border border-accent-main">
+                        <p class="text-lg font-bold text-ink-main mb-4">척추 및 중앙 부위 (추가 선택)</p>
+                        <div class="flex flex-wrap gap-3 chip-checkbox">
+                            <div><input type="checkbox" id="p_neck" name="pain_area" value="목" /><label for="p_neck">목</label></div>
+                            <div><input type="checkbox" id="p_back" name="pain_area" value="등" /><label for="p_back">등</label></div>
+                            <div><input type="checkbox" id="p_waist" name="pain_area" value="허리" /><label for="p_waist">허리</label></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 bg-bg-main rounded-md border border-accent-main">
+                        <p class="text-lg font-bold text-ink-main mb-4">좌/우 부위 (추가 선택)</p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 chip-checkbox">
+                            <div><input type="checkbox" id="p_sh_l" name="pain_area" value="어깨(좌)" /><label class="w-full text-center" for="p_sh_l">어깨 (좌)</label></div>
+                            <div><input type="checkbox" id="p_sh_r" name="pain_area" value="어깨(우)" /><label class="w-full text-center" for="p_sh_r">어깨 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_arm_l" name="pain_area" value="팔/팔꿈치(좌)" /><label class="w-full text-center" for="p_arm_l">팔/팔꿈치 (좌)</label></div>
+                            <div><input type="checkbox" id="p_arm_r" name="pain_area" value="팔/팔꿈치(우)" /><label class="w-full text-center" for="p_arm_r">팔/팔꿈치 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_hand_l" name="pain_area" value="손/손목(좌)" /><label class="w-full text-center" for="p_hand_l">손/손목 (좌)</label></div>
+                            <div><input type="checkbox" id="p_hand_r" name="pain_area" value="손/손목(우)" /><label class="w-full text-center" for="p_hand_r">손/손목 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_pelvis_l" name="pain_area" value="골반/엉덩이(좌)" /><label class="w-full text-center" for="p_pelvis_l">골반/엉덩이 (좌)</label></div>
+                            <div><input type="checkbox" id="p_pelvis_r" name="pain_area" value="골반/엉덩이(우)" /><label class="w-full text-center" for="p_pelvis_r">골반/엉덩이 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_thigh_l" name="pain_area" value="허벅지(좌)" /><label class="w-full text-center" for="p_thigh_l">허벅지 (좌)</label></div>
+                            <div><input type="checkbox" id="p_thigh_r" name="pain_area" value="허벅지(우)" /><label class="w-full text-center" for="p_thigh_r">허벅지 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_knee_l" name="pain_area" value="무릎(좌)" /><label class="w-full text-center" for="p_knee_l">무릎 (좌)</label></div>
+                            <div><input type="checkbox" id="p_knee_r" name="pain_area" value="무릎(우)" /><label class="w-full text-center" for="p_knee_r">무릎 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_calf_l" name="pain_area" value="종아리(좌)" /><label class="w-full text-center" for="p_calf_l">종아리 (좌)</label></div>
+                            <div><input type="checkbox" id="p_calf_r" name="pain_area" value="종아리(우)" /><label class="w-full text-center" for="p_calf_r">종아리 (우)</label></div>
+
+                            <div><input type="checkbox" id="p_foot_l" name="pain_area" value="발/발목(좌)" /><label class="w-full text-center" for="p_foot_l">발/발목 (좌)</label></div>
+                            <div><input type="checkbox" id="p_foot_r" name="pain_area" value="발/발목(우)" /><label class="w-full text-center" for="p_foot_r">발/발목 (우)</label></div>
+                        </div>
+                    </div>
+
+                    <input type="text" name="pain_area_detail" placeholder="기타 부위나 방사통(뻗치는 통증)이 있다면 간단히 적어주세요." class="w-full mt-6 p-4 rounded-md input-focus text-lg text-ink-main placeholder-ink-muted/50 font-medium" />
+                </div>
+
+                <div class="flex justify-end pt-8 border-t border-accent-main">
+                    <button type="button" onclick="nextStep(1)" class="bg-ink-main hover:bg-black text-white font-bold py-4 px-12 rounded-md shadow-sm hover:shadow transition-all text-xl flex items-center gap-2">
+                        다음 페이지
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= STEP 2 ================= -->
+            <div id="step-2" class="step-container hidden p-8 md:p-12 space-y-12">
+                <div>
+                    <h2 class="section-title">2. 어떻게 통증이 시작되었나요?</h2>
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-lg font-bold text-ink-main mb-4">시작 계기 <span class="text-base text-ink-muted font-normal">(중복 선택 가능)</span></label>
+                            <div class="flex flex-wrap gap-3 chip-checkbox">
+                                <div><input type="checkbox" id="cause1" name="pain_cause" value="넘어지거나 다친 적이 있다" /><label for="cause1">넘어지거나 다친 적이 있다</label></div>
+                                <div><input type="checkbox" id="cause2" name="pain_cause" value="평소에 많이 사용한다" /><label for="cause2">평소에 많이 사용한다</label></div>
+                                <div><input type="checkbox" id="cause3" name="pain_cause" value="특별한 계기를 잘 모르겠다" /><label for="cause3">특별한 계기를 잘 모르겠다</label></div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-bold text-ink-main mb-4">발생 시기 <span class="text-base text-ink-muted font-normal">(통증이 시작된 지 얼마나 되셨나요?)</span></label>
+                            <div class="flex items-center gap-3">
+                                <input type="number" name="pain_duration_num" min="1" class="w-32 p-4 rounded-md input-focus font-bold text-ink-main text-center text-xl" placeholder="숫자" />
+                                <select name="pain_duration_unit" class="p-4 rounded-md input-focus font-bold text-ink-main text-xl appearance-none pr-10 relative cursor-pointer" style="background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23222222%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1.2em;">
+                                    <option value="일">일 전</option>
+                                    <option value="주">주 전</option>
+                                    <option value="개월">개월 전</option>
+                                    <option value="년">년 전</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">3. 통증의 강도는 어느 정도인가요?</h2>
+                    <p class="text-base text-ink-muted mb-6 font-medium">전혀 아프지 않은 상태가 '0', 상상할 수 있는 가장 심한 통증이 '10' 입니다.</p>
+
+                    <div class="space-y-10 p-8 bg-bg-main rounded-md border border-accent-main">
+                        <div>
+                            <label class="block text-xl font-bold text-ink-main mb-5">현재 통증</label>
+                            <div class="flex flex-wrap gap-2 sm:gap-3 scale-radio" id="current-pain-scale"></div>
+                        </div>
+                        <div class="border-t border-accent-main pt-8">
+                            <label class="block text-xl font-bold text-ink-main mb-5">가장 심할 때 통증</label>
+                            <div class="flex flex-wrap gap-2 sm:gap-3 scale-radio" id="max-pain-scale"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">4. 어떤 느낌의 통증인가요?</h2>
+                    <div class="flex flex-wrap gap-3 chip-checkbox">
+                        <div><input type="checkbox" id="feel1" name="pain_feel" value="쑤신다(뻐근함)" /><label for="feel1">쑤신다 (뻐근함)</label></div>
+                        <div><input type="checkbox" id="feel2" name="pain_feel" value="욱신거린다(맥박뛰듯)" /><label for="feel2">욱신거린다 (맥박이 뛰듯)</label></div>
+                        <div><input type="checkbox" id="feel3" name="pain_feel" value="찌른다(칼로베는듯)" /><label for="feel3">찌른다 (칼로 베는 듯)</label></div>
+                        <div><input type="checkbox" id="feel4" name="pain_feel" value="저리다(전기오듯)" /><label for="feel4">저리다 (전기가 오듯)</label></div>
+                        <div><input type="checkbox" id="feel5" name="pain_feel" value="시리다(차가운느낌)" /><label for="feel5">시리다 (차가운 느낌)</label></div>
+                        <div><input type="checkbox" id="feel6" name="pain_feel" value="화끈거린다(뜨거운느낌)" /><label for="feel6">화끈거린다 (뜨거운 느낌)</label></div>
+                        <div><input type="checkbox" id="feel7" name="pain_feel" value="무겁다(돌을얹은듯)" /><label for="feel7">무겁다 (돌을 얹은 듯)</label></div>
+                        <div><input type="checkbox" id="feel8" name="pain_feel" value="힘이빠지는느낌" /><label for="feel8">힘이 빠지는 느낌이 있다</label></div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">5. 언제 통증이 변하나요?</h2>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="p-6 bg-bg-main rounded-md border border-accent-main">
+                            <label class="block text-lg font-bold text-ink-main mb-5 flex items-center gap-2">
+                                <span class="inline-block w-3 h-3 bg-red-500 rounded-sm"></span>
+                                이럴 때 <span class="text-red-600">더 아파요</span>
+                            </label>
+                            <div class="flex flex-col gap-3 chip-checkbox">
+                                <div><input type="checkbox" id="worse1" name="pain_worse" value="가만히 있을 때" /><label class="w-full justify-start" for="worse1">가만히 있을 때</label></div>
+                                <div><input type="checkbox" id="worse2" name="pain_worse" value="움직일 때" /><label class="w-full justify-start" for="worse2">움직일 때</label></div>
+                                <div><input type="checkbox" id="worse3" name="pain_worse" value="아침에 일어났을 때" /><label class="w-full justify-start" for="worse3">아침에 일어났을 때</label></div>
+                                <div><input type="checkbox" id="worse4" name="pain_worse" value="밤에 잘 때" /><label class="w-full justify-start" for="worse4">밤에 잘 때</label></div>
+                                <div><input type="checkbox" id="worse5" name="pain_worse" value="날씨가 흐리거나 추울 때" /><label class="w-full justify-start" for="worse5">날씨가 흐리거나 추울 때</label></div>
+                                <div><input type="checkbox" id="worse6" name="pain_worse" value="스트레스를 받을 때" /><label class="w-full justify-start" for="worse6">스트레스를 받을 때</label></div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-bg-main rounded-md border border-accent-main">
+                            <label class="block text-lg font-bold text-ink-main mb-5 flex items-center gap-2">
+                                <span class="inline-block w-3 h-3 bg-blue-500 rounded-sm"></span>
+                                이럴 때 <span class="text-blue-600">편안해져요</span>
+                            </label>
+                            <div class="flex flex-col gap-3 chip-checkbox">
+                                <div><input type="checkbox" id="better1" name="pain_better" value="휴식을 취할 때" /><label class="w-full justify-start" for="better1">휴식을 취할 때</label></div>
+                                <div><input type="checkbox" id="better2" name="pain_better" value="따뜻한 찜질을 할 때" /><label class="w-full justify-start" for="better2">따뜻한 찜질을 할 때</label></div>
+                                <div><input type="checkbox" id="better3" name="pain_better" value="차가운 찜질을 할 때" /><label class="w-full justify-start" for="better3">차가운 찜질을 할 때</label></div>
+                                <div><input type="checkbox" id="better4" name="pain_better" value="가볍게 움직여줄 때" /><label class="w-full justify-start" for="better4">가볍게 움직여줄 때</label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex justify-between pt-8 border-t border-accent-main">
+                    <button type="button" onclick="prevStep(2)" class="bg-accent-main hover:bg-accent-hover text-ink-main font-bold py-4 px-8 rounded-md transition-all text-xl flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                        이전
+                    </button>
+                    <button type="button" onclick="nextStep(2)" class="bg-ink-main hover:bg-black text-white font-bold py-4 px-12 rounded-md shadow-sm hover:shadow transition-all text-xl flex items-center gap-2">
+                        다음 페이지
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= STEP 3 ================= -->
+            <div id="step-3" class="step-container hidden p-8 md:p-12 space-y-12">
+                <div>
+                    <h2 class="section-title">6-7. 동반 증상 및 전반적인 건강 상태</h2>
+                    <div class="space-y-6">
+                        <p class="text-base font-bold text-ink-main bg-brand-primary/20 py-3 px-5 rounded-md inline-block border border-brand-primary/30">해당하는 증상을 모두 선택해주세요.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 chip-checkbox">
+                            <div><input type="checkbox" id="symp1" name="other_symptoms" value="통증 부위 붓기" /><label class="w-full justify-start" for="symp1">통증 부위가 붓는다</label></div>
+                            <div><input type="checkbox" id="symp2" name="other_symptoms" value="뻣뻣한 느낌" /><label class="w-full justify-start" for="symp2">뻣뻣한 느낌이 든다</label></div>
+                            <div><input type="checkbox" id="symp3" name="other_symptoms" value="관절 소리" /><label class="w-full justify-start" for="symp3">관절에서 소리가 난다</label></div>
+                            <div><input type="checkbox" id="symp4" name="other_symptoms" value="어지럼증" /><label class="w-full justify-start" for="symp4">어지럼증이 있다</label></div>
+                            <div><input type="checkbox" id="symp5" name="other_symptoms" value="전신 붓기(아침)" /><label class="w-full justify-start" for="symp5">몸이 자주 붓는다 (얼굴, 손발)</label></div>
+                            <div><input type="checkbox" id="symp6" name="other_symptoms" value="수족냉증/저림" /><label class="w-full justify-start" for="symp6">손발이 차고 저린 편이다</label></div>
+
+                            <div><input type="checkbox" id="symp7" name="other_symptoms" value="소화 불량" /><label class="w-full justify-start" for="symp7">소화가 잘 안된다 / 자주 체한다</label></div>
+                            <div><input type="checkbox" id="symp8" name="other_symptoms" value="속쓰림/변비/설사" /><label class="w-full justify-start" for="symp8">속쓰림 / 변비 / 설사가 잦다</label></div>
+                            <div><input type="checkbox" id="symp9" name="other_symptoms" value="수면 불량" /><label class="w-full justify-start" for="symp9">잠들기 어렵거나 자주 깬다 (다몽)</label></div>
+                            <div><input type="checkbox" id="symp10" name="other_symptoms" value="만성 피로" /><label class="w-full justify-start" for="symp10">피로감을 자주 느끼고 늘 졸리다</label></div>
+
+                            <div><input type="checkbox" id="symp11" name="other_symptoms" value="잦은 감기/장염" /><label class="w-full justify-start" for="symp11">감기, 위염, 장염에 자주 걸린다</label></div>
+                            <div><input type="checkbox" id="symp12" name="other_symptoms" value="불안/우울감" /><label class="w-full justify-start" for="symp12">불안하거나 우울감이 있다</label></div>
+                            <div><input type="checkbox" id="symp13" name="other_symptoms" value="잦은 두통" /><label class="w-full justify-start" for="symp13">두통이 잦다 / 식은땀을 자주 흘린다</label></div>
+                            <div><input type="checkbox" id="symp14" name="other_symptoms" value="이명/기억력저하" /><label class="w-full justify-start" for="symp14">이명(귀울림) / 기억력·집중력 저하</label></div>
+
+                            <div><input type="checkbox" id="symp15" name="other_symptoms" value="가슴 답답함/두근거림" /><label class="w-full justify-start" for="symp15">가슴 두근거림 / 답답함 / 통증 / 숨참</label></div>
+                            <div><input type="checkbox" id="symp16" name="other_symptoms" value="소변 불편" /><label class="w-full justify-start" for="symp16">소변이 불편하다 (빈뇨/잔뇨/야간뇨)</label></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="section-title">8. 여성 건강 <span class="text-base font-normal text-ink-muted ml-2">(해당하는 분만)</span></h2>
+                    <div class="flex flex-wrap gap-3 chip-checkbox">
+                        <div><input type="checkbox" id="w_symp1" name="women_health" value="임신 계획/중 또는 출산 직후" /><label for="w_symp1">임신 계획 중 / 임신 중 / 출산 3개월 이내</label></div>
+                        <div><input type="checkbox" id="w_symp2" name="women_health" value="생리통 심함" /><label for="w_symp2">생리통이 심하다</label></div>
+                        <div><input type="checkbox" id="w_symp3" name="women_health" value="생리불순" /><label for="w_symp3">생리 주기가 불규칙하다</label></div>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-accent-main">
+                    <h2 class="section-title">9. 기저질환 및 생활 습관</h2>
+
+                    <div class="space-y-8">
+                        <div>
+                            <label class="block text-lg font-bold text-ink-main mb-4">진단받은 적이 있는 질환</label>
+                            <div class="flex flex-wrap gap-3 chip-checkbox">
+                                <div><input type="checkbox" id="dis1" name="disease" value="고혈압" /><label for="dis1">고혈압</label></div>
+                                <div><input type="checkbox" id="dis2" name="disease" value="당뇨" /><label for="dis2">당뇨</label></div>
+                                <div><input type="checkbox" id="dis3" name="disease" value="심장/뇌혈관" /><label for="dis3">심장/뇌혈관질환</label></div>
+                                <div><input type="checkbox" id="dis4" name="disease" value="간염/간장애" /><label for="dis4">간염 (간기능장애)</label></div>
+                                <div><input type="checkbox" id="dis5" name="disease" value="신장질환" /><label for="dis5">신장질환</label></div>
+                                <div><input type="checkbox" id="dis6" name="disease" value="빈혈" /><label for="dis6">빈혈</label></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-lg font-bold text-ink-main mb-4">생활 습관</label>
+                            <div class="flex flex-wrap gap-3 chip-checkbox">
+                                <div><input type="checkbox" id="life1" name="lifestyle" value="스트레스 많음" /><label for="life1">스트레스를 많이 받는 편이다</label></div>
+                                <div><input type="checkbox" id="life2" name="lifestyle" value="업무량 과다" /><label for="life2">업무량이 너무 많다</label></div>
+                                <div><input type="checkbox" id="life3" name="lifestyle" value="과음 잦음" /><label for="life3">과음이 잦은 편이다</label></div>
+                                <div><input type="checkbox" id="life4" name="lifestyle" value="흡연함" /><label for="life4">흡연을 한다</label></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-lg font-bold text-ink-main mb-3">현재 복용 중인 약 <span class="font-normal text-ink-muted text-base">(혈압약, 당뇨약, 영양제 등)</span></label>
+                            <input type="text" name="medication" placeholder="없으면 비워두세요. 있다면 종류를 간단히 적어주세요." class="w-full p-4 rounded-md input-focus text-lg text-ink-main placeholder-ink-muted/50 font-medium" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-bg-main border border-accent-main text-ink-main p-6 rounded-md flex gap-4 shadow-sm mt-12 items-start">
+                    <svg class="w-7 h-7 text-brand-primary mt-1 shrink-0 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                    <p class="leading-relaxed text-lg"><strong class="font-bold text-ink-main">안내사항:</strong> 본 한의원은 한의진단 보조 목적으로 초음파 장비를 활용합니다. 필요에 따라서 초음파검사 및 가이드 치료가 추가로 들어갑니다.</p>
+                </div>
+
+                <div class="flex justify-between pt-8 border-t border-accent-main">
+                    <button type="button" onclick="prevStep(3)" class="bg-accent-main hover:bg-accent-hover text-ink-main font-bold py-4 px-8 rounded-md transition-all text-xl flex items-center gap-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"></path></svg>
+                        이전
+                    </button>
+                    <button type="submit" class="bg-brand-primary hover:bg-brand-primaryHover text-ink-main font-extrabold py-4 px-12 rounded-md shadow-md hover:shadow-lg transition-all text-xl flex items-center gap-2">
+                        작성 완료하기
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- 결과 화면 -->
+        <div id="result-view" class="hidden flex-col items-center bg-bg-main min-h-[60vh] pb-12">
+            <div class="w-full bg-white p-8 md:p-14 shadow-sm border-b border-accent-main" id="capture-area">
+                <div class="text-center mb-12 pb-8 border-b border-accent-main">
+                    <div class="inline-flex items-center justify-center w-20 h-20 bg-brand-primary rounded-full mb-6 shadow-md">
+                        <svg class="w-10 h-10 text-ink-main" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-ink-main mb-4 tracking-tight">작성이 완료되었습니다</h2>
+                    <p class="text-xl text-ink-muted font-bold">정성을 다해 진료 준비중입니다. 잠시만 대기해 주세요.</p>
+                    <p class="text-ink-muted/60 text-base font-medium mt-4" id="res-date"></p>
+                </div>
+
+                <div class="mb-6"><span class="bg-ink-main text-white text-sm font-bold px-3 py-1.5 rounded">원장님 참고용 요약</span></div>
+                <div id="summary-content" class="space-y-5 text-lg leading-relaxed text-ink-main"></div>
+
+                <div class="mt-12 pt-8 border-t border-accent-main text-base text-ink-muted text-center font-medium bg-bg-main rounded-md p-6">
+                    해온한의원은 한의 진단 및 치료 보조 목적으로 초음파 검사 장비와 스포츠 선수 치료 장비 등도 적극 활용합니다. 이에따라 첫 진료시 시간이 살짝 더 소요되는 경우가 있습니다. 
+                </div>
+            </div>
+
+            <div class="w-full max-w-2xl mt-10 p-4 flex flex-col sm:flex-row gap-4 px-8">
+                <button id="btn-copy" type="button" class="flex-1 bg-white border-2 border-accent-main text-ink-main font-bold py-5 px-6 rounded-md shadow-sm hover:bg-accent-main transition-all text-xl flex justify-center items-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                    차트 복사하기
+                </button>
+                <button id="btn-save" type="button" class="flex-1 bg-ink-main text-white font-bold py-5 px-6 rounded-md shadow-sm hover:bg-black transition-all text-xl flex justify-center items-center gap-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    이미지로 저장
+                </button>
+            </div>
+
+            <button id="btn-reset" class="mt-8 text-ink-muted font-bold underline underline-offset-4 text-lg hover:text-ink-main transition">처음으로 돌아가기</button>
+        </div>
+    </div>
+
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function nextStep(currentStep) {
+            if (currentStep === 1) {
+                const nameInput = document.getElementById('patient_name');
+                const nameError = document.getElementById('name-error');
+
+                if (!nameInput.value.trim()) {
+                    nameError.classList.remove('hidden');
+                    nameInput.focus();
+                    return;
+                } else {
+                    nameError.classList.add('hidden');
+                }
+            }
+
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${currentStep + 1}`).classList.remove('hidden');
+            updateProgress(currentStep + 1);
+            window.scrollTo(0, 0);
+        }
+
+        function prevStep(currentStep) {
+            document.getElementById(`step-${currentStep}`).classList.add('hidden');
+            document.getElementById(`step-${currentStep - 1}`).classList.remove('hidden');
+            updateProgress(currentStep - 1);
+            window.scrollTo(0, 0);
+        }
+
+        function updateProgress(step) {
+            const percentages = {
+                1: '33.33%',
+                2: '66.66%',
+                3: '100%'
+            };
+            document.getElementById('progress-bar').style.width = percentages[step];
+
+            for (let i = 1; i <= 3; i++) {
+                const textEl = document.getElementById(`step-text-${i}`);
+                if (i === step) {
+                    textEl.classList.add('text-brand-primary');
+                } else {
+                    textEl.classList.remove('text-brand-primary');
+                }
+            }
+        }
+
+        function renderPainScale(containerId, name, defaultValue) {
+            const container = document.getElementById(containerId);
+            let html = '';
+            for (let i = 0; i <= 10; i++) {
+                html += `
+                    <div>
+                        <input type="radio" id="${name}_${i}" name="${name}" value="${i}" ${i === defaultValue ? 'checked' : ''}>
+                        <label for="${name}_${i}">${i}</label>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function createPainMarker(xPercent, yPercent, parentEl, isViewer = false) {
+            const marker = document.createElement('div');
+            marker.className = 'pain-marker';
+            marker.style.left = `${xPercent}%`;
+            marker.style.top = `${yPercent}%`;
+            marker.dataset.x = xPercent;
+            marker.dataset.y = yPercent;
+
+            if (!isViewer) {
+                marker.addEventListener('click', function(ev) {
+                    ev.stopPropagation();
+                    marker.remove();
+                });
+            } else {
+                marker.style.pointerEvents = 'none';
+            }
+
+            parentEl.appendChild(marker);
+        }
+
+        function getInteractiveMarkers() {
+            return Array.from(document.querySelectorAll('#interactive-body-map .pain-marker')).map(marker => ({
+                x: marker.dataset.x,
+                y: marker.dataset.y
+            }));
+        }
+
+        function buildResultBodyMap() {
+            const originalMap = document.getElementById('interactive-body-map');
+            const originalImg = originalMap.querySelector('img');
+            const originalMarkers = getInteractiveMarkers();
+
+            if (originalMarkers.length === 0) return '';
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'result-body-map viewer-mode';
+
+            const img = document.createElement('img');
+            img.src = originalImg.src;
+            img.alt = originalImg.alt;
+
+            wrapper.appendChild(img);
+
+            originalMarkers.forEach(({ x, y }) => {
+                createPainMarker(x, y, wrapper, true);
+            });
+
+            return wrapper.outerHTML;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderPainScale('current-pain-scale', 'current_pain', 5);
+            renderPainScale('max-pain-scale', 'max_pain', 7);
+
+            const form = document.getElementById('questionnaire-form');
+            const resultView = document.getElementById('result-view');
+            const captureArea = document.getElementById('capture-area');
+            const summaryContent = document.getElementById('summary-content');
+
+            const bodyMap = document.getElementById('interactive-body-map');
+            const bodyMapImg = bodyMap.querySelector('img');
+
+            let rawTextForCopy = '';
+
+            bodyMap.addEventListener('click', function(e) {
+                if (e.target.classList.contains('pain-marker')) return;
+
+                const imgRect = bodyMapImg.getBoundingClientRect();
+
+                if (
+                    e.clientX < imgRect.left ||
+                    e.clientX > imgRect.right ||
+                    e.clientY < imgRect.top ||
+                    e.clientY > imgRect.bottom
+                ) {
+                    return;
+                }
+
+                const xPercent = (((e.clientX - imgRect.left) / imgRect.width) * 100).toFixed(2);
+                const yPercent = (((e.clientY - imgRect.top) / imgRect.height) * 100).toFixed(2);
+
+                createPainMarker(xPercent, yPercent, bodyMap, false);
+            });
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const fd = new FormData(form);
+
+                const getVal = (name) => fd.get(name) || '';
+                const getArr = (name) => fd.getAll(name).join(', ');
+
+                const name = getVal('patient_name');
+                const painArea = getArr('pain_area');
+                const painDetail = getVal('pain_area_detail');
+                const cause = getArr('pain_cause');
+                const durationNum = getVal('pain_duration_num');
+                const durationUnit = getVal('pain_duration_unit');
+                const curPain = getVal('current_pain');
+                const maxPain = getVal('max_pain');
+                const feel = getArr('pain_feel');
+                const worse = getArr('pain_worse');
+                const better = getArr('pain_better');
+                const symptoms = getArr('other_symptoms');
+                const women = getArr('women_health');
+                const disease = getArr('disease');
+                const lifestyle = getArr('lifestyle');
+                const meds = getVal('medication');
+
+                const markers = getInteractiveMarkers();
+                const hasMarkers = markers.length > 0;
+                const resultBodyMapHTML = buildResultBodyMap();
+
+                const dateStr = new Date().toLocaleString('ko-KR', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                document.getElementById('res-date').textContent = `작성일시: ${dateStr}`;
+
+                let html = `
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-2">
+                        <span class="font-bold text-ink-muted">환자명</span>
+                        <span class="font-extrabold text-ink-main">${name}</span>
+                    </div>
+                `;
+
+                if (hasMarkers) {
+                    html += `
+                        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                            <span class="font-bold text-ink-muted">표시된 부위</span>
+                            <div class="w-full">
+                                ${resultBodyMapHTML}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">추가 선택 부위</span>
+                        <span class="font-bold text-ink-main">${painArea || '선택 안함'} <br> <span class="text-base text-ink-muted mt-2 block">${painDetail ? '(' + painDetail + ')' : ''}</span></span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">발생 시기</span>
+                        <span class="font-bold text-ink-main">${durationNum ? durationNum + durationUnit + ' 전' : '미기재'} <span class="text-ink-muted text-base ml-2 font-medium">(${cause || '계기 미기재'})</span></span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">통증 강도</span>
+                        <span class="font-bold text-ink-main">현재 <strong class="bg-brand-primary text-ink-main px-2 py-0.5 rounded mx-1">${curPain}</strong> / 10 &nbsp;|&nbsp; 최대 <strong class="bg-brand-primary text-ink-main px-2 py-0.5 rounded mx-1">${maxPain}</strong> / 10</span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">통증 양상</span>
+                        <span class="font-bold text-ink-main">${feel || '선택 안함'}</span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">악화 요인</span>
+                        <span class="font-bold text-red-600">${worse || '해당 없음'}</span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">호전 요인</span>
+                        <span class="font-bold text-blue-600">${better || '해당 없음'}</span>
+                    </div>
+                    <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                        <span class="font-bold text-ink-muted">동반 증상</span>
+                        <span class="font-bold text-ink-main">${symptoms || '해당 없음'}</span>
+                    </div>
+                `;
+
+                if (women) {
+                    html += `
+                        <div class="grid grid-cols-[120px_1fr] gap-4 border-b border-accent-main pb-4 pt-4">
+                            <span class="font-bold text-ink-muted">여성 건강</span>
+                            <span class="font-bold text-ink-main">${women}</span>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="grid grid-cols-[120px_1fr] gap-4 pb-2 pt-4">
+                        <span class="font-bold text-ink-muted">기저/생활</span>
+                        <span class="font-bold text-ink-main leading-loose">
+                            <span class="inline-block w-14 text-ink-muted text-base font-normal">질환</span> ${disease || '없음'}<br>
+                            <span class="inline-block w-14 text-ink-muted text-base font-normal">습관</span> ${lifestyle || '없음'}<br>
+                            <span class="inline-block w-14 text-ink-muted text-base font-normal">복용약</span> ${meds || '없음'}
+                        </span>
+                    </div>
+                `;
+
+                summaryContent.innerHTML = html;
+
+                rawTextForCopy = `[해온한의원 문진 요약]
+환자명: ${name}
+그림 표시 마커 개수: ${hasMarkers ? markers.length + '개' : '없음'}
+추가 부위: ${painArea} ${painDetail ? '(' + painDetail + ')' : ''}
+발생 시기: ${durationNum ? durationNum + durationUnit + ' 전' : '미기재'} (${cause || '계기 미기재'})
+통증 강도: 현재 ${curPain}/10, 최대 ${maxPain}/10
+통증 양상: ${feel || '선택 안함'}
+악화 요인: ${worse || '해당 없음'}
+호전 요인: ${better || '해당 없음'}
+동반 증상: ${symptoms || '해당 없음'}
+여성 건강: ${women || '해당없음'}
+기저질환: ${disease || '없음'}
+생활습관: ${lifestyle || '없음'}
+복용약물: ${meds || '없음'}
+작성일시: ${dateStr}`;
+
+                form.classList.add('hidden');
+                form.previousElementSibling.classList.add('hidden');
+                document.getElementById('app').classList.remove('border', 'border-accent-main');
+                resultView.classList.remove('hidden');
+                resultView.classList.add('flex');
+
+                window.scrollTo(0, 0);
+            });
+
+            document.getElementById('btn-copy').addEventListener('click', () => {
+                const copyFallback = () => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = rawTextForCopy;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+
+                    try {
+                        document.execCommand('copy');
+                        showToast('✅ 차트 내용이 복사되었습니다. (Ctrl+V로 붙여넣기 하세요)');
+                    } catch (err) {
+                        showToast('❌ 복사에 실패했습니다.');
+                    }
+
+                    document.body.removeChild(textarea);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(rawTextForCopy)
+                        .then(() => showToast('✅ 차트 내용이 클립보드에 복사되었습니다.'))
+                        .catch(() => copyFallback());
+                } else {
+                    copyFallback();
+                }
+            });
+
+            document.getElementById('btn-save').addEventListener('click', async () => {
+                const btn = document.getElementById('btn-save');
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<span class="text-brand-primary">저장 중...</span>';
+
+                try {
+                    const images = captureArea.querySelectorAll('img');
+                    await Promise.all(
+                        Array.from(images).map((img) => {
+                            if (img.complete) return Promise.resolve();
+                            return new Promise((resolve) => {
+                                img.onload = resolve;
+                                img.onerror = resolve;
+                            });
+                        })
+                    );
+
+                    const canvas = await html2canvas(captureArea, {
+                        scale: 2,
+                        backgroundColor: '#ffffff',
+                        useCORS: true
+                    });
+
+                    const link = document.createElement('a');
+                    link.download = `해온한의원_문진표_${document.getElementById('patient_name').value || '환자명'}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+
+                    showToast('✅ 이미지가 성공적으로 저장되었습니다.');
+                } catch (err) {
+                    console.error(err);
+                    showToast('❌ 이미지 저장에 실패했습니다.');
+                } finally {
+                    btn.innerHTML = originalHTML;
+                }
+            });
+
+            document.getElementById('btn-reset').addEventListener('click', () => {
+                form.reset();
+
+                document.querySelectorAll('#interactive-body-map .pain-marker').forEach((m) => m.remove());
+
+                resultView.classList.add('hidden');
+                resultView.classList.remove('flex');
+                document.getElementById('app').classList.add('border', 'border-accent-main');
+                form.classList.remove('hidden');
+                form.previousElementSibling.classList.remove('hidden');
+
+                document.querySelectorAll('.step-container').forEach((el) => el.classList.add('hidden'));
+                document.getElementById('step-1').classList.remove('hidden');
+                updateProgress(1);
+
+                renderPainScale('current-pain-scale', 'current_pain', 5);
+                renderPainScale('max-pain-scale', 'max_pain', 7);
+
+                window.scrollTo(0, 0);
+            });
+        });
+    </script>
+</body>
+</html>

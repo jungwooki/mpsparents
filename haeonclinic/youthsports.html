@@ -1,0 +1,627 @@
+import React, { useState } from 'react';
+import { Clipboard, Check, Pen, User, Activity, Heart, ChevronDown, ChevronUp, AlertCircle, ArrowRight, ArrowLeft, Trophy, Mail, RefreshCw } from 'lucide-react';
+
+const SportsClinicSurvey = () => {
+  // --- Initial State Definition ---
+  const initialFormData = {
+    name: '',
+    dob: '',
+    gender: '남',
+    school: '',
+    sport: '',
+    position: '',
+    experience: '',
+    trainingRegular: '', // 주 n회 / 총 n시간
+    trainingPersonal: '',
+    heightChange: '',
+    weightChange: '',
+    growthCheck: '잘 모름',
+    chiefComplaint: '', // 주소증
+    
+    // Page 2: Physical Ability
+    abilityEndurance: '',
+    abilityStrength: '',
+    abilitySpeed: '',
+    abilityAgility: '',
+    abilityFlexibility: '',
+    abilityBalance: '',
+
+    // Page 2: Condition & Habits
+    energyNutrition: [],
+    recoverySleep: [],
+    immunityInjury: [],
+    mentalityFocus: [],
+
+    // Page 3: Specific Parts
+    growthSelfCheck: [],
+    growthNutrition: [],
+    growthExercise: [],
+
+    painLocation: [],
+    painType: [],
+    painOnset: '',
+    treatmentHistory: [],
+    activityLevel: '',
+
+    perfFocus: [],
+    perfEmotion: [],
+
+    immRespiratory: [],
+    immSkinDigest: [],
+
+    // Page 4: Guardian Name
+    guardianName: '',
+  };
+
+  // --- State Management ---
+  const [step, setStep] = useState(1);
+  const totalSteps = 4;
+  const [formData, setFormData] = useState(initialFormData);
+  const [copied, setCopied] = useState(false);
+
+  // --- Handlers ---
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (category, value) => {
+    setFormData(prev => {
+      const list = prev[category] || [];
+      if (list.includes(value)) {
+        return { ...prev, [category]: list.filter(item => item !== value) };
+      } else {
+        return { ...prev, [category]: [...list, value] };
+      }
+    });
+  };
+
+  const handleRadioChange = (name, value) => {
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  const handleReset = () => {
+    if (window.confirm("설문 내용을 모두 지우고 처음으로 돌아가시겠습니까?")) {
+      setFormData(initialFormData);
+      setStep(1);
+      document.getElementById('right-panel')?.scrollTo(0, 0);
+    }
+  };
+
+  // --- Navigation Handlers ---
+  const nextStep = () => {
+    if (step < totalSteps) {
+      setStep(prev => prev + 1);
+      document.getElementById('right-panel').scrollTo(0, 0);
+    }
+  };
+
+  const prevStep = () => {
+    if (step > 1) {
+      setStep(prev => prev - 1);
+      document.getElementById('right-panel').scrollTo(0, 0);
+    }
+  };
+
+  // --- Summary Generation ---
+  const generateSummary = () => {
+    const f = formData;
+    const formatList = (list) => list && list.length > 0 ? list.join(', ') : '없음';
+    
+    return `
+[해온한의원 유소년 스포츠 설문 결과]
+작성일: ${new Date().toLocaleDateString()}
+
+■ 기본 정보
+이름: ${f.name} (${f.gender}, ${f.dob})
+소속/종목: ${f.school} / ${f.sport} (${f.position})
+운동경력: ${f.experience}
+훈련량: 정규(${f.trainingRegular}), 개인(${f.trainingPersonal})
+최근성장: 키 ${f.heightChange}cm / 체중 ${f.weightChange}kg (${f.growthCheck})
+
+■ 주소증 (상담 요청 사항)
+${f.chiefComplaint || '내용 없음'}
+
+■ 기초 운동 능력
+지구력(${f.abilityEndurance}), 근력(${f.abilityStrength}), 스피드(${f.abilitySpeed})
+민첩성(${f.abilityAgility}), 유연성(${f.abilityFlexibility}), 평형성(${f.abilityBalance})
+
+■ 컨디션 및 생활습관 체크 (최근 1주일 기준)
+[에너지/영양] ${formatList(f.energyNutrition)}
+[회복/수면] ${formatList(f.recoverySleep)}
+[면역/부상] ${formatList(f.immunityInjury)}
+[멘탈/집중력] ${formatList(f.mentalityFocus)}
+
+■ 상세 상담 요청 파트
+[성장] ${formatList(f.growthSelfCheck)} / 식사: ${formatList(f.growthNutrition)} / 운동영향: ${formatList(f.growthExercise)}
+[손상] 부위: ${formatList(f.painLocation)} / 양상: ${formatList(f.painType)} / 시기: ${f.painOnset} / 치료: ${formatList(f.treatmentHistory)} / 현재단계: ${f.activityLevel}
+[멘탈] 집중력: ${formatList(f.perfFocus)} / 감정: ${formatList(f.perfEmotion)}
+[면역] 호흡기: ${formatList(f.immRespiratory)} / 피부소화기: ${formatList(f.immSkinDigest)}
+
+■ 보호자 확인
+성명: ${f.guardianName}
+`.trim();
+  };
+
+  // --- Action Logic ---
+  const copyToClipboard = () => {
+    const text = generateSummary();
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand('copy');
+      setCopied(true);
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      console.error('Failed to copy', err);
+    }
+    document.body.removeChild(textArea);
+  };
+
+  const sendEmail = () => {
+    const email = "haeon1206@gmail.com";
+    const subject = encodeURIComponent(`[설문 결과] ${formData.name} 학생 진료 설문지`);
+    const body = encodeURIComponent(generateSummary());
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  };
+
+  // --- UI Components ---
+  const SectionTitle = ({ icon: Icon, title, subtitle }) => (
+    <div className="mb-6 pb-2 border-b-2 border-blue-100 flex items-end justify-between">
+      <div className="flex items-center gap-3">
+        <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
+            {Icon && <Icon className="w-6 h-6" />}
+        </div>
+        <div>
+            <h3 className="text-xl font-bold text-gray-800">{title}</h3>
+            {subtitle && <p className="text-sm text-gray-500 mt-0.5">{subtitle}</p>}
+        </div>
+      </div>
+    </div>
+  );
+
+  const CheckboxGroup = ({ items, category }) => (
+    <div className="space-y-2">
+      {items.map((item, idx) => (
+        <label key={idx} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg border border-transparent hover:bg-blue-50 hover:border-blue-100 cursor-pointer transition-all active:scale-[0.99]">
+          <input
+            type="checkbox"
+            className="mt-1 w-4 h-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+            checked={formData[category]?.includes(item)}
+            onChange={() => handleCheckboxChange(category, item)}
+          />
+          <span className="text-gray-700 leading-snug text-sm font-medium">{item}</span>
+        </label>
+      ))}
+    </div>
+  );
+
+  const AbilityRow = ({ label, name }) => (
+    <div className="p-4 bg-white rounded-xl border border-gray-100 shadow-sm hover:shadow-md transition-all">
+      <p className="font-bold text-gray-700 mb-3 text-base flex items-center gap-2">
+        <Activity className="w-4 h-4 text-blue-400" />
+        {label}
+      </p>
+      <div className="grid grid-cols-4 gap-2">
+        {['하(부족)', '중간', '상(좋음)', '모름'].map((opt) => (
+          <button
+            key={opt}
+            onClick={() => handleRadioChange(name, opt)}
+            className={`py-2 px-1 text-xs sm:text-sm rounded-lg border transition-all ${
+              formData[name] === opt
+                ? 'bg-blue-600 text-white border-blue-600 font-bold shadow-md'
+                : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'
+            }`}
+          >
+            {opt}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <style>
+        {`@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");`}
+      </style>
+      
+      {/* Full Screen Layout */}
+      <div className="flex w-full h-screen bg-white overflow-hidden" style={{ fontFamily: "'Pretendard', sans-serif" }}>
+        
+        {/* --- LEFT PANEL: Branding & Navigation (35%) --- */}
+        <div className="w-[35%] bg-blue-600 text-white flex flex-col justify-between p-12 relative overflow-hidden shadow-2xl z-10">
+            {/* Background Decor */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-50 translate-x-1/2 -translate-y-1/2"></div>
+            <div className="absolute bottom-0 left-0 w-96 h-96 bg-indigo-600 rounded-full blur-3xl opacity-50 -translate-x-1/2 translate-y-1/2"></div>
+
+            <div className="relative z-10">
+                <div className="flex items-center gap-2 mb-6 opacity-90">
+                    <div className="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <Trophy className="w-4 h-4 text-white" />
+                    </div>
+                    <span className="font-bold tracking-wider text-sm">SPORTS CLINIC</span>
+                </div>
+                <h1 className="text-4xl lg:text-5xl font-bold leading-tight mb-4">
+                    유소년 엘리트<br/>
+                    스포츠 선수<br/>
+                    <span className="text-blue-200">진료 설문지</span>
+                </h1>
+                <p className="text-blue-100 text-lg font-medium">해온한의원 소아청소년 클리닉</p>
+            </div>
+
+            <div className="relative z-10 space-y-8">
+                {/* Step Indicator */}
+                <div className="space-y-4">
+                    {[1, 2, 3, 4].map((s) => (
+                        <div key={s} className={`flex items-center gap-4 transition-all duration-500 ${step === s ? 'translate-x-4 opacity-100' : 'opacity-40'}`}>
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-lg border-2 ${step >= s ? 'bg-white text-blue-600 border-white' : 'border-white/50 text-white'}`}>
+                                {step > s ? <Check className="w-5 h-5" /> : s}
+                            </div>
+                            <div className="text-lg font-medium">
+                                {s === 1 && "기본 정보 & 주소증"}
+                                {s === 2 && "신체 능력 & 컨디션"}
+                                {s === 3 && "상세 증상 체크"}
+                                {s === 4 && "작성 완료"}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                {step < 4 && (
+                    <div className="bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20">
+                        <div className="flex items-start gap-3">
+                            <AlertCircle className="w-6 h-6 text-blue-200 shrink-0" />
+                            <div>
+                                <p className="font-bold text-white mb-1">작성 기준 안내</p>
+                                <p className="text-blue-100 text-sm leading-relaxed">
+                                    주소증을 제외한 모든 질문은 <br/>
+                                    <u className="font-bold text-white decoration-2 underline-offset-4">최근 1주일</u>을 기준으로 체크해주세요.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
+
+            <div className="relative z-10 text-xs text-blue-200 opacity-60">
+                © HAEON K-MEDI CLINIC. All rights reserved.
+            </div>
+        </div>
+
+        {/* --- RIGHT PANEL: Form Content (65%) --- */}
+        <div id="right-panel" className="w-[65%] h-full bg-gray-50 overflow-y-auto relative">
+            
+            <div className="max-w-4xl mx-auto p-12 min-h-full flex flex-col">
+                
+                {/* Content Area */}
+                <div className="flex-1">
+                    {step === 1 && (
+                        <div className="animate-fade-in space-y-8">
+                            {/* Row 1: Basic Inputs */}
+                            <section>
+                                <SectionTitle icon={User} title="선수 기본 정보" subtitle="정확한 진료를 위해 상세히 기입해주세요." />
+                                <div className="grid grid-cols-2 gap-6">
+                                    <div className="space-y-1">
+                                        <label className="text-sm font-bold text-gray-700 ml-1">이름</label>
+                                        <input type="text" name="name" value={formData.name} onChange={handleInputChange} className="w-full p-4 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm" placeholder="홍길동" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className="text-sm font-bold text-gray-700 ml-1">생년월일</label>
+                                        <input type="text" name="dob" value={formData.dob} onChange={handleInputChange} className="w-full p-4 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm" placeholder="2010.01.01" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className="text-sm font-bold text-gray-700 ml-1">소속 (학교/클럽)</label>
+                                        <input type="text" name="school" value={formData.school} onChange={handleInputChange} className="w-full p-4 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm" placeholder="해온초 5학년" />
+                                    </div>
+                                    <div className="space-y-1">
+                                        <label className="text-sm font-bold text-gray-700 ml-1">종목 및 포지션</label>
+                                        <input type="text" name="sport" value={formData.sport} onChange={handleInputChange} className="w-full p-4 border border-gray-200 rounded-xl bg-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all shadow-sm" placeholder="축구 / 공격수" />
+                                    </div>
+                                </div>
+                                <div className="mt-6 p-6 bg-white rounded-xl border border-gray-200 shadow-sm">
+                                    <div className="flex items-center gap-4 mb-4">
+                                        <span className="font-bold text-gray-700">성별</span>
+                                        <div className="flex gap-2 flex-1">
+                                            {['남', '여'].map(g => (
+                                                <button key={g} onClick={() => handleRadioChange('gender', g)} className={`flex-1 py-3 rounded-lg border font-bold transition-all ${formData.gender === g ? 'bg-blue-600 text-white border-blue-600 shadow-md' : 'bg-gray-50 text-gray-500 border-transparent hover:bg-gray-100'}`}>{g}</button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div className="grid grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="text-xs font-bold text-gray-500 block mb-1">정규 훈련</label>
+                                            <input type="text" name="trainingRegular" value={formData.trainingRegular} onChange={handleInputChange} className="w-full p-3 bg-gray-50 border-none rounded-lg" placeholder="주 O회 / 총 O시간" />
+                                        </div>
+                                        <div>
+                                            <label className="text-xs font-bold text-gray-500 block mb-1">개인 레슨</label>
+                                            <input type="text" name="trainingPersonal" value={formData.trainingPersonal} onChange={handleInputChange} className="w-full p-3 bg-gray-50 border-none rounded-lg" placeholder="주 O회 / 총 O시간" />
+                                        </div>
+                                    </div>
+                                    <div className="mt-4 pt-4 border-t border-gray-100">
+                                         <label className="text-xs font-bold text-gray-500 block mb-2">최근 6개월 성장 변화</label>
+                                         <div className="flex gap-3">
+                                            <div className="flex-1 bg-gray-50 rounded-lg flex items-center px-3">
+                                                <span className="text-gray-400 text-sm">키</span>
+                                                <input type="number" name="heightChange" value={formData.heightChange} onChange={handleInputChange} className="flex-1 p-2 bg-transparent border-none text-right font-bold" placeholder="0" />
+                                                <span className="text-gray-600 text-sm ml-1">cm</span>
+                                            </div>
+                                            <div className="flex-1 bg-gray-50 rounded-lg flex items-center px-3">
+                                                <span className="text-gray-400 text-sm">체중</span>
+                                                <input type="number" name="weightChange" value={formData.weightChange} onChange={handleInputChange} className="flex-1 p-2 bg-transparent border-none text-right font-bold" placeholder="0" />
+                                                <span className="text-gray-600 text-sm ml-1">kg</span>
+                                            </div>
+                                         </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section className="flex-1 flex flex-col">
+                                <SectionTitle icon={Pen} title="주소증 (상담 요청 사항)" subtitle="원장님께 꼭 전하고 싶은 말을 자유롭게 적어주세요." />
+                                <textarea 
+                                    name="chiefComplaint"
+                                    value={formData.chiefComplaint}
+                                    onChange={handleInputChange}
+                                    className="w-full flex-1 min-h-[160px] p-6 border-2 border-blue-100 rounded-2xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 text-lg leading-relaxed resize-none transition-all placeholder:text-gray-300"
+                                    placeholder="예) 요즘 키 성장이 멈춘 것 같아 걱정입니다. &#13;&#10;예) 발목을 자주 삐끗하는데 훈련을 계속해도 될까요?"
+                                ></textarea>
+                            </section>
+                        </div>
+                    )}
+
+                    {step === 2 && (
+                        <div className="animate-fade-in space-y-8">
+                             <section>
+                                <SectionTitle icon={Activity} title="기초 운동 능력 자가 진단" subtitle="현재 본인의 수준을 솔직하게 체크해주세요." />
+                                <div className="grid grid-cols-2 gap-4">
+                                    <AbilityRow label="지구력 (지속력)" name="abilityEndurance" />
+                                    <AbilityRow label="근력 (파워)" name="abilityStrength" />
+                                    <AbilityRow label="스피드 (최고 속도)" name="abilitySpeed" />
+                                    <AbilityRow label="민첩성" name="abilityAgility" />
+                                    <AbilityRow label="유연성" name="abilityFlexibility" />
+                                    <AbilityRow label="평형성 (밸런스)" name="abilityBalance" />
+                                </div>
+                             </section>
+
+                             <section>
+                                <SectionTitle icon={Heart} title="컨디션 & 생활습관" subtitle="해당되는 항목을 모두 선택해주세요." />
+                                <div className="grid grid-cols-2 gap-6">
+                                    {/* Card 1 */}
+                                    <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                                        <h4 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                            <span className="w-2 h-6 bg-blue-500 rounded-full"></span>
+                                            에너지 & 영양
+                                        </h4>
+                                        <CheckboxGroup category="energyNutrition" items={[
+                                            "훈련량에 비해 식사량이 부족함",
+                                            "식욕부진 또는 잦은 더부룩함",
+                                            "체중 조절 스트레스 / 식사량 제한",
+                                            "찬 음식, 탄산, 단 음식 과다 섭취",
+                                            "(여학생) 월경 불규칙 또는 건너뜀"
+                                        ]} />
+                                    </div>
+                                    {/* Card 2 */}
+                                    <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                                        <h4 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                            <span className="w-2 h-6 bg-indigo-500 rounded-full"></span>
+                                            회복 & 수면
+                                        </h4>
+                                        <CheckboxGroup category="recoverySleep" items={[
+                                            "다음날까지 이어지는 심한 피로감",
+                                            "수면 부족 (8시간 미만)",
+                                            "입면 장애 또는 잦은 깸",
+                                            "수면 중 식은땀, 뒤척임",
+                                            "취침 직전까지 스마트폰 사용"
+                                        ]} />
+                                    </div>
+                                     {/* Card 3 */}
+                                     <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                                        <h4 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                            <span className="w-2 h-6 bg-green-500 rounded-full"></span>
+                                            면역 & 부상
+                                        </h4>
+                                        <CheckboxGroup category="immunityInjury" items={[
+                                            "잦은 감기, 입병, 미열",
+                                            "반복되는 통증 및 부상",
+                                            "비염, 아토피 등 알레르기",
+                                            "잦은 장염, 두드러기"
+                                        ]} />
+                                    </div>
+                                    {/* Card 4 */}
+                                    <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm">
+                                        <h4 className="font-bold text-blue-900 mb-4 flex items-center gap-2">
+                                            <span className="w-2 h-6 bg-purple-500 rounded-full"></span>
+                                            멘탈리티
+                                        </h4>
+                                        <CheckboxGroup category="mentalityFocus" items={[
+                                            "잦은 실수 및 집중력 저하",
+                                            "중요 경기 전 긴장성 복통",
+                                            "기대에 대한 심한 불안감",
+                                            "실수 후 위축 및 무너짐"
+                                        ]} />
+                                    </div>
+                                </div>
+                             </section>
+                        </div>
+                    )}
+
+                    {step === 3 && (
+                        <div className="animate-fade-in space-y-8">
+                             <section>
+                                 <SectionTitle icon={Trophy} title="상세 증상 정밀 체크" subtitle="현재 겪고 있는 불편함을 구체적으로 체크해주세요." />
+                                 <div className="grid grid-cols-2 gap-6">
+                                    
+                                    {/* Column 1: Growth & Pain */}
+                                    <div className="space-y-6">
+                                        <div className="bg-orange-50/50 p-6 rounded-2xl border border-orange-100">
+                                            <h4 className="font-bold text-orange-900 text-lg mb-4 border-b border-orange-200 pb-2">Part 2. 성장 발달</h4>
+                                            <CheckboxGroup category="growthSelfCheck" items={[
+                                                "또래보다 키가 작다고 느낌",
+                                                "밤에 다리가 아픔 (성장통)",
+                                            ]} />
+                                            <div className="mt-4 pt-4 border-t border-orange-100">
+                                                <p className="font-bold text-orange-800 text-sm mb-2">영양/운동 요인</p>
+                                                <CheckboxGroup category="growthNutrition" items={[
+                                                    "아침 결식 / 적은 식사량",
+                                                    "잦은 소화불량 / 체함",
+                                                    "많은 훈련량으로 인한 성장 방해 우려",
+                                                    "근육 대비 키 성장 부진"
+                                                ]} />
+                                            </div>
+                                        </div>
+
+                                        <div className="bg-blue-50/50 p-6 rounded-2xl border border-blue-100">
+                                             <h4 className="font-bold text-blue-900 text-lg mb-4 border-b border-blue-200 pb-2">Part 4. 멘탈리티</h4>
+                                             <CheckboxGroup category="perfFocus" items={[
+                                                "반응 속도/판단 느림",
+                                                "아는 동작 반복 실수",
+                                                "실수 후 눈에 띄게 위축",
+                                                "평소보다 예민/무기력"
+                                            ]} />
+                                        </div>
+                                    </div>
+
+                                    {/* Column 2: Pain Detail & Immune */}
+                                    <div className="space-y-6">
+                                        <div className="bg-red-50/50 p-6 rounded-2xl border border-red-100">
+                                            <h4 className="font-bold text-red-900 text-lg mb-4 border-b border-red-200 pb-2">Part 3. 스포츠 손상</h4>
+                                            
+                                            <div className="mb-4">
+                                                <p className="text-sm font-bold text-red-800 mb-2">① 통증 부위</p>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {['목/어깨', '허리', '팔꿈치/손목', '고관절', '무릎', '발목/발'].map(part => (
+                                                        <label key={part} className={`px-3 py-2 rounded-lg text-sm border transition-colors cursor-pointer ${formData.painLocation.includes(part) ? 'bg-red-600 text-white border-red-600' : 'bg-white border-red-200 text-gray-600'}`}>
+                                                            <input type="checkbox" className="hidden" checked={formData.painLocation.includes(part)} onChange={() => handleCheckboxChange('painLocation', part)} />
+                                                            {part}
+                                                        </label>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div className="mb-4">
+                                                <p className="text-sm font-bold text-red-800 mb-2">② 통증 시기 & 양상</p>
+                                                <div className="grid grid-cols-2 gap-2">
+                                                    <select name="painOnset" value={formData.painOnset} onChange={handleInputChange} className="p-2 border border-red-200 rounded text-sm bg-white">
+                                                        <option value="">발생 시기 선택</option>
+                                                        <option value="1주일 이내">1주일 이내</option>
+                                                        <option value="1개월 전">1개월 전</option>
+                                                        <option value="3개월 전">3개월 전</option>
+                                                        <option value="6개월 이상">6개월 이상</option>
+                                                    </select>
+                                                    <select name="activityLevel" value={formData.activityLevel} onChange={handleInputChange} className="p-2 border border-red-200 rounded text-sm bg-white">
+                                                        <option value="">현재 운동 단계</option>
+                                                        <option value="완전 휴식">완전 휴식</option>
+                                                        <option value="가벼운 활동">가벼운 활동</option>
+                                                        <option value="개인 훈련">개인 훈련</option>
+                                                        <option value="팀 훈련">팀 훈련 복귀</option>
+                                                        <option value="정상 훈련">정상 훈련</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="bg-green-50/50 p-6 rounded-2xl border border-green-100">
+                                            <h4 className="font-bold text-green-900 text-lg mb-4 border-b border-green-200 pb-2">Part 5. 면역/알레르기</h4>
+                                            <CheckboxGroup category="immRespiratory" items={[
+                                                "심한 비염 (콧물, 코막힘)",
+                                                "운동 시 숨참/기침",
+                                                "피부 발진/가려움",
+                                                "긴장성 복통/설사"
+                                            ]} />
+                                        </div>
+                                    </div>
+
+                                 </div>
+                             </section>
+                        </div>
+                    )}
+
+                    {step === 4 && (
+                        <div className="animate-fade-in h-full flex flex-col items-center justify-center text-center pb-12">
+                             <div className="w-24 h-24 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6 shadow-lg shadow-green-100">
+                                 <Check className="w-12 h-12" />
+                             </div>
+                             <h2 className="text-3xl font-bold text-gray-900 mb-2">모든 작성이 완료되었습니다!</h2>
+                             <p className="text-gray-500 mb-10 text-lg">
+                                 보호자 성함만 기록하시면 끝입니다.<br/>
+                                 <span className="text-blue-600 font-bold">결과를 저장(복사)</span>하거나 <span className="text-blue-600 font-bold">전송</span>합니다. (직원만)
+                             </p>
+
+                             <div className="w-full max-w-md bg-white p-8 rounded-2xl border border-gray-200 shadow-lg mb-6">
+                                <label className="block text-left text-sm font-bold text-gray-600 mb-2">보호자 성함</label>
+                                <input type="text" name="guardianName" value={formData.guardianName} onChange={handleInputChange} className="w-full p-4 border border-gray-300 rounded-xl bg-gray-50 focus:ring-2 focus:ring-blue-500 text-lg" placeholder="이름을 입력해주세요" />
+                             </div>
+
+                             <div className="w-full max-w-md space-y-3">
+                                <button 
+                                    onClick={copyToClipboard}
+                                    className={`w-full py-4 rounded-xl font-bold text-lg shadow-md flex items-center justify-center gap-3 transition-all ${
+                                        copied 
+                                        ? 'bg-gray-800 text-white' 
+                                        : 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:shadow-blue-200'
+                                    }`}
+                                >
+                                    {copied ? (
+                                        <>
+                                            <Check className="w-5 h-5" />
+                                            클립보드 복사 완료!
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Clipboard className="w-5 h-5" />
+                                            결과 복사하기 (직원만 확인!)
+                                        </>
+                                    )}
+                                </button>
+                                
+                                <button 
+                                    onClick={sendEmail}
+                                    className="w-full py-4 rounded-xl font-bold text-lg border-2 border-blue-100 text-blue-600 bg-white hover:bg-blue-50 flex items-center justify-center gap-3 transition-all"
+                                >
+                                    <Mail className="w-5 h-5" />
+                                    이메일로 결과 보내기
+                                </button>
+                             </div>
+
+                             <button 
+                                onClick={handleReset}
+                                className="mt-12 text-gray-400 hover:text-red-500 flex items-center gap-2 text-sm transition-colors border-b border-transparent hover:border-red-200 pb-0.5"
+                             >
+                                <RefreshCw className="w-4 h-4" />
+                                처음으로 돌아가기 (초기화)
+                             </button>
+                        </div>
+                    )}
+                </div>
+
+                {/* Navigation Buttons (Floating Bottom) - Hide on Step 4 */}
+                {step < 4 && (
+                    <div className="pt-8 border-t border-gray-200 flex justify-between items-center mt-auto">
+                        <button 
+                            onClick={prevStep} 
+                            disabled={step === 1}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold transition-all text-gray-500 hover:text-gray-800 hover:bg-gray-100 ${step === 1 ? 'opacity-0 pointer-events-none' : ''}`}
+                        >
+                            <ArrowLeft className="w-5 h-5" />
+                            이전 단계
+                        </button>
+
+                        <button 
+                            onClick={nextStep}
+                            className="flex items-center gap-2 px-10 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5"
+                        >
+                            다음 단계
+                            <ArrowRight className="w-5 h-5" />
+                        </button>
+                    </div>
+                )}
+
+            </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default SportsClinicSurvey;

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPS 멘탈 리포트 - 점수 전용</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.06);
+      backdrop-filter: blur(16px);
+    }
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 16px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s ease;
+      font-family: inherit;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .btn-primary { background: #0071e3; color: #fff; }
+    .btn-primary:hover { background: #0066cc; }
+    .btn-dark { background: #1d1d1f; color: #fff; }
+    .btn-dark:hover { background: #000; }
+    .btn-light { background: #f2f2f2; color: #1d1d1f; }
+    .btn-light:hover { background: #e9e9eb; }
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .segmented {
+      display: flex;
+      background: #f2f2f2;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 18px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .segmented button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #6e6e73;
+      font-weight: 800;
+      padding: 12px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: .2s ease;
+    }
+    .segmented button.active {
+      background: #fff;
+      color: #0071e3;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    @media (max-width: 780px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid rgba(0,0,0,0.10);
+      border-radius: 18px;
+      font-size: 15px;
+      outline: none;
+      font-family: inherit;
+      background: rgba(255,255,255,0.95);
+    }
+    input:focus {
+      border-color: #0071e3;
+      box-shadow: 0 0 0 4px rgba(0,113,227,.14);
+    }
+    .section-title {
+      font-size: 40px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.04em;
+      line-height: 1.08;
+    }
+    .muted {
+      color: #6e6e73;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8f2ff;
+      color: #0071e3;
+      border: 1px solid #cfe5ff;
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .hero {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 24px;
+      align-items: stretch;
+      width: 100%;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .section-title { font-size: 32px; }
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.8);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.04);
+    }
+    .survey-stage {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 0;
+    }
+    .survey-shell {
+      width: 100%;
+      max-width: 980px;
+    }
+    .progress-box {
+      margin-bottom: 22px;
+      padding: 0 4px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e5ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0071e3, #5ac8fa);
+      width: 0;
+      transition: width .25s ease;
+    }
+    .question-stage {
+      min-height: 68vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .question-card {
+      padding: 48px;
+      border-radius: 36px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid rgba(0,0,0,0.06);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.06);
+    }
+    @media (max-width: 640px) {
+      .question-card { padding: 28px 22px; }
+    }
+    .question-number {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0071e3;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .question-text {
+      font-size: 34px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+      margin-bottom: 34px;
+      word-break: keep-all;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .question-text { font-size: 26px; }
+    }
+    .likert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .likert-grid { grid-template-columns: 1fr; }
+    }
+    .likert-btn {
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+      color: #1d1d1f;
+      border-radius: 24px;
+      padding: 20px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: .2s ease;
+      font-family: inherit;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .likert-btn:hover {
+      transform: translateY(-1px);
+      border-color: #0071e3;
+      box-shadow: 0 12px 28px rgba(0,113,227,0.10);
+    }
+    .likert-btn.selected {
+      border-color: #0071e3;
+      box-shadow: 0 12px 28px rgba(0,113,227,0.12);
+    }
+    .likert-btn .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #d2d2d7;
+      flex: 0 0 auto;
+    }
+    .likert-btn.selected .dot {
+      background: #0071e3;
+    }
+    .likert-btn strong {
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e5e5ea;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 12px;
+      color: #6e6e73;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      background: #fafafa;
+    }
+    .score-big {
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .textarea {
+      width: 100%;
+      min-height: 140px;
+      resize: vertical;
+      border: 1px solid #d1d1d6;
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: #fafafa;
+      color: #1d1d1f;
+    }
+    .helper-box {
+      margin-top: 12px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .hide { display: none !important; }
+    .tab-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      border: 1px solid #d1d1d6;
+      background: #fff;
+      color: #6e6e73;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+    .tab-btn.active {
+      background: #1d1d1f;
+      color: #fff;
+      border-color: #1d1d1f;
+    }
+    .tab-panel.hide { display: none; }
+    .lock-box {
+      background: #fffaf2;
+      border: 1px solid #ffd7a3;
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section id="introStep" class="hero">
+      <div class="hero-grid">
+        <div class="card" style="padding: 44px;">
+          <div class="badge">MPS Mental Survey</div>
+          <h1 class="section-title" style="margin-top:18px;">유소년선수 스포츠멘탈 체크</h1>
+          <p class="muted" style="font-size:17px; margin-top:18px;">
+            이 테스트는 영국 프리미어리그, 네덜란드 등 유럽 또래의 엘리트 선수들이 주기적으로 수행하는 평가방식이에요. 점수에 따라 여러분의 실력을 평가하거나 성적을 매기는 것이 아니에요.<br><br>
+            여러분이 더 멋진 선수로 성장하기 위해, 지금 내 마음 상태가 어떤지 알려주는 보물지도와 같습니다. 편안하게 평소의 생각을 골라주세요!
+          </p>
+          <div class="card" style="padding: 24px; margin-top: 24px; background: rgba(255,255,255,0.74);">
+            <div class="grid grid-2">
+              <div>
+                <label class="muted" style="display:block; margin-bottom: 8px; font-weight:700;">선수 이름</label>
+                <input id="name" type="text" placeholder="이름 입력" />
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom: 8px; font-weight:700;">생년월일</label>
+                <input id="birth" type="date" />
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom: 8px; font-weight:700;">성별</label>
+                <div class="segmented" id="genderSegmented">
+                  <button type="button" class="active" data-gender="남">남</button>
+                  <button type="button" data-gender="여">여</button>
+                </div>
+                <input id="gender" type="hidden" value="남" />
+              </div>
+              <div>
+                <label class="muted" style="display:block; margin-bottom: 8px; font-weight:700;">차트 번호</label>
+                <input id="chartNo" type="text" placeholder="관리 번호" />
+              </div>
+            </div>
+          </div>
+          <div style="margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-primary" id="startBtn">체크 시작하기</button>
+          </div>
+        </div>
+        <div class="grid grid-3" style="grid-template-columns:1fr; align-content:center;">
+          <div class="feature-card">
+            <div class="badge" style="margin-bottom:14px;">01</div>
+            <div style="font-size:24px; font-weight:800; letter-spacing:-0.03em; margin-bottom:8px;">성장 습관</div>
+            <div class="muted">훈련을 평소에 잘 준비하는지 알아봐요.</div>
+          </div>
+          <div class="feature-card">
+            <div class="badge" style="margin-bottom:14px;">02</div>
+            <div style="font-size:24px; font-weight:800; letter-spacing:-0.03em; margin-bottom:8px;">멘탈 기술</div>
+            <div class="muted">집중, 긴장 이완, 상상 기술을 점검해요.</div>
+          </div>
+          <div class="feature-card">
+            <div class="badge" style="margin-bottom:14px;">03</div>
+            <div style="font-size:24px; font-weight:800; letter-spacing:-0.03em; margin-bottom:8px;">실전 대처</div>
+            <div class="muted">압박이나 실수 상황 대처 능력을 확인해요.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="surveyStep" class="hide survey-stage">
+      <div class="survey-shell">
+        <div class="progress-box">
+          <div style="display:flex; justify-content:space-between; align-items:end; gap:16px; margin-bottom:12px;">
+            <div>
+              <div class="section-title" style="font-size:24px; margin:0;">스포츠 멘탈 설문지</div>
+              <div class="muted">질문을 읽고 가장 가까운 생각을 골라줘.</div>
+            </div>
+            <div class="badge"><span id="answeredCount">0</span> / 51</div>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="question-stage">
+          <div id="singleQuestionCard" class="question-card card" style="width:100%; max-width:920px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultStep" class="hide" style="margin-top: 24px; margin-bottom: 40px;">
+      <div class="card" style="padding: 32px; margin-bottom: 20px;">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;">
+          <div>
+            <div class="badge">점수 결과</div>
+            <h2 id="resultTitle" class="section-title" style="margin-top:14px;">선수 결과</h2>
+            <div id="resultMeta" class="muted"></div>
+          </div>
+          <div style="text-align:right; min-width: 180px;">
+            <div class="muted" style="font-weight:700;">MGI</div>
+            <div id="mgiBig" class="score-big">0.0</div>
+            <div id="mgiStage"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lock-box" id="lockBox">
+        <div class="section-title" style="font-size:22px; margin-bottom:8px;">결과 잠금 해제</div>
+        <div class="muted" style="margin-bottom:14px;">결과값은 비밀번호를 눌러야 보여. 현재 설정 비밀번호는 <strong>1</strong>.</div>
+        <div class="two-col">
+          <div>
+            <label class="muted" style="display:block; margin-bottom: 8px; font-weight:700;">비밀번호 입력</label>
+            <input id="resultPassword" type="password" placeholder="비밀번호 입력" />
+          </div>
+          <button class="btn btn-dark" id="unlockBtn">결과 열기</button>
+        </div>
+      </div>
+
+      <div id="protectedResult" class="hide">
+        <div class="card" style="padding: 24px; margin-bottom: 20px;">
+          <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
+            <div>
+              <div class="section-title" style="font-size:22px; margin:0;">엑셀 전송용</div>
+              <div class="muted">브라우저 정책 때문에 복사가 막히는 환경이 있어. 그런 경우에는 아래 미리보기 영역이 자동 선택되도록 해서 수동 복사도 가능하게 해뒀어.</div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="copyRowBtn">값만 복사</button>
+              <button class="btn btn-light" id="copyHeaderRowBtn">헤더+값 복사</button>
+              <button class="btn btn-dark" id="downloadCsvBtn">CSV 다운로드</button>
+            </div>
+          </div>
+          <textarea id="excelPreview" class="textarea" readonly></textarea>
+          <div id="copyStatus" class="helper-box hide"></div>
+        </div>
+
+        <div class="card" style="padding: 24px; margin-bottom: 20px;">
+          <div class="tab-row">
+            <button class="tab-btn active" data-tab="core">핵심점수</button>
+            <button class="tab-btn" data-tab="detail">상세점수</button>
+            <button class="tab-btn" data-tab="questions">전체문항별점수</button>
+          </div>
+
+          <div id="panel-core" class="tab-panel">
+            <div class="section-title" style="font-size:22px; margin-bottom:16px;">핵심점수</div>
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>항목</th>
+                    <th>점수</th>
+                    <th>단계</th>
+                  </tr>
+                </thead>
+                <tbody id="coreScoreTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="panel-detail" class="tab-panel hide">
+            <div class="section-title" style="font-size:22px; margin-bottom:16px;">상세점수</div>
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>항목</th>
+                    <th>점수</th>
+                    <th>단계</th>
+                  </tr>
+                </thead>
+                <tbody id="extraScoreTable"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="panel-questions" class="tab-panel hide">
+            <div class="section-title" style="font-size:22px; margin-bottom:16px;">전체문항별점수</div>
+            <div style="overflow:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>문항번호</th>
+                    <th>문항</th>
+                    <th>선택점수</th>
+                  </tr>
+                </thead>
+                <tbody id="questionScoreTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PCDEQ_MAPPING = {
+      1: { name: '경기 긴장 관리', items: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16], reverse: true },
+      2: { name: '주변 지원 환경', items: [17,18,22,25,12], reverse: true },
+      3: { name: '경기 준비 능력', items: [26,27,28,29,30,31,32,33,34,35,36,37,38], reverse: false },
+      4: { name: '실수 후 회복력', items: [39,40,41,42,43,44,45], reverse: true },
+      5: { name: '집중 자기조절력', items: [46,47,48,49,50,51], reverse: true }
+    };
+
+    const EXTRA_INDICES = [
+      { id: 'stability', name: '경기 안정성 지수', items: [5, 8, 9, 11, 15, 16], reverse: true },
+      { id: 'psychology', name: '심리 안정성 지수', items: [2, 3, 4, 7, 23], reverse: true },
+      { id: 'independence', name: '평가 독립성 지수', items: [24, 40, 42, 43, 44, 45], reverse: true },
+      { id: 'srl', name: '자기조절 학습 지수', items: [28, 29, 31, 33, 34, 38], reverse: false },
+      { id: 'imagery', name: '심상 훈련 활용 지수', items: [26, 27, 30, 32, 35, 36, 37], reverse: false },
+      { id: 'social', name: '주위 적응력 지수', items: [17, 18, 22, 25, 12], reverse: true },
+      { id: 'resilience', name: '실패 회복력 지수', items: [6, 8, 11, 13, 14, 15], reverse: true },
+      { id: 'attitude', name: '훈련 태도 지수', items: [19, 20, 21], reverse: true }
+    ];
+
+    const SURVEY_OPTIONS = [
+      { value: 1, label: '전혀 그렇지 않다' },
+      { value: 2, label: '그렇지 않다' },
+      { value: 3, label: '약간 그렇지 않다' },
+      { value: 4, label: '약간 그렇다' },
+      { value: 5, label: '그렇다' },
+      { value: 6, label: '매우 그렇다' }
+    ];
+
+    const QUESTIONS = [
+      '오늘 연습을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요.',
+      '자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요.',
+      '공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요.',
+      '걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요.',
+      '작은 실수 하나만 해도, 정신이 없어서 경기에 집중 힘들어요.',
+      '내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요.',
+      '나한테 안 좋은 일이 생길까 봐 자꾸 걱정 돼요.',
+      '경기 중에 실수한 게 자꾸 생각나서, 경기에 집중하기 힘들 때가 종종 있어요.',
+      '몸이 긴장되면, 경기를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요.',
+      '내 모든 시간을 축구에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요.',
+      '경기가 한번 꼬이기 시작하면, 그 다음부터 어떻게 해야 할지 모르겠어요.',
+      '나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요.',
+      '나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요.',
+      '나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요.',
+      '나는 실수를 한 번 하면 그 생각만 나고, 경기 전체를 보는 게 힘들어져요.',
+      '나는 평소에도 긴장을 하거나 떨릴 때가 많아요.',
+      '누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요.',
+      '나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요.',
+      '나는 약속이나 훈련 시간을 자주 깜빡해요.',
+      '나는 팀 친구들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요.',
+      '나는 스스로 열심히 해야지! 하는 마음을 갖기가 너무 힘들어요.',
+      '나는 이제 팀 친구들과 같이 어울려 노는 게 별로 즐겁지 않아요.',
+      '나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요.',
+      '연습이나 시합을 망치면, 소중한 사람들이 나에게 종종 실망해요.',
+      '나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요.',
+      '나는 기술을 배우거나 경기를 준비할 때 머릿속으로 이미지를 그려봐요.',
+      '나는 시합에서 더 잘하기 위해 머릿속으로 상상을 해요.',
+      '나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요.',
+      '나는 실패했을 때 어떻게 할지 미리 생각해 봐요.',
+      '나는 내가 멋지게 경기하는 모습을 머릿속으로 자주 그려봐요.',
+      '나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요.',
+      '나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요.',
+      '나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요.',
+      '나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요.',
+      '나는 내가 할 플레이를 머릿속으로 몇 번이고 계속 반복해서 그려봐요.',
+      '나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요.',
+      '나는 훈련할 때 몸만 움직이지 않고, 머리 속으로도 내 동작을 계속 그려봐요.',
+      '나는 경기장에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한번 더 확인해요.',
+      '나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요.',
+      '나는 축구를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요.',
+      '나는 내 몸이 무거워져서 축구를 잘 못하게 될까 봐 걱정되요.',
+      '나는 축구가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요.',
+      '내가 축구가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요.',
+      '내가 실수했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요.',
+      '연습이나 시합을 망치고 나면, 나는 영영 멋진 축구선수가 될 수 없을까 봐 겁이 나요.',
+      '나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요.',
+      '나는 경기가 잘안풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요.',
+      '나는 경기중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요.',
+      '나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요.',
+      '나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요.',
+      '나는 나쁜 습관을 고치는 게 너무 힘들어요.'
+    ];
+
+    const STAGE_CONFIG = {
+      STRONG: { label: '강점', color: '#4F46E5', bg: '#eef2ff' },
+      GOOD: { label: '양호', color: '#10B981', bg: '#ecfdf5' },
+      NORMAL: { label: '보통', color: '#F59E0B', bg: '#fffbeb' },
+      WARNING: { label: '주의', color: '#EF4444', bg: '#fef2f2' },
+      IMPROVE: { label: '강화하면 좋음', color: '#6B7280', bg: '#f3f4f6' }
+    };
+
+    function getStage(score) {
+      if (score >= 5.0) return STAGE_CONFIG.STRONG;
+      if (score >= 4.3) return STAGE_CONFIG.GOOD;
+      if (score >= 3.6) return STAGE_CONFIG.NORMAL;
+      if (score >= 3.0) return STAGE_CONFIG.WARNING;
+      return STAGE_CONFIG.IMPROVE;
+    }
+
+    function csvEscape(value) {
+      const s = String(value ?? '');
+      if (/[",\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+      return s;
+    }
+
+    function selectTextInElement(element) {
+      element.focus();
+      element.removeAttribute('readonly');
+      element.select();
+      element.setSelectionRange(0, element.value.length);
+      element.setAttribute('readonly', 'readonly');
+    }
+
+    async function copyWithFallback(text, previewText, successMessage, fallbackMessage) {
+      const statusBox = document.getElementById('copyStatus');
+      const preview = document.getElementById('excelPreview');
+      preview.value = previewText;
+      statusBox.classList.add('hide');
+      statusBox.textContent = '';
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          statusBox.textContent = successMessage;
+          statusBox.classList.remove('hide');
+          return true;
+        }
+        throw new Error('Clipboard API unavailable');
+      } catch (error) {
+        try {
+          selectTextInElement(preview);
+          const copied = document.execCommand('copy');
+          if (copied) {
+            statusBox.textContent = successMessage + ' 복사 제한이 있는 환경에서도 우회 복사가 성공했어.';
+            statusBox.classList.remove('hide');
+            return true;
+          }
+        } catch (fallbackError) {
+          // ignore and move to manual guidance
+        }
+
+        selectTextInElement(preview);
+        statusBox.textContent = fallbackMessage;
+        statusBox.classList.remove('hide');
+        return false;
+      }
+    }
+
+    function calculateResultsFromAnswers(answerArray) {
+      const pcdeq = Object.entries(PCDEQ_MAPPING).map(([id, config]) => {
+        const sum = config.items.reduce((acc, idx) => {
+          const raw = answerArray[idx - 1] || 1;
+          return acc + (config.reverse ? (7 - raw) : raw);
+        }, 0);
+        return { id, name: config.name, score: Number((sum / config.items.length).toFixed(2)) };
+      });
+
+      const fScores = pcdeq.reduce((acc, s) => ({ ...acc, [s.id]: s.score }), {});
+      const mgi = Number(((fScores[1] * 0.25) + (fScores[4] * 0.30) + (fScores[3] * 0.25) + (fScores[5] * 0.20)).toFixed(2));
+
+      const extra = EXTRA_INDICES.map(idx => {
+        const sum = idx.items.reduce((acc, qIdx) => {
+          const raw = answerArray[qIdx - 1] || 1;
+          return acc + (idx.reverse ? (7 - raw) : raw);
+        }, 0);
+        return { id: idx.id, name: idx.name, score: Number((sum / idx.items.length).toFixed(2)) };
+      });
+
+      const questionScores = QUESTIONS.map((question, index) => ({
+        no: index + 1,
+        question,
+        score: answerArray[index]
+      }));
+
+      return { pcdeq, mgi, extra, questionScores };
+    }
+
+    function runTests() {
+      console.assert(getStage(5.2).label === '강점', 'getStage should classify 5.2 as 강점');
+      console.assert(getStage(4.4).label === '양호', 'getStage should classify 4.4 as 양호');
+      console.assert(getStage(3.7).label === '보통', 'getStage should classify 3.7 as 보통');
+      console.assert(csvEscape('a,b') === '"a,b"', 'csvEscape should quote comma values');
+      console.assert(csvEscape('a"b') === '"a""b"', 'csvEscape should escape double quotes');
+      const testAnswers = Array(51).fill(4);
+      const testResult = calculateResultsFromAnswers(testAnswers);
+      console.assert(testResult.pcdeq.length === 5, 'calculateResults should return 5 core scores');
+      console.assert(testResult.extra.length === 8, 'calculateResults should return 8 extra scores');
+      console.assert(testResult.questionScores.length === 51, 'calculateResults should return 51 question scores');
+      console.assert(typeof testResult.mgi === 'number', 'MGI should be numeric');
+    }
+
+    const answers = Array(51).fill(0);
+    let latestExport = null;
+
+    const introStep = document.getElementById('introStep');
+    const surveyStep = document.getElementById('surveyStep');
+    const resultStep = document.getElementById('resultStep');
+    const protectedResult = document.getElementById('protectedResult');
+    const lockBox = document.getElementById('lockBox');
+    const answeredCountEl = document.getElementById('answeredCount');
+    const progressFill = document.getElementById('progressFill');
+
+    function renderQuestions() {
+      renderSingleQuestion(0);
+    }
+
+    function renderSingleQuestion(idx) {
+      const box = document.getElementById('singleQuestionCard');
+      const currentValue = answers[idx] || 0;
+      box.innerHTML = `
+        <div class="question-number">문항 ${idx + 1} / 51</div>
+        <div class="question-text">${QUESTIONS[idx]}</div>
+        <div class="likert-grid">
+          ${SURVEY_OPTIONS.map(opt => `
+            <button type="button" class="likert-btn ${currentValue === opt.value ? 'selected' : ''}" data-value="${opt.value}">
+              <strong>${opt.label}</strong>
+              <span class="dot"></span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      const buttons = box.querySelectorAll('.likert-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          answers[idx] = Number(btn.dataset.value);
+          updateProgress();
+          if (idx < QUESTIONS.length - 1) {
+            setTimeout(() => renderSingleQuestion(idx + 1), 140);
+          } else {
+            setTimeout(() => {
+              document.getElementById('submitBtnFinal').click();
+            }, 140);
+          }
+        });
+      });
+
+      const footer = document.createElement('div');
+      footer.style.display = 'flex';
+      footer.style.justifyContent = 'space-between';
+      footer.style.gap = '12px';
+      footer.style.marginTop = '24px';
+      footer.style.flexWrap = 'wrap';
+      footer.innerHTML = `
+        <button type="button" class="btn btn-light" id="prevQuestionBtn" ${idx === 0 ? 'disabled' : ''}>이전 문항</button>
+        <button type="button" class="btn btn-dark hide" id="submitBtnFinal">결과 잠금 화면으로 이동</button>
+      `;
+      box.appendChild(footer);
+
+      const prevBtn = document.getElementById('prevQuestionBtn');
+      if (prevBtn && idx > 0) {
+        prevBtn.addEventListener('click', () => renderSingleQuestion(idx - 1));
+      }
+
+      document.getElementById('submitBtnFinal').addEventListener('click', () => {
+        if (answers.includes(0)) {
+          alert('아직 답하지 않은 문항이 있어. 전부 체크해줘.');
+          return;
+        }
+        surveyStep.classList.add('hide');
+        resultStep.classList.remove('hide');
+        protectedResult.classList.add('hide');
+        lockBox.classList.remove('hide');
+        renderResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    function updateProgress() {
+      const count = answers.filter(v => v !== 0).length;
+      answeredCountEl.textContent = count;
+      progressFill.style.width = `${(count / 51) * 100}%`;
+    }
+
+    function makePill(stage) {
+      return `<span class="pill" style="background:${stage.bg}; color:${stage.color}; border:1px solid ${stage.color}22;">${stage.label}</span>`;
+    }
+
+    function renderResults() {
+      const profile = {
+        name: document.getElementById('name').value.trim() || '이름 없음',
+        birth: document.getElementById('birth').value.trim(),
+        gender: document.getElementById('gender').value.trim(),
+        chartNo: document.getElementById('chartNo').value.trim()
+      };
+
+      const data = calculateResultsFromAnswers(answers);
+      const coreTable = document.getElementById('coreScoreTable');
+      const extraTable = document.getElementById('extraScoreTable');
+      const questionTable = document.getElementById('questionScoreTable');
+      coreTable.innerHTML = '';
+      extraTable.innerHTML = '';
+      questionTable.innerHTML = '';
+
+      data.pcdeq.forEach(item => {
+        const stage = getStage(item.score);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.name}</td><td><strong>${item.score.toFixed(2)}</strong></td><td>${makePill(stage)}</td>`;
+        coreTable.appendChild(tr);
+      });
+
+      const mgiStage = getStage(data.mgi);
+      const mgiRow = document.createElement('tr');
+      mgiRow.innerHTML = `<td><strong>MGI 멘탈 성장지수</strong></td><td><strong>${data.mgi.toFixed(2)}</strong></td><td>${makePill(mgiStage)}</td>`;
+      coreTable.appendChild(mgiRow);
+
+      data.extra.forEach(item => {
+        const stage = getStage(item.score);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.name}</td><td><strong>${item.score.toFixed(2)}</strong></td><td>${makePill(stage)}</td>`;
+        extraTable.appendChild(tr);
+      });
+
+      data.questionScores.forEach(item => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${item.no}</td><td>${item.question}</td><td><strong>${item.score}</strong></td>`;
+        questionTable.appendChild(tr);
+      });
+
+      document.getElementById('resultTitle').textContent = `${profile.name} 선수 점수 결과`;
+      document.getElementById('resultMeta').textContent = [
+        profile.birth ? `생년월일 ${profile.birth}` : '',
+        profile.gender ? `성별 ${profile.gender}` : '',
+        profile.chartNo ? `차트번호 ${profile.chartNo}` : ''
+      ].filter(Boolean).join('  ·  ');
+      document.getElementById('mgiBig').textContent = data.mgi.toFixed(2);
+      document.getElementById('mgiStage').innerHTML = makePill(mgiStage);
+
+      const exportHeaders = [
+        '선수명','생년월일','성별','차트번호',
+        '경기 긴장 관리','주변 지원 환경','경기 준비 능력','실수 후 회복력','집중 자기조절력','MGI 멘탈 성장지수',
+        '경기 안정성 지수','심리 안정성 지수','평가 독립성 지수','자기조절 학습 지수','심상 훈련 활용 지수','주위 적응력 지수','실패 회복력 지수','훈련 태도 지수'
+      ];
+
+      const exportValues = [
+        profile.name,
+        profile.birth,
+        profile.gender,
+        profile.chartNo,
+        data.pcdeq[0].score.toFixed(2),
+        data.pcdeq[1].score.toFixed(2),
+        data.pcdeq[2].score.toFixed(2),
+        data.pcdeq[3].score.toFixed(2),
+        data.pcdeq[4].score.toFixed(2),
+        data.mgi.toFixed(2),
+        data.extra[0].score.toFixed(2),
+        data.extra[1].score.toFixed(2),
+        data.extra[2].score.toFixed(2),
+        data.extra[3].score.toFixed(2),
+        data.extra[4].score.toFixed(2),
+        data.extra[5].score.toFixed(2),
+        data.extra[6].score.toFixed(2),
+        data.extra[7].score.toFixed(2)
+      ];
+
+      latestExport = {
+        tsvRow: exportValues.join('\t'),
+        tsvHeaderAndRow: exportHeaders.join('\t') + '\n' + exportValues.join('\t'),
+        csvHeaderAndRow: exportHeaders.map(csvEscape).join(',') + '\n' + exportValues.map(csvEscape).join(','),
+        fileName: `${profile.name || 'mps'}_mental_scores.csv`
+      };
+
+      document.getElementById('excelPreview').value = latestExport.tsvHeaderAndRow;
+      document.getElementById('copyStatus').classList.add('hide');
+      document.getElementById('copyStatus').textContent = '';
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      if (!document.getElementById('name').value.trim()) {
+        alert('선수 이름은 입력해줘.');
+        return;
+      }
+      introStep.classList.add('hide');
+      surveyStep.classList.remove('hide');
+      renderQuestions();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      const pw = document.getElementById('resultPassword').value;
+      if (pw !== '1') {
+        alert('비밀번호가 달라.');
+        return;
+      }
+      lockBox.classList.add('hide');
+      protectedResult.classList.remove('hide');
+    });
+
+    document.getElementById('resultPassword').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('unlockBtn').click();
+    });
+
+    document.getElementById('copyRowBtn').addEventListener('click', async () => {
+      if (!latestExport) return;
+      await copyWithFallback(
+        latestExport.tsvRow,
+        latestExport.tsvRow,
+        '값 한 줄이 복사됐어. 엑셀 첫 칸을 선택해서 붙여넣으면 돼.',
+        '이 브라우저에서는 자동 복사가 막혀 있어. 아래 미리보기 텍스트가 선택되어 있으니 Ctrl+C 후 엑셀에 붙여넣어줘.'
+      );
+    });
+
+    document.getElementById('copyHeaderRowBtn').addEventListener('click', async () => {
+      if (!latestExport) return;
+      await copyWithFallback(
+        latestExport.tsvHeaderAndRow,
+        latestExport.tsvHeaderAndRow,
+        '헤더와 값이 함께 복사됐어.',
+        '자동 복사가 막혀 있어. 아래 미리보기 텍스트가 선택되어 있으니 Ctrl+C로 복사하면 돼.'
+      );
+    });
+
+    document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+      if (!latestExport) return;
+      const blob = new Blob(["\uFEFF" + latestExport.csvHeaderAndRow], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = latestExport.fileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hide'));
+        document.getElementById(`panel-${tab}`).classList.remove('hide');
+      });
+    });
+
+    document.querySelectorAll('#genderSegmented button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#genderSegmented button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('gender').value = btn.dataset.gender;
+      });
+    });
+
+    runTests();
+  </script>
+</body>
+</html>
