@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>해온한의원 스포츠 MPS 클리닉 | 프로 & 엘리트 선수 전담 관리</title>
+    
+    <!-- 프리텐다드 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        serif: ['Pretendard', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#111827',      
+                            primary: '#1d4ed8',   
+                            secondary: '#0284c7', 
+                            gray: '#4b5563',      
+                            light: '#f9fafb',
+                            border: '#e5e7eb'
+                        },
+                        kakao: { bg: '#FEE500', text: '#191919' },
+                        naver: { bg: '#03C75A', text: '#ffffff' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { font-size: 15px; } 
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            background-color: #ffffff;
+            color: #111827;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f9fafb; }
+        ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.8s ease forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .touch-action { transition: opacity 0.2s ease, transform 0.2s ease; cursor: pointer; }
+        .touch-action:active { transform: scale(0.98); }
+        
+        /* Swiper */
+        .swiper-pagination-bullet { background: #ffffff; opacity: 0.5; transition: all 0.3s; }
+        .swiper-pagination-bullet-active { background: #1d4ed8; opacity: 1; width: 24px; border-radius: 4px; }
+        
+        /* Main Tabs */
+        .main-tab { position: relative; transition: all 0.3s ease; border-bottom: 2px solid transparent; }
+        .main-tab.active { color: #111827; font-weight: 700; border-bottom-color: #111827; background-color: #f9fafb; }
+        
+        /* Sub Tabs */
+        .sub-tab { transition: all 0.2s ease; border: 1px solid #e5e7eb; border-radius: 6px; }
+        .sub-tab.active-youth { background-color: #0284c7; color: #ffffff; border-color: #0284c7; font-weight: 600; }
+        .sub-tab.active-adult { background-color: #1d4ed8; color: #ffffff; border-color: #1d4ed8; font-weight: 600; }
+        .sub-tab.active-encyc { background-color: #4b5563; color: #ffffff; border-color: #4b5563; font-weight: 600; }
+
+        /* Chart Wrappers */
+        .chart-container { position: relative; height: 250px; width: 100%; }
+        
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out;
+            max-height: 0; opacity: 0; overflow: hidden;
+        }
+        #mobile-menu.open { max-height: 500px; opacity: 1; }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+            display: flex;
+            width: 100%;
+        }
+        .marquee-content {
+            display: flex;
+            animation: marquee 25s linear infinite;
+        }
+        .marquee-content:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Modal Styles - More Minimal */
+        #modal-wrapper {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999; display: flex; align-items: flex-end; justify-content: center;
+            pointer-events: none;
+        }
+        #modal-wrapper.open { pointer-events: auto; }
+        #modal-backdrop {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(17, 24, 39, 0.5); backdrop-filter: blur(2px);
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        #modal-wrapper.open #modal-backdrop { opacity: 1; }
+        #modal-content {
+            position: relative; width: 100%; max-width: 650px; max-height: 90vh;
+            background: #ffffff; border-radius: 16px 16px 0 0;
+            display: flex; flex-direction: column;
+            transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 -10px 25px rgba(0,0,0,0.05);
+        }
+        @media (min-width: 768px) {
+            #modal-wrapper { align-items: center; }
+            #modal-content { border-radius: 12px; max-height: 85vh; transform: translateY(20px); opacity: 0; }
+            #modal-wrapper.open #modal-content { transform: translateY(0); opacity: 1; }
+        }
+        #modal-wrapper.open #modal-content { transform: translateY(0); }
+    </style>
+</head>
+<body class="pb-24 lg:pb-0">
+
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer touch-action" onclick="window.scrollTo(0,0)">
+                <img src="logo.png" onerror="this.src='https://placehold.co/200x50/111827/ffffff?text=HAEON+LOGO'" alt="해온한의원 로고" class="h-8 object-contain">
+                <div class="hidden sm:block h-4 w-px bg-gray-300 mx-2"></div>
+                <span class="hidden sm:block font-bold text-[15px] tracking-tight text-brand-navy">스포츠 MPS 클리닉</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center gap-6 font-medium text-[14px] text-gray-700">
+                <a href="#intro" class="hover:text-brand-primary transition-colors">소개</a>
+                <a href="#clinic-section" onclick="scrollToTab('youth')" class="hover:text-brand-primary transition-colors">유소년스포츠</a>
+                <a href="#clinic-section" onclick="scrollToTab('adult')" class="hover:text-brand-primary transition-colors">성인통증재활</a>
+                <a href="#mps-evaluation" class="hover:text-brand-primary transition-colors">MPS검진</a>
+                <a href="#treatment-guide" class="hover:text-brand-primary transition-colors">치료가이드</a>
+                <a href="#gallery" class="hover:text-brand-primary transition-colors">시설/현장</a>
+                <a href="#doctors" class="hover:text-brand-primary transition-colors">의료진</a>
+                <a href="#location" class="hover:text-brand-primary transition-colors">위치안내</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://pf.kakao.com/_YlxoxhX" target="_blank" class="hidden md:flex items-center gap-2 px-4 py-2 bg-[#FEE500] text-[#191919] rounded font-bold text-sm hover:bg-[#e5ce00] transition-colors">
+                    <i class="fas fa-comment"></i> 예약/문의
+                </a>
+                <button onclick="toggleMobileMenu()" class="w-10 h-10 rounded bg-gray-50 flex items-center justify-center text-gray-600 border border-gray-200 hover:bg-gray-100 transition-colors lg:hidden touch-action">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <div id="mobile-menu" class="lg:hidden bg-white border-b border-gray-200">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#intro" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">클리닉 소개</a>
+                <a href="#clinic-section" onclick="scrollToTab('youth'); toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">유소년 스포츠 클리닉</a>
+                <a href="#clinic-section" onclick="scrollToTab('adult'); toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">성인 통증재활 클리닉</a>
+                <a href="#clinic-section" onclick="scrollToTab('encyc'); toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">통증 질환 백과사전</a>
+                <a href="#mps-evaluation" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">MPS 스포츠검진평가</a>
+                <a href="#treatment-guide" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">해온 치료 가이드</a>
+                <a href="#gallery" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">시설 및 현장 갤러리</a>
+                <a href="#doctors" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">의료진 소개</a>
+                <a href="#location" onclick="toggleMobileMenu()" class="block px-3 py-3 rounded text-base font-medium text-gray-800 hover:bg-gray-50">오시는 길</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="intro" class="pt-[64px] relative w-full h-[60vh] md:h-[75vh] min-h-[500px] bg-brand-navy">
+        <div class="swiper heroSwiper w-full h-full">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide relative">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbb192569a?q=80&w=1920&auto=format&fit=crop" alt="스포츠 팀닥터" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/50 to-transparent md:bg-gradient-to-r"></div>
+                    <div class="absolute inset-0 flex items-end md:items-center">
+                        <div class="max-w-7xl mx-auto w-full px-6 pb-16 md:pb-0">
+                            <span class="inline-block border border-white/30 text-white text-[11px] md:text-xs font-semibold px-2.5 py-1 rounded mb-4 tracking-wider uppercase">Official Team Doctor</span>
+                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">엘리트 선수를 위한<br>공인 스포츠 팀닥터</h2>
+                            <p class="text-gray-300 text-base md:text-lg break-keep max-w-2xl leading-relaxed">대한스포츠한의학회 정규과정을 수료한 공인 팀닥터가 프로구단 수준의 밀착 관리와 통합 재활을 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?q=80&w=1920&auto=format&fit=crop" alt="FIFA 축구의학 수료" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/50 to-transparent md:bg-gradient-to-r"></div>
+                    <div class="absolute inset-0 flex items-end md:items-center">
+                        <div class="max-w-7xl mx-auto w-full px-6 pb-16 md:pb-0">
+                            <span class="inline-block border border-white/30 text-white text-[11px] md:text-xs font-semibold px-2.5 py-1 rounded mb-4 tracking-wider uppercase">Global Standard</span>
+                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">FIFA 축구의학<br>디플로마 수료</h2>
+                            <p class="text-gray-300 text-base md:text-lg break-keep max-w-2xl leading-relaxed">세계 축구 연맹(FIFA)이 인증한 글로벌 기준의 스포츠 부상 진단 및 예방 프로토콜을 실제 임상에 적용합니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide relative">
+                    <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1920&auto=format&fit=crop" alt="RMSK 근골격계 초음파" class="w-full h-full object-cover opacity-60">
+                    <div class="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/50 to-transparent md:bg-gradient-to-r"></div>
+                    <div class="absolute inset-0 flex items-end md:items-center">
+                        <div class="max-w-7xl mx-auto w-full px-6 pb-16 md:pb-0">
+                            <span class="inline-block border border-white/30 text-white text-[11px] md:text-xs font-semibold px-2.5 py-1 rounded mb-4 tracking-wider uppercase">Precision Diagnosis</span>
+                            <h2 class="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-4">미국 RMSK 인증<br>정밀 초음파 진단</h2>
+                            <p class="text-gray-300 text-base md:text-lg break-keep max-w-2xl leading-relaxed">엑스레이로 보이지 않는 인대 파열과 근육 염증을 실시간으로 확인하여, 오차 없는 타겟팅 맞춤 치료를 진행합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination mb-2 md:mb-6"></div>
+        </div>
+    </section>
+
+    <section class="py-12 md:py-16 bg-white border-b border-gray-100 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
+                <div class="pt-6 md:pt-0 md:px-10 w-full md:w-auto fade-in">
+                    <p class="text-gray-500 text-xs font-semibold mb-1">2026.07 기준</p>
+                    <p class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight"><span class="text-brand-primary">271,526</span><span class="text-xl md:text-2xl ml-1 font-medium">건</span></p>
+                    <p class="text-sm text-gray-500 mt-1">진료 경험 누적 건수</p>
+                </div>
+                <div class="pt-6 md:pt-0 md:px-10 w-full md:w-auto fade-in">
+                    <p class="text-gray-500 text-xs font-semibold mb-1">프로구단 수준 전담 관리</p>
+                    <p class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight"><span class="text-brand-secondary">892</span><span class="text-xl md:text-2xl ml-1 font-medium">명</span></p>
+                    <p class="text-sm text-gray-500 mt-1">엘리트(프로) 선수</p>
+                </div>
+                <div class="pt-6 md:pt-0 md:px-10 w-full md:w-auto fade-in">
+                    <p class="text-gray-500 text-xs font-semibold mb-1">공식 지정 병원 및 제휴</p>
+                    <p class="text-3xl md:text-4xl font-bold text-brand-navy tracking-tight"><span class="text-gray-800">92</span><span class="text-xl md:text-2xl ml-1 font-medium">개</span></p>
+                    <p class="text-sm text-gray-500 mt-1">엘리트(프로) 팀</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="relative w-full border-t border-b border-gray-100 bg-gray-50 py-6">
+            <div class="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-gray-50 to-transparent z-10 pointer-events-none"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-gray-50 to-transparent z-10 pointer-events-none"></div>
+            
+            <div class="marquee-container">
+                <div class="marquee-content flex gap-12 md:gap-24 px-4 items-center">
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-shield-halved text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">K-LEAGUE</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-baseball-bat-ball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KBO 프로야구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-basketball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KBL 프로농구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-volleyball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KOVO 프로배구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-golf-ball-tee text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KPGA / KLPGA</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-medal text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KFA 대한축구협회</span></div>
+                    
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-shield-halved text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">K-LEAGUE</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-baseball-bat-ball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KBO 프로야구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-basketball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KBL 프로농구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-volleyball text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KOVO 프로배구</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-golf-ball-tee text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KPGA / KLPGA</span></div>
+                    <div class="flex items-center gap-3 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer"><i class="fa-solid fa-medal text-2xl text-gray-400"></i><span class="font-medium text-gray-600 text-sm">KFA 대한축구협회</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-14 fade-in max-w-3xl">
+                <span class="text-brand-primary font-semibold tracking-wider uppercase text-xs mb-3 block">Comprehensive Care</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight">유럽식 팀닥터 수준의 밀착 관리,<br class="md:hidden"> 차이는 디테일에 있습니다.</h2>
+                <p class="text-gray-600 text-base md:text-lg break-keep leading-relaxed">
+                    유소년 선수의 퍼포먼스 저하는 하나의 원인으로 설명할 수 없습니다. <br class="hidden md:block">
+                    성장 단계, 피지컬 부상 위험도, 멘탈 유형, 체질적 약점을 통합적으로 평가하며 진정한 성장으로 이끕니다.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
+                <div class="bg-white rounded-lg p-6 text-left border border-gray-200 shadow-sm hover:border-gray-300 transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-gray-50 text-gray-700 rounded-md flex items-center justify-center text-lg border border-gray-100"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-brand-navy">Mental</h3>
+                            <p class="text-xs font-medium text-gray-500">심리 · 행동 · 멘탈리티</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed break-keep">시합 전 긴장, 불면, 부상 트라우마, 신체화 증상 등에 대해 팀닥터와 스포츠심리상담사의 종합 강화 프로그램으로 회복탄력성을 극대화합니다.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-left border border-gray-200 shadow-sm hover:border-gray-300 transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-gray-50 text-gray-700 rounded-md flex items-center justify-center text-lg border border-gray-100"><i class="fa-solid fa-stethoscope"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-brand-navy">Physical & Medical</h3>
+                            <p class="text-xs font-medium text-gray-500">내과 · 체질 · 부상예방</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed break-keep">자율신경 분석과 스포츠한의학 패턴 진단을 통한 과훈련증후군(OTS) 방지. 복통, 면역 저하 등 에너지를 저하시키는 내과적 원인을 개선하며 맞춤식 퍼포먼스 강화 처방이 이어집니다.</p>
+                </div>
+                
+                <div class="bg-white rounded-lg p-6 text-left border border-gray-200 shadow-sm hover:border-gray-300 transition-colors">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-10 h-10 bg-gray-50 text-gray-700 rounded-md flex items-center justify-center text-lg border border-gray-100"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                        <div>
+                            <h3 class="font-bold text-lg text-brand-navy">Stage of Growth</h3>
+                            <p class="text-xs font-medium text-gray-500">성장단계 고려 · 개인 접근</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-gray-600 leading-relaxed break-keep">초음파 기반 진단 측정. 성장기 선수의 골연령 분석과 연부조직 분석을 통해 급성장기 전후 맞춤식 강화 프로그램을 제안합니다.</p>
+                </div>
+            </div>
+
+            <!-- 미니멀하게 변경된 치료 모달리티 박스 -->
+            <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 md:p-10 text-center fade-in">
+                <h3 class="text-lg md:text-xl font-bold text-gray-800 mb-2">스포츠한의학 &times; 스포츠과학 기반 맞춤식 진단 · 치료 · 관리</h3>
+                <p class="text-sm text-gray-500 mb-6 break-keep">근골격계 손상부터 내과 · 체질 · 멘탈까지, 근거 기반의 다양한 치료 모달리티를 조합해 회복 주기에 맞춰 적용합니다.</p>
+                <div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto">
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">초음파 유도하 약침</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">TECAR 고주파</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">심부 자기장 치료</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">스포츠 추나</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">수기 근막이완</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">무통 전침</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">전기뜸 (온열)</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">기능성 테이핑</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">냉각 치료 (이온쿨러)</span>
+                    <span class="px-3 py-1.5 bg-white border border-gray-300 text-gray-600 rounded text-sm">저주파/중주파</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="mps-evaluation" class="py-20 md:py-24 px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-14 fade-in max-w-3xl">
+                <span class="text-brand-primary font-semibold tracking-wider uppercase text-xs mb-3 block">Sports Science x Medicine</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight">MPS 스포츠 검진 평가 데이터 시스템</h2>
+                <p class="text-gray-600 text-base md:text-lg break-keep leading-relaxed">
+                    유럽 프로구단의 관리 시스템을 도입하여 멘탈(심리), 신체(위험도), 성장 지표를 주기적으로 측정하고 데이터 기반의 최적 훈련량을 제시합니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 fade-in">
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-[10px] font-bold text-gray-500 border border-gray-200 px-2 py-0.5 rounded uppercase tracking-wide">M-Report</span>
+                            <h3 class="text-lg font-bold text-gray-900 mt-2">멘탈 5대 지수 (심리)</h3>
+                        </div>
+                        <i class="fa-solid fa-brain text-gray-400 text-xl mt-1"></i>
+                    </div>
+                    <div class="chart-container mb-6 flex-grow"><canvas id="chart-mental"></canvas></div>
+                    <div class="bg-gray-50 p-4 rounded text-sm text-gray-600 border border-gray-100 mt-auto break-keep">
+                        <span class="font-semibold text-gray-800">종합 소견:</span> 회복 탄력성은 우수하나 시합 전 불안(조절 지수)이 높습니다. 인지행동 루틴 코칭을 제안합니다.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-[10px] font-bold text-gray-500 border border-gray-200 px-2 py-0.5 rounded uppercase tracking-wide">P-Report</span>
+                            <h3 class="text-lg font-bold text-gray-900 mt-2">HRV 자율신경 피로도</h3>
+                        </div>
+                        <i class="fa-solid fa-heart-pulse text-gray-400 text-xl mt-1"></i>
+                    </div>
+                    <div class="chart-container mb-6 flex-grow"><canvas id="chart-physical"></canvas></div>
+                    <div class="bg-gray-50 p-4 rounded text-sm text-gray-600 border border-gray-100 mt-auto break-keep">
+                        <span class="font-semibold text-gray-800">부상 위험도(OTS):</span> 단기 회복력이 저하된 고위험군 상태. 48시간 적극적 리커버리 요망.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 shadow-sm border border-gray-200 flex flex-col h-full">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <span class="text-[10px] font-bold text-gray-500 border border-gray-200 px-2 py-0.5 rounded uppercase tracking-wide">S-Report</span>
+                            <h3 class="text-lg font-bold text-gray-900 mt-2">골연령 기반 성장예측</h3>
+                        </div>
+                        <i class="fa-solid fa-arrow-trend-up text-gray-400 text-xl mt-1"></i>
+                    </div>
+                    <div class="chart-container mb-6 flex-grow"><canvas id="chart-growth"></canvas></div>
+                    <div class="bg-gray-50 p-4 rounded text-sm text-gray-600 border border-gray-100 mt-auto break-keep">
+                        <span class="font-semibold text-gray-800">성장 가이드:</span> 급성장기(PHV) 진입 상태. 뼈와 인대 성장 속도 불균형으로 점프 부하 30% 축소 요망.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="clinic-section" class="sticky top-[64px] z-40 bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex">
+                <button onclick="scrollToTab('youth')" id="mtab-youth" class="main-tab active touch-action flex-1 py-4 text-center text-sm md:text-base font-medium text-gray-500 hover:text-brand-primary">
+                    유소년스포츠
+                </button>
+                <button onclick="scrollToTab('adult')" id="mtab-adult" class="main-tab touch-action flex-1 py-4 text-center text-sm md:text-base font-medium text-gray-500 hover:text-brand-primary">
+                    성인통증재활
+                </button>
+                <button onclick="scrollToTab('encyc')" id="mtab-encyc" class="main-tab touch-action flex-1 py-4 text-center text-sm md:text-base font-medium text-gray-500 hover:text-brand-primary">
+                    통증백과사전
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-gray-50 min-h-[600px] py-12 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="mb-10 max-w-3xl" id="tab-desc-container">
+                <!-- JS Injected Context -->
+            </div>
+
+            <div class="mb-8 overflow-x-auto hide-scrollbar pb-2">
+                <div class="flex gap-2 min-w-max" id="sub-tabs-container">
+                    <!-- JS Injected Sub Tabs -->
+                </div>
+            </div>
+
+            <div id="chapter-list-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+                <!-- JS Injected Chapter Cards -->
+            </div>
+        </div>
+    </section>
+
+    <section id="treatment-guide" class="py-20 md:py-24 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10 fade-in max-w-3xl">
+                <span class="text-brand-primary font-semibold tracking-wider uppercase text-xs mb-3 block">Treatment Guide</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-navy mb-4 leading-tight">해온 치료 가이드</h2>
+                <p class="text-gray-600 text-base md:text-lg break-keep leading-relaxed">
+                    침 · 뜸 · 부항 · 약침 · 추나부터 첨단 물리치료까지. 각 치료의 적응증과 과학적 기전,
+                    그리고 회복 단계별 적합도를 한눈에 확인하세요. 카드를 눌러 상세 정보를 볼 수 있습니다.
+                </p>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-center gap-4 mb-6 fade-in">
+                <div class="relative w-full md:w-80 flex-shrink-0">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                    <input id="tx-search" oninput="renderTreatments()" type="text" placeholder="증상, 치료법 검색 (예: 어혈, 소아, 초음파)"
+                           class="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-200 bg-white focus:border-brand-primary focus:ring-2 focus:ring-blue-100 focus:outline-none text-sm transition-all">
+                </div>
+                <div class="flex-1 overflow-x-auto hide-scrollbar">
+                    <div id="tx-cats" class="flex gap-2 min-w-max"></div>
+                </div>
+            </div>
+
+            <div id="tx-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5"></div>
+            <div id="tx-empty" class="hidden flex-col items-center justify-center py-20 text-gray-400 text-center">
+                <i class="fa-solid fa-magnifying-glass text-4xl mb-3 opacity-20"></i>
+                <p class="text-base font-medium">검색 결과가 없습니다.</p>
+                <p class="text-sm mt-1">다른 키워드로 검색해 보세요.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-20 bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-3">시설 및 현장 갤러리</h2>
+                <p class="text-gray-500 text-sm md:text-base">최상의 치료 환경과 스포츠 현장 밀착 지원의 생생한 모습을 확인하세요.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 fade-in">
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="정밀 초음파 진단" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">근골격계 초음파진단실</h4>
+                    </div>
+                </div>
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=800&q=80" alt="운동 재활 치료실" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">스포츠 추나교정재활</h4>
+                    </div>
+                </div>
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=800&q=80" alt="병원 내부 전경" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">쾌적한 원내대기공간</h4>
+                    </div>
+                </div>
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbb192569a?auto=format&fit=crop&w=800&q=80" alt="스포츠 현장 지원" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">대회현장 팀닥터파견</h4>
+                    </div>
+                </div>
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=800&q=80" alt="멘탈 및 영양 상담" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">팀닥터의 성장측정</h4>
+                    </div>
+                </div>
+                <div class="group border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+                    <div class="h-48 overflow-hidden bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1631558556687-0b1716fb14d6?auto=format&fit=crop&w=800&q=80" alt="물리 치료실" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-4 border-t border-gray-100">
+                        <h4 class="font-semibold text-gray-800 text-sm">MPS 맞춤스포츠평가</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="doctors" class="py-20 bg-gray-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 fade-in max-w-2xl mx-auto">
+                <h2 class="text-2xl md:text-3xl font-bold text-brand-navy mb-4">스포츠한의학 전문가 그룹</h2>
+                <p class="text-gray-500 text-sm md:text-base break-keep leading-relaxed">초음파 진단, 한방소아과 전문의 등 각 분야 원장단이 전원 스포츠심리상담사 자격을 갖추고, 스포츠과학 R&D 자문단과 함께 전담합니다.</p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch mb-16 fade-in">
+                <div class="w-full lg:w-1/2 grid grid-cols-2 gap-3 md:gap-4">
+                    <button onclick="showDoctor(0)" class="doctor-select touch-action flex flex-col items-center p-5 rounded-lg border-b-2 bg-white transition-all shadow-sm">
+                        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-100 mb-3 overflow-hidden">
+                            <img src="https://cdn.imweb.me/thumbnail/20250731/6cfba1b61688d.jpg" alt="이정욱 원장" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-base">이정욱 원장</h4>
+                        <p class="text-xs text-gray-500 mt-1">대표원장</p>
+                    </button>
+                    <button onclick="showDoctor(1)" class="doctor-select touch-action flex flex-col items-center p-5 rounded-lg border-b-2 bg-white transition-all shadow-sm">
+                        <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-100 mb-3 overflow-hidden">
+                            <img src="https://cdn.imweb.me/thumbnail/20250731/80aa1cb99bdb9.jpg" alt="정지은 원장" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-base">정지은 원장</h4>
+                        <p class="text-xs text-gray-500 mt-1">한방소아과 전문의</p>
+                    </button>
+                    <button onclick="showDoctor(2)" class="doctor-select touch-action flex flex-col items-center p-5 rounded-lg border-b-2 bg-white transition-all shadow-sm">
+                         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-100 mb-3 overflow-hidden">
+                            <img src="https://cdn.imweb.me/thumbnail/20250801/bf8c943efdc87.jpg" alt="한유경 원장" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-base">한유경 원장</h4>
+                        <p class="text-xs text-gray-500 mt-1">초음파 전문가</p>
+                    </button>
+                    <button onclick="showDoctor(3)" class="doctor-select touch-action flex flex-col items-center p-5 rounded-lg border-b-2 bg-white transition-all shadow-sm">
+                         <div class="w-20 h-20 md:w-24 md:h-24 rounded-full bg-gray-100 mb-3 overflow-hidden">
+                            <img src="https://cdn.imweb.me/thumbnail/20250731/4618b2bf06bb4.jpg" alt="조내경 원장" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-gray-800 text-base">조내경 원장</h4>
+                        <p class="text-xs text-gray-500 mt-1">통증재활 전담</p>
+                    </button>
+                </div>
+
+                <div class="w-full lg:w-1/2 min-h-[250px]">
+                    <div class="bg-white rounded-lg p-8 border border-gray-200 shadow-sm relative h-full flex flex-col justify-center">
+                        <div class="relative z-10 transition-opacity duration-300" id="doctor-content-display">
+                            <!-- JS Inject Doctor Detail -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Advisors Section -->
+            <div class="bg-white rounded-lg p-8 border border-gray-200 shadow-sm fade-in">
+                <h3 class="text-xl font-bold text-brand-navy mb-2 text-center">R&D 어드바이저 그룹</h3>
+                <p class="text-xs text-gray-500 text-center mb-6 break-keep">현장 · 협회 · 해외 축구를 잇는 스포츠과학 커뮤니케이션 자문단</p>
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-6">
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm text-gray-800">김학인 <span class="text-xs text-gray-500 font-normal block mt-1">스포츠과학 커뮤니케이션</span></h4>
+                        <p class="text-[11px] text-gray-400 mt-1 break-keep">전 대한축구협회 축구현장 스페셜리스트<br>현장 · 협회 · 팀 커뮤니케이션 담당</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm text-gray-800">황원 <span class="text-xs text-gray-500 font-normal block mt-1">멘탈강화 프로그램 책임</span></h4>
+                        <p class="text-[11px] text-gray-400 mt-1 break-keep">전 성남FC 프로축구선수<br>엘리트 선수 커뮤니케이션 담당</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm text-gray-800">IDO KENTA <span class="text-xs text-gray-500 font-normal block mt-1">해외축구 어드바이저</span></h4>
+                        <p class="text-[11px] text-gray-400 mt-1 break-keep">현 나고야 다이도고교 체육교사<br>일본 현장 축구 코디네이터</p>
+                    </div>
+                    <div class="text-center">
+                        <h4 class="font-bold text-sm text-gray-800">양우영 <span class="text-xs text-gray-500 font-normal block mt-1">선수 · 부모 커뮤니케이션 책임</span></h4>
+                        <p class="text-[11px] text-gray-400 mt-1 break-keep">전 LEE 법률사무소<br>엘리트 선수 · 부모 소통 총괄</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="py-20 bg-brand-navy border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 fade-in">
+            <div class="flex flex-col lg:flex-row gap-12 items-center">
+                <div class="w-full lg:w-1/2 text-white">
+                    <h2 class="text-2xl md:text-3xl font-bold mb-4">오시는 길</h2>
+                    <p class="text-gray-400 text-sm md:text-base mb-8 break-keep leading-relaxed">엘리트 선수의 멘탈 · 피지컬 · 성장 강화를 통한 퍼포먼스 향상을 위한 스포츠 진료 중심 한의원입니다.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="text-gray-400 mt-1"><i class="fa-solid fa-map-marker-alt"></i></div>
+                            <div>
+                                <h4 class="text-base font-bold mb-1">해온한의원 신도림 본원</h4>
+                                <p class="text-gray-400 text-sm">서울특별시 구로구 새말로 97, 신도림 테크노마트 2층 9호</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="text-gray-400 mt-1"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <h4 class="text-base font-bold mb-1">진료시간</h4>
+                                <p class="text-gray-400 text-sm">평일: 10:00 ~ 20:00 <span class="text-gray-500">(월 · 수 21:00까지)</span><br>토요일: 10:00 ~ 15:00 <span class="text-gray-500">(스포츠 선수 18:00까지)</span><br>일요일 · 공휴일 휴진</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full lg:w-1/2 h-[300px] md:h-[400px] rounded-lg overflow-hidden relative border border-gray-800 bg-gray-900">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=800&auto=format&fit=crop" alt="지도" class="w-full h-full object-cover opacity-50">
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="bg-gray-900/80 px-4 py-2 rounded text-white text-sm font-medium border border-gray-700">
+                            해온한의원 신도림 본점
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white pt-10 pb-24 md:pb-10 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-6 mb-8">
+                <div class="text-center md:text-left">
+                    <p class="font-bold text-base text-gray-800 mb-2">해온한의원 스포츠 MPS 클리닉</p>
+                    <p class="text-gray-500 text-xs leading-relaxed break-keep">부상 없는 더 큰 도약을 위해, 엘리트 스포츠의 표준을 만듭니다.<br>대표원장: 이정욱 | 서울특별시 구로구 새말로 97, 신도림 테크노마트 2층 9호</p>
+                </div>
+            </div>
+            <div class="flex flex-col md:flex-row justify-between items-center text-gray-400 pt-6 border-t border-gray-100 text-[11px] gap-4">
+                <p>&copy; 2026 HAEON LAB of Sports (JuniorGoldenAge). All rights reserved.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-gray-600">이용약관</a>
+                    <a href="#" class="hover:text-gray-600">개인정보처리방침</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Floating Bottom Buttons -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 pb-safe">
+        <div class="px-4 py-3 flex gap-2 max-w-[600px] mx-auto">
+            <a href="https://pf.kakao.com/_YlxoxhX" target="_blank" class="flex-1 bg-[#FEE500] text-[#191919] py-3 rounded font-bold text-center text-sm">
+                카톡 상담
+            </a>
+            <a href="#" class="flex-1 bg-[#03C75A] text-white py-3 rounded font-bold text-center text-sm">
+                네이버 예약
+            </a>
+        </div>
+    </div>
+
+    <div id="modal-wrapper">
+        <div id="modal-backdrop" onclick="closeModal()"></div>
+        <div id="modal-content">
+            <div class="px-6 pt-5 pb-4 border-b border-gray-100 flex-shrink-0">
+                <div class="flex justify-between items-start">
+                    <div class="flex-1 pr-4">
+                        <span id="modal-tag" class="text-[10px] text-gray-500 border border-gray-200 px-2 py-0.5 rounded uppercase tracking-wide inline-block mb-2">TAG</span>
+                        <h3 id="modal-title" class="text-xl font-bold text-gray-900 leading-tight">Modal Title</h3>
+                        <p id="modal-subtitle" class="text-sm text-gray-500 mt-1">Subtitle</p>
+                    </div>
+                    <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-800 touch-action">
+                        <i class="fas fa-times text-lg"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="modal-body" class="px-6 py-6 overflow-y-auto hide-scrollbar flex-grow bg-white pb-20">
+                <!-- JS Inject HTML -->
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+    // --- STREAMING_CHUNK: Minimal Javascript Data and functions ---
+    
+    // 단정한 UI의 질환 모달 생성 함수
+    // phases: { acute, regen, strengthen } — 급성(염증·어혈기) / 재생(기혈허약기) / 강화(재형성기)
+    // (하위호환) treatment 자리에 문자열이 들어오면 단일 치료 문단으로 렌더링
+    function mHTML(summary, symptoms, phases, alertMsg) {
+        let html = `<div class="mb-6">
+                      <h5 class="text-gray-800 font-bold mb-2 flex items-center gap-2 text-base"><i class="fa-solid fa-circle-info text-gray-400"></i> 질환의 이해</h5>
+                      <div class="bg-gray-50 p-4 rounded border border-gray-100">
+                        <p class="text-[14px] text-gray-700 leading-relaxed m-0 break-keep">${summary}</p>
+                      </div>
+                    </div>`;
+        if (symptoms && symptoms.length > 0) {
+            html += `<div class="mb-6">
+                        <h4 class="text-[15px] font-bold text-gray-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-check text-gray-400"></i> 주요 의심 증상</h4>
+                        <div class="flex flex-wrap gap-2 px-1">`;
+            symptoms.forEach(s => html += `<span class="inline-flex items-center gap-1.5 bg-gray-50 border border-gray-200 text-gray-700 text-[13px] font-medium px-3 py-1.5 rounded-full"><span class="w-1.5 h-1.5 bg-brand-secondary rounded-full"></span>${s}</span>`);
+            html += `    </div>
+                     </div>`;
+        }
+
+        html += `<div class="mb-6">
+                    <h4 class="text-[15px] font-bold text-gray-800 mb-3 flex items-center gap-2"><i class="fa-solid fa-notes-medical text-gray-400"></i> 해온 MPS 시기별 맞춤 치료</h4>`;
+
+        if (typeof phases === 'string') {
+            // 하위호환: 단일 문자열
+            html += `<div class="bg-white p-4 rounded border border-gray-200 text-[14px] text-gray-700 leading-relaxed break-keep">${phases}</div>`;
+        } else {
+            const stages = [
+                { key: 'acute', label: '급성기', sub: '염증 · 어혈기', color: 'border-red-300', dot: 'bg-red-400', badge: 'bg-red-50 text-red-600 border-red-200' },
+                { key: 'regen', label: '재생기', sub: '기혈허약기', color: 'border-amber-300', dot: 'bg-amber-400', badge: 'bg-amber-50 text-amber-600 border-amber-200' },
+                { key: 'strengthen', label: '강화기', sub: '재형성기', color: 'border-emerald-300', dot: 'bg-emerald-400', badge: 'bg-emerald-50 text-emerald-600 border-emerald-200' }
+            ];
+            html += `<div class="space-y-2.5">`;
+            stages.forEach(st => {
+                if (!phases || !phases[st.key]) return;
+                html += `<div class="bg-white p-4 rounded border ${st.color} border-l-[3px]">
+                            <div class="flex items-center gap-2 mb-1.5">
+                                <span class="w-1.5 h-1.5 ${st.dot} rounded-full"></span>
+                                <span class="text-[13px] font-bold text-gray-800">${st.label}</span>
+                                <span class="text-[10px] font-medium px-1.5 py-0.5 rounded border ${st.badge}">${st.sub}</span>
+                            </div>
+                            <p class="text-[13.5px] text-gray-600 leading-relaxed m-0 break-keep pl-3.5">${phases[st.key]}</p>
+                         </div>`;
+            });
+            html += `</div>`;
+        }
+        html += `</div>`;
+
+        if (alertMsg) {
+            html += `<div class="bg-red-50/60 border-l-[3px] border-red-500 p-3.5 mt-4 rounded-r">
+                        <h5 class="text-red-700 font-bold mb-1 text-sm flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation"></i> RED 사인 — 즉시 진료 필요</h5>
+                        <p class="text-[13px] text-red-600 m-0 break-keep">${alertMsg}</p>
+                     </div>`;
+        }
+        return html;
+    }
+
+    // 이모지를 제외한 텍스트 데이터 
+    const YOUTH_DATA = {
+        theme: { btn: 'active-youth' },
+        desc: { title: "작은 어른이 아닙니다", text: "성장기 아이들의 몸은 어른을 축소해 놓은 것이 아닙니다. 뼈가 인대보다 약하고, 급성장기에는 뼈와 근육의 성장 불균형이 생깁니다. 1% 엘리트 유망주를 위한 특화 진단과 멘탈·영양 관리를 제공합니다." },
+        categories: [
+            { id: 'y1', title: '우리아이 몸 이해하기', icon: '<i class="fa-solid fa-magnifying-glass"></i>' },
+            { id: 'y2', title: '종목별 특화 부상', icon: '<i class="fa-solid fa-futbol"></i>' },
+            { id: 'y3', title: '내과·영양 및 멘탈', icon: '<i class="fa-solid fa-brain"></i>' }
+        ],
+        chapters: [
+            { id: 'y1-1', cat: 'y1', title: "인대보다 뼈가 먼저 다쳐요", subtitle: "성장판 견열 골절의 위험성", tag: "뼈 특징",
+              content: mHTML(
+                "아이들은 관절이 꺾일 때 질긴 인대가 버티는 대신, 상대적으로 약한 성장판 부위의 뼛조각이 떨어져 나가는 ‘견열 골절’이 흔합니다. 단순 염좌로 오인해 방치하면 뼈가 비뚤게 붙거나 성장판이 조기 폐쇄될 수 있습니다.",
+                ["뼈 직접 압통", "심한 국소 붓기", "체중 부하 곤란"],
+                {
+                  acute: "초음파로 뼛조각 분리 여부를 확인하고, 냉각(이온쿨러)과 보호대 고정으로 염증·부종을 제어합니다. 어혈 약침으로 출혈성 부종을 빠르게 배출합니다.",
+                  regen: "골 유합을 돕는 접골 한약과 초음파 가이드 약침으로 성장판 주변 조직 재생을 촉진합니다. 무리한 체중 부하는 이 시기까지 제한합니다.",
+                  strengthen: "골 유합 확인 후 밸런스·근력 재활로 관절 안정성을 회복하고, 좌우 비대칭을 교정해 재손상을 예방합니다."
+                },
+                "뼈를 직접 눌렀을 때 자지러지게 아프거나 아예 발을 딛지 못할 때 (성장판 골절 의심)") },
+            { id: 'y1-2', cat: 'y1', title: "뼈는 자라는데 근육이 짧아요", subtitle: "급성장기 뼈와 근육의 불균형", tag: "급성장기",
+              content: mHTML(
+                "급성장기(PHV)에는 뼈 성장 속도를 근육이 따라가지 못해 힘줄 부착부가 고무줄처럼 팽팽하게 당겨집니다. 이 상태로 뛰면 부착부에 반복적 견인 스트레스가 쌓여 염증이 생깁니다.",
+                ["무릎 앞 뼈 돌출", "발뒤꿈치 통증", "운동 후 뻣뻣함"],
+                {
+                  acute: "당겨진 부착부의 급성 염증을 냉각과 소염 약침으로 가라앉히고, 훈련 부하를 일시적으로 낮춰 통증을 제어합니다.",
+                  regen: "짧아진 근육을 초음파 가이드 침·무통 전침과 수기 이완으로 늘려 힘줄 장력을 줄이고, 성장기 보허 한약으로 회복을 돕습니다.",
+                  strengthen: "유연성이 회복되면 편심성 근력 운동과 스포츠 추나로 재부하에 견디는 근-건 균형을 만들어 재발을 막습니다."
+                },
+                "") },
+            { id: 'y1-3', cat: 'y1', title: "갑자기 몸치가 된 아이들", subtitle: "고유수용감각 저하와 뇌-신체 엇박자", tag: "감각 저하",
+              content: mHTML(
+                "팔다리가 급격히 길어지면 뇌가 바뀐 몸의 길이·무게를 미처 인지하지 못해 스텝이 꼬이고 협응이 무너집니다. 이 시기 무리한 방향 전환은 대형 부상으로 이어질 수 있습니다.",
+                ["잦은 헛디딤", "스텝 꼬임", "턴 동작 둔화"],
+                {
+                  acute: "이미 발생한 삠·타박이 있다면 냉각과 어혈 약침으로 급성 손상을 우선 정리합니다.",
+                  regen: "자기장 치료와 침 치료로 신경-근육 반응 속도를 회복시키고, 밸런스 패드 기반 감각 재훈련을 병행합니다.",
+                  strengthen: "독일 TOGU 밸런스 훈련 등으로 고유수용성 감각과 코어 협응력을 끌어올려 급성장기 부상 위험을 낮춥니다."
+                },
+                "무릎이 뚝 소리와 함께 꺾이며 붓고 힘이 빠질 때 (십자인대 손상 의심)") },
+
+            { id: 'y2-1', cat: 'y2', title: "오스굿-슐라터병", subtitle: "점프/킥 시 무릎 앞 통증", tag: "무릎 질환",
+              content: mHTML(
+                "허벅지 앞 근육(대퇴사두근)이 정강이뼈 부착부를 반복적으로 잡아당겨 염증과 뼈 돌출을 유발하는 대표적 성장기 질환입니다. 점프와 킥이 많을수록 심해집니다.",
+                ["무릎 아래 뼈 돌출", "킥 시 압통", "계단 통증"],
+                {
+                  acute: "이온쿨러 냉각으로 급성 염증을 제어하고, 통증이 심한 시기에는 점프·전력 질주 부하를 조절합니다.",
+                  regen: "긴장된 대퇴사두근을 초음파 가이드 침과 수기 이완으로 풀어 부착부 장력을 낮추고 조직 회복을 돕습니다.",
+                  strengthen: "편심성 근력 강화와 기능성 테이핑으로 부하를 분산시켜 복귀하며, 유연성 관리를 지속합니다."
+                },
+                "") },
+            { id: 'y2-2', cat: 'y2', title: "SLJ 증후군", subtitle: "무릎 덮개뼈 하단 통증", tag: "무릎 질환",
+              content: mHTML(
+                "무릎 덮개뼈(슬개골) 하단 부착부에 염증이 생기는 질환으로, 반복적인 점프와 착지 충격이 원인입니다. 오스굿과 통증 위치가 다릅니다.",
+                ["슬개골 하단 압통", "착지 시 통증", "쪼그려 앉기 곤란"],
+                {
+                  acute: "냉각과 소염 약침으로 부착부 염증을 가라앉히고 반복 점프를 제한합니다.",
+                  regen: "초음파 가이드 약침으로 슬개건 부착부 재생을 촉진하고 주변 근막을 이완합니다.",
+                  strengthen: "기능성 테이핑과 단계적 점프 재활로 부하 내성을 회복해 복귀합니다."
+                },
+                "") },
+            { id: 'y2-3', cat: 'y2', title: "세버병 (발뒤꿈치)", subtitle: "성장판 견인 염증", tag: "족부 질환",
+              content: mHTML(
+                "종아리 근육이 발뒤꿈치 성장판을 계속 잡아당겨 염증이 생기는 성장기 족부 질환입니다. 딱딱한 바닥에서의 달리기가 악화 요인입니다.",
+                ["뒤꿈치 통증", "운동 후 절뚝임", "까치발 보행"],
+                {
+                  acute: "힐패드로 충격을 완충하고 냉각으로 급성 통증을 가라앉히며 달리기 부하를 줄입니다.",
+                  regen: "종아리 근육을 침·저주파와 수기로 이완해 성장판 견인력을 줄이고 회복을 돕습니다.",
+                  strengthen: "발목·종아리 유연성과 근력을 강화하고 신발·바닥 환경을 조정해 재발을 막습니다."
+                },
+                "") },
+            { id: 'y2-4', cat: 'y2', title: "중족골 피로골절", subtitle: "쉬지 못한 발등 뼈 실금", tag: "발등 골절",
+              content: mHTML(
+                "충분한 휴식 없이 반복된 충격으로 발등 뼈에 미세한 실금이 생긴 상태입니다. 초기에 방치하면 완전 골절로 진행될 수 있습니다.",
+                ["발등 특정 부위 압통", "부하 시 욱신거림", "국소 붓기"],
+                {
+                  acute: "초음파로 골절선을 확인하고 부하를 즉시 제한하며, 냉각·어혈 약침으로 염증을 정리합니다.",
+                  regen: "골 강화 한약과 자기장 치료로 뼈 재생을 촉진하고, 비체중 부하 운동으로 컨디션을 유지합니다.",
+                  strengthen: "골 유합 확인 후 점진적 부하 프로그램으로 복귀하고, 훈련량·회복 균형을 재설계합니다."
+                },
+                "전혀 디딜 수 없거나 붓기가 급격히 심해질 때 (완전 골절 의심)") },
+
+            { id: 'y3-1', cat: 'y3', title: "스포츠 에너지 결핍(RED-S)", subtitle: "상대적 에너지 부족 증후군", tag: "내과",
+              content: mHTML(
+                "소모하는 에너지가 섭취량을 초과해 성장·뼈 대사·면역에 쓸 에너지가 고갈된 상태입니다. 성장기 선수의 피로 골절과 성장 저하의 숨은 원인입니다.",
+                ["만성 소화불량", "잦은 감기", "반복 피로골절"],
+                {
+                  acute: "급성 소진·탈진 증상을 안정 처방으로 다스리고, 훈련 강도를 일시 조정합니다.",
+                  regen: "소아과 전문의 진단 하에 흡수력을 돕는 보허 한약과 맞춤 영양 식단으로 에너지 균형을 회복합니다.",
+                  strengthen: "성장·컨디션 지표를 주기적으로 측정하며 훈련량과 회복·영양의 균형을 관리합니다."
+                },
+                "성장 정체, 반복되는 피로골절, 여자 선수의 무월경이 동반될 때") },
+            { id: 'y3-2', cat: 'y3', title: "오버트레이닝 증후군", subtitle: "자율신경계 회복 상실", tag: "피로",
+              content: mHTML(
+                "휴식 없는 고강도 훈련으로 신체가 회복 능력을 상실한 번아웃 상태입니다. 자율신경(HRV) 불균형으로 퍼포먼스가 오히려 떨어집니다.",
+                ["퍼포먼스 저하", "불면", "안정 시 빈맥"],
+                {
+                  acute: "HRV 검사로 자율신경 상태를 확인하고, 사혈 부항·전침으로 피로 물질 배출과 이완을 유도합니다.",
+                  regen: "삼기활력 약침과 보기 한약으로 소진된 에너지를 회복하고 수면·컨디션을 안정화합니다.",
+                  strengthen: "데이터 기반으로 훈련-회복 사이클을 재설계해 과부하 재발을 예방합니다."
+                },
+                "") }
+        ]
+    };
+
+    const ADULT_DATA = {
+        theme: { btn: 'active-adult' },
+        desc: { title: "객관적 진단, 바른 치료", text: "지속되는 척추/관절 통증, 동호인 스포츠 손상, 수술 후 재활까지. 초음파와 체형 분석으로 원인을 찾고 조직 회복 주기에 맞춘 체계적인 한의학 치료를 제공합니다." },
+        categories: [
+            { id: 'a1', title: '정밀 진단', icon: '<i class="fa-solid fa-microscope"></i>' },
+            { id: 'a2', title: '특화 치료', icon: '<i class="fa-solid fa-bolt"></i>' },
+            { id: 'a3', title: '구조 회복', icon: '<i class="fa-solid fa-scale-balanced"></i>' }
+        ],
+        chapters: [
+            { id: 'a1-1', cat: 'a1', title: "초음파 구조 진단", subtitle: "숨은 1mm 손상 찾기", tag: "진단",
+              content: mHTML("엑스레이로 보이지 않는 근육·힘줄·인대 상태를 실시간 영상으로 확인하는 정밀 검사입니다. 관절을 움직이는 동적 스캔으로 손상 위치를 정확히 특정합니다.", ["움직일 때 통증", "관절 마찰음"], "미국 RMSK 자격 의료진이 동적 스캔을 통해 손상을 타겟팅하고, 초음파 가이드 약침의 정확한 주입 위치를 결정합니다.", "") },
+            { id: 'a1-2', cat: 'a1', title: "BWA 체성분·부종 분석", subtitle: "세포 건강도 파악", tag: "진단",
+              content: mHTML("세포 내외 수분 비율과 위상각(Phase Angle)을 측정하여 조직의 활성도와 국소 붓기를 정량 평가합니다.", [], "부종 수치를 통해 자연 회복 능력을 가늠하고, 사혈 부항이나 한약 처방의 객관적 근거로 삼습니다.", "") },
+
+            { id: 'a2-1', cat: 'a2', title: "초음파 유도하 약침/도침", subtitle: "정확한 재생과 유착 박리", tag: "치료",
+              content: mHTML("유효 성분을 통증 부위에 직접 주입하거나, 특수 침으로 만성 유착을 풀어내는 정밀 시술입니다.", [], "어혈 약침, 자하거 약침, 초음파 가이드 도침 등을 신경·혈관을 실시간으로 피하며 안전하게 시술합니다.", "") },
+            { id: 'a2-2', cat: 'a2', title: "심부 고주파(TECAR)", subtitle: "조직 깊은 재생", tag: "치료",
+              content: mHTML("혈관이 부족한 힘줄 깊숙한 곳까지 에너지를 전달하여 세포 재생과 순환을 촉진합니다.", [], "테니스 엘보, 오십견 등 만성 건병증에 고주파 및 자기장 치료를 병행합니다.", "") },
+            { id: 'a2-3', cat: 'a2', title: "무통 전침 및 전기뜸", subtitle: "혈류 순환 극대화", tag: "치료",
+              content: mHTML("미세한 전기 자극과 온열 효과로 굳은 근육을 펌핑시키고 혈관을 확장시킵니다.", [], "피로 물질을 씻어내고 위축된 근육을 다시 살리는 데 활용됩니다.", "") },
+
+            { id: 'a3-1', cat: 'a3', title: "스포츠 교정 추나", subtitle: "근막 이완 및 정렬", tag: "구조",
+              content: mHTML("한의사가 수기로 굳은 근육을 이완하고 뼈의 정렬을 바르게 맞추는 구조적 회복 치료입니다.", [], "안전한 근에너지기법(MET)을 사용하여 관절 공간을 확보하고 정렬을 회복합니다.", "") },
+            { id: 'a3-2', cat: 'a3', title: "JW 기능성 테이핑", subtitle: "관절 보조", tag: "구조",
+              content: mHTML("탄력 테이프를 부착해 지지력은 높이고 림프 순환을 돕습니다.", [], "2차 부상을 막고 운동 퍼포먼스 향상에 도움을 줍니다.", "") }
+        ]
+    };
+
+    const ENCYC_DATA = {
+        theme: { btn: 'active-encyc' },
+        desc: { title: "해온 통증 백과사전", text: "일상 및 스포츠 현장에서 발생하는 주요 근골격계 질환의 특징, 대표 증상, RED 사인, 그리고 급성·재생·강화 시기별 한의학 치료 가이드를 집대성했습니다." },
+        categories: [
+            { id: 'e1', title: '목/어깨', icon: '<i class="fa-solid fa-user"></i>' },
+            { id: 'e2', title: '허리/골반', icon: '<i class="fa-solid fa-chair"></i>' },
+            { id: 'e4', title: '무릎/하체', icon: '<i class="fa-solid fa-child"></i>' },
+            { id: 'e5', title: '발/발목', icon: '<i class="fa-solid fa-shoe-prints"></i>' }
+        ],
+        chapters: [
+            { id: 'e1-1', cat: 'e1', title: "거북목 증후군", subtitle: "만성 목·어깨 통증의 원인", tag: "목",
+              content: mHTML(
+                "머리가 어깨보다 앞으로 빠지면서 목·등 근육이 지속적으로 긴장해 굳는 상태입니다. 장시간 화면 사용이 주된 원인이며 만성 두통·피로로 이어집니다.",
+                ["목덜미 뻐근함", "두통", "어깨 결림"],
+                {
+                  acute: "급성으로 뭉친 근육을 침·부항으로 이완하고 통증 유발점을 풀어 당장의 뻐근함을 줄입니다.",
+                  regen: "굳은 근막을 약침과 온열로 회복시키고 짧아진 앞쪽 근육의 장력을 낮춥니다.",
+                  strengthen: "등을 펴주는 추나와 자세 교정 운동으로 정렬을 회복해 재발을 막습니다."
+                },
+                "팔 저림이나 손 근력 약화가 동반될 때 (경추 신경 압박 의심)") },
+            { id: 'e1-2', cat: 'e1', title: "목 디스크", subtitle: "팔/손 방사통과 저림", tag: "목",
+              content: mHTML(
+                "경추 디스크가 밀려나와 신경근을 압박하는 질환으로, 목뿐 아니라 팔·손까지 저림이 뻗칩니다. 방사통과 근력 저하가 특징입니다.",
+                ["팔 방사통", "손 저림", "목 젖힘 시 악화"],
+                {
+                  acute: "약침으로 신경 주변 화학적 염증을 가라앉히고 급성 방사통을 제어합니다.",
+                  regen: "견인 추나와 도침으로 신경 압박과 유착을 완화하고 조직 회복을 돕습니다.",
+                  strengthen: "심부 경부 근육 강화와 자세 교정으로 재발과 진행을 예방합니다."
+                },
+                "양손 저림, 걸음 휘청임, 대소변 장애가 있을 때 (척수 병증 의심)") },
+            { id: 'e1-3', cat: 'e1', title: "오십견", subtitle: "유착성 관절낭염", tag: "어깨",
+              content: mHTML(
+                "어깨 관절낭이 두꺼워지고 들러붙어 통증과 함께 운동 범위가 급격히 제한되는 질환입니다. 야간통과 팔 올리기 제한이 특징입니다.",
+                ["야간통", "팔 올리기 제한", "뒷짐 곤란"],
+                {
+                  acute: "극심한 야간통 시기에는 약침·온열로 통증을 조절하고 무리한 스트레칭은 피합니다.",
+                  regen: "고주파 온열과 도침으로 두꺼워진 관절낭 유착을 풀며 가동 범위를 서서히 넓힙니다.",
+                  strengthen: "능동 관절 운동과 견갑 안정화 재활로 정상 가동 범위와 근력을 회복합니다."
+                },
+                "") },
+            { id: 'e1-4', cat: 'e1', title: "회전근개 손상", subtitle: "특정 각도 어깨 통증", tag: "어깨",
+              content: mHTML(
+                "어깨를 움직이는 힘줄(회전근개)이 마모되거나 파열된 손상으로, 특정 각도에서 날카로운 통증이 나타납니다. 방치 시 파열이 확대될 수 있습니다.",
+                ["특정 각도 통증", "팔 들기 곤란", "야간통"],
+                {
+                  acute: "냉각과 소염 약침으로 활액낭·힘줄의 급성 염증을 가라앉힙니다.",
+                  regen: "초음파 진단으로 손상 범위를 확인하고 약침으로 힘줄 부착부 재생을 촉진합니다.",
+                  strengthen: "회전근개·견갑 안정화 운동으로 어깨 균형을 회복해 재손상을 예방합니다."
+                },
+                "팔에 힘이 완전히 빠져 들 수 없을 때 (전층 파열 의심)") },
+
+            { id: 'e2-1', cat: 'e2', title: "급성 요추 염좌", subtitle: "삐끗한 허리", tag: "허리",
+              content: mHTML(
+                "허리 근육과 인대가 갑작스러운 부하로 손상된 상태로, 흔히 ‘삐끗한 허리’로 불립니다. 움직임에 따라 통증이 극심합니다.",
+                ["허리 펴기 곤란", "움직임 시 격통", "국소 압통"],
+                {
+                  acute: "어혈 약침과 부항으로 붓기·출혈성 부종을 빼고 침으로 근경련을 이완해 안정시킵니다.",
+                  regen: "온열과 약침으로 손상 근·인대의 회복을 돕고 점진적으로 움직임을 늘립니다.",
+                  strengthen: "코어 안정화 운동과 추나로 척추 지지력을 회복해 재발을 막습니다."
+                },
+                "다리 저림·힘 빠짐, 대소변 장애가 동반될 때 (신경 압박 의심)") },
+            { id: 'e2-2', cat: 'e2', title: "허리 디스크", subtitle: "다리로 뻗치는 방사통", tag: "허리",
+              content: mHTML(
+                "요추 디스크 수핵이 밀려나와 척추 신경을 압박하는 질환으로, 엉덩이·다리로 뻗치는 방사통이 특징입니다. 저림과 근력 저하가 동반됩니다.",
+                ["다리 방사통", "엉덩이 저림", "앉을 때 악화"],
+                {
+                  acute: "약침으로 신경 주변 화학적 염증을 씻어내고 급성 방사통을 제어합니다.",
+                  regen: "도침·추나로 신경 압박과 주변 유착을 완화하고 골반 정렬을 바로잡습니다.",
+                  strengthen: "코어·둔근 강화 재활로 척추 부담을 줄이고 재발을 예방합니다."
+                },
+                "발목·발가락 힘 빠짐, 대소변 장애가 있을 때 (마미증후군 의심)") },
+
+            { id: 'e4-1', cat: 'e4', title: "무릎 관절염", subtitle: "연골 마모와 만성 염증", tag: "무릎",
+              content: mHTML(
+                "무릎 연골이 닳고 만성 염증이 생겨 통증과 뻣뻣함이 나타나는 퇴행성 질환입니다. 계단·쪼그려 앉기에서 특히 심해집니다.",
+                ["계단 시큰거림", "무릎 붓기", "쪼그려 앉기 곤란"],
+                {
+                  acute: "급성으로 붓고 열이 날 때 냉각과 소염 약침으로 염증과 관절수종을 정리합니다.",
+                  regen: "자하거 약침으로 관절 윤활과 연골 주변 조직 회복을 돕고 온열로 순환을 개선합니다.",
+                  strengthen: "대퇴사두근 강화 재활로 관절 부하를 분산시켜 진행을 늦춥니다."
+                },
+                "급성 발열과 심한 발적이 동반될 때 (감염성 관절염 감별)") },
+            { id: 'e4-2', cat: 'e4', title: "십자인대 파열", subtitle: "방향 전환 시 손상", tag: "무릎",
+              content: mHTML(
+                "방향 전환·착지 시 무릎 인대가 끊어지거나 연골이 찢어지는 심각한 손상입니다. 파열 순간 뚝 소리와 함께 급격한 붓기가 나타납니다.",
+                ["무릎 뚝 소리", "급성 붓기", "무릎 불안정감"],
+                {
+                  acute: "초음파로 손상을 확인하고 부항으로 관절 내 피고임을 빼며 냉각으로 붓기를 제어합니다.",
+                  regen: "전침·약침으로 주변 조직 회복과 부종 흡수를 돕고 가동 범위를 서서히 확보합니다.",
+                  strengthen: "슬관절 안정화·고유수용성 재활로 무릎 안정성을 회복합니다(파열 정도에 따라 수술적 치료 병행)."
+                },
+                "무릎이 반복적으로 꺾이거나 완전히 지지되지 않을 때 (완전 파열·연골 동반 손상)") },
+
+            { id: 'e5-1', cat: 'e5', title: "발목 염좌", subtitle: "인대 손상과 만성 불안정", tag: "발목",
+              content: mHTML(
+                "발목 인대가 늘어나거나 부분 파열된 손상으로, 초기 처치가 부실하면 만성 발목 불안정증으로 이어집니다. 반복 염좌의 흔한 원인입니다.",
+                ["복숭아뼈 붓기", "체중 부하 통증", "발목 불안정감"],
+                {
+                  acute: "냉각으로 붓기를 제어하고 어혈 약침·부항으로 출혈성 부종을 배출하며 보호대로 고정합니다.",
+                  regen: "초음파 가이드 인대 강화 약침으로 손상 인대 재생을 촉진하고 가동 범위를 회복합니다.",
+                  strengthen: "밸런스 훈련으로 고유수용성 감각을 재건해 만성 불안정과 재발을 막습니다."
+                },
+                "뼈를 직접 눌러 극심한 통증이 있고 딛지 못할 때 (골절 감별 필요)") },
+            { id: 'e5-2', cat: 'e5', title: "족저근막염", subtitle: "아침 첫 발 찌릿함", tag: "발바닥",
+              content: mHTML(
+                "발바닥 근막의 뒤꿈치 부착부에 미세 손상과 염증이 반복되는 질환입니다. 아침 첫 발이나 오래 앉았다 일어설 때 찌릿한 통증이 특징입니다.",
+                ["아침 첫 발 통증", "뒤꿈치 압통", "오래 걸을 때 악화"],
+                {
+                  acute: "근막 부착부 염증에 약침·냉각을 적용하고 활동량을 조절해 통증을 낮춥니다.",
+                  regen: "종아리·발바닥 근막을 수기와 침으로 이완하고 부착부 재생을 돕습니다.",
+                  strengthen: "발 내재근 강화와 스트레칭, 신발·깔창 조정으로 재발을 예방합니다."
+                },
+                "") }
+        ]
+    };
+
+    const DB = { youth: YOUTH_DATA, adult: ADULT_DATA, encyc: ENCYC_DATA };
+    let currentMainTab = 'youth';
+    let charts = {}; 
+
+    // --- STREAMING_CHUNK: Script logic for UI interactions ---
+    function toggleMobileMenu() {
+        const menu = document.getElementById('mobile-menu');
+        menu.classList.toggle('open');
+    }
+
+    function scrollToTab(tabType) {
+        document.getElementById('clinic-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => switchMainTab(tabType), 50);
+    }
+
+    function switchMainTab(tabType) {
+        currentMainTab = tabType;
+        const data = DB[tabType];
+        
+        ['youth', 'adult', 'encyc'].forEach(type => {
+            const el = document.getElementById(`mtab-${type}`);
+            if(type === tabType) {
+                el.classList.add('active');
+            } else {
+                el.classList.remove('active');
+            }
+        });
+
+        const descContainer = document.getElementById('tab-desc-container');
+        descContainer.classList.remove('fade-in');
+        void descContainer.offsetWidth; 
+        descContainer.classList.add('fade-in');
+        
+        descContainer.innerHTML = `
+            <h2 class="text-xl md:text-2xl font-bold mb-2 text-gray-800">${data.desc.title}</h2>
+            <p class="text-gray-500 text-[14px] md:text-[15px] leading-relaxed break-keep">${data.desc.text}</p>
+        `;
+
+        renderSubTabs();
+    }
+
+    function renderSubTabs() {
+        const container = document.getElementById('sub-tabs-container');
+        const categories = DB[currentMainTab].categories;
+        
+        let html = '';
+        categories.forEach(cat => {
+            html += `<button onclick="selectCategory('${cat.id}')" id="sub-tab-${cat.id}" class="sub-tab touch-action px-3 py-1.5 bg-white text-gray-600 rounded text-[13px] whitespace-nowrap">${cat.icon} ${cat.title}</button>`;
+        });
+        container.innerHTML = html;
+
+        if (categories.length > 0) selectCategory(categories[0].id);
+    }
+
+    function selectCategory(catId) {
+        const themeCls = DB[currentMainTab].theme.btn;
+        document.querySelectorAll('.sub-tab').forEach(el => {
+            el.className = `sub-tab touch-action px-3 py-1.5 bg-white text-gray-600 rounded text-[13px] whitespace-nowrap border border-gray-200`;
+        });
+        
+        const activeTab = document.getElementById(`sub-tab-${catId}`);
+        if(activeTab) {
+            activeTab.classList.add(themeCls, 'border-transparent');
+            activeTab.classList.remove('bg-white', 'text-gray-600', 'border-gray-200');
+        }
+        renderChapters(catId);
+    }
+
+    function renderChapters(catId) {
+        const container = document.getElementById('chapter-list-container');
+        const chapters = DB[currentMainTab].chapters.filter(ch => ch.cat === catId);
+        
+        container.classList.remove('fade-in');
+        void container.offsetWidth;
+        container.classList.add('fade-in');
+
+        let html = '';
+        chapters.forEach(ch => {
+            html += `
+            <div onclick="openModal('${ch.id}')" class="bg-white p-5 rounded-lg border border-gray-200 flex flex-col items-start justify-between hover:shadow-md transition-shadow cursor-pointer h-full w-full group">
+                <div class="w-full mb-3">
+                    <span class="text-[10px] font-medium text-gray-500 bg-gray-50 px-2 py-0.5 rounded border border-gray-100 inline-block mb-2">${ch.tag}</span>
+                    <h3 class="text-base font-bold text-gray-800 mb-1 leading-tight group-hover:text-brand-primary transition-colors">${ch.title}</h3>
+                    <p class="text-xs text-gray-500 line-clamp-2 break-keep">${ch.subtitle}</p>
+                </div>
+                <div class="w-full flex justify-end">
+                    <div class="text-gray-400 group-hover:text-brand-primary transition-colors">
+                        <i class="fas fa-arrow-right text-sm"></i>
+                    </div>
+                </div>
+            </div>`;
+        });
+        container.innerHTML = html;
+    }
+
+    function openModal(id) {
+        const chapter = DB[currentMainTab].chapters.find(ch => ch.id === id);
+        if (!chapter) return;
+
+        document.getElementById('modal-tag').textContent = chapter.tag;
+        document.getElementById('modal-title').textContent = chapter.title;
+        document.getElementById('modal-subtitle').textContent = chapter.subtitle;
+        document.getElementById('modal-body').innerHTML = chapter.content;
+
+        document.getElementById('modal-wrapper').classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('modal-wrapper').classList.remove('open');
+        document.body.style.overflow = '';
+        if (typeof txChart !== 'undefined' && txChart) { txChart.destroy(); txChart = null; }
+    }
+
+    // --- STREAMING_CHUNK: Finalizing Logic and Charts ---
+    const DOCTORS_DATA = [
+        { name: '이정욱', role: '대표원장', desc: 'FIFA 축구의학 디플로마 수료 · 스포츠심리상담사<br>가천대학교 한의과대학 겸임교수<br>현) 주니어골든에이지 CEO · MPS 스포츠측정프로그램 개발<br>현) 서울 대동초 팀닥터' },
+        { name: '정지은', role: '한방소아과 전문의', desc: '전) 대전대학교 한의과대학 소아과 교수<br>대한한방소아과학회 정회원 · 스포츠심리상담사<br>유소년 선수 스포츠영양 및 심리 전담' },
+        { name: '한유경', role: '초음파 전문가', desc: '미국 근골격계 초음파 자격(APCA RMSK) 취득<br>대한한의영상학회 정회원 · 스포츠한의학 팀닥터<br>스포츠 부상 타겟팅 초음파 진단 및 스포츠추나 전담<br>스포츠심리상담사' },
+        { name: '조내경', role: '통증재활 담당', desc: '척추신경추나의학회 정규과정 수료<br>한방부인과학회 정회원 · 스포츠심리상담사<br>선수 가족 심리상담 및 재활프로그램 기획 전담' }
+    ];
+
+    function showDoctor(index) {
+        document.querySelectorAll('.doctor-select').forEach((el, i) => {
+            if (i === index) {
+                el.classList.add('border-gray-800', 'bg-gray-50');
+                el.classList.remove('border-b-2', 'bg-white');
+            } else {
+                el.classList.remove('border-gray-800', 'bg-gray-50');
+                el.classList.add('border-b-2', 'bg-white');
+            }
+        });
+
+        const display = document.getElementById('doctor-content-display');
+        if(display) {
+            display.style.opacity = '0';
+            
+            setTimeout(() => {
+                const doc = DOCTORS_DATA[index];
+                display.innerHTML = `
+                    <span class="inline-block px-2 py-0.5 bg-gray-100 text-gray-600 border border-gray-200 rounded text-[11px] font-bold mb-3">${doc.role}</span>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">${doc.name} 원장</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm break-keep">${doc.desc}</p>
+                `;
+                display.style.opacity = '1';
+            }, 150);
+        }
+    }
+
+    function initMPSCharts() {
+        Chart.defaults.font.family = 'Pretendard';
+        Chart.defaults.color = '#6b7280';
+
+        const ctxMental = document.getElementById('chart-mental');
+        if(ctxMental) {
+            charts.mental = new Chart(ctxMental, {
+                type: 'radar',
+                data: {
+                    labels: ['자신감', '투지', '집중력', '탄력성', '조절/불안'],
+                    datasets: [
+                        { label: '평균', data: [80, 84, 82, 85, 78], borderColor: '#9ca3af', backgroundColor: 'transparent', borderWidth: 1, borderDash: [3, 3], pointRadius: 0 },
+                        { label: '측정치', data: [92, 75, 88, 95, 65], borderColor: '#1d4ed8', backgroundColor: 'rgba(29, 78, 216, 0.1)', borderWidth: 1.5, pointBackgroundColor: '#1d4ed8' }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { legend: { display: false } },
+                    scales: { r: { min: 40, max: 100, ticks: { display: false } } }
+                }
+            });
+        }
+
+        const ctxPhysical = document.getElementById('chart-physical');
+        if(ctxPhysical) {
+            charts.physical = new Chart(ctxPhysical, {
+                type: 'bar',
+                data: {
+                    labels: ['W1', 'W2', 'W3', 'W4'],
+                    datasets: [{
+                        type: 'line', label: '위험도', data: [30, 45, 60, 85], borderColor: '#111827', borderWidth: 2, tension: 0.3, yAxisID: 'y1'
+                    }, {
+                        type: 'bar', label: '회복력', data: [80, 65, 50, 25], backgroundColor: '#d1d5db', borderRadius: 2, yAxisID: 'y'
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { type: 'linear', position: 'left', min: 0, max: 100, ticks: { display: false } },
+                        y1: { type: 'linear', position: 'right', min: 0, max: 100, grid: {drawOnChartArea:false}, ticks: { display: false } }
+                    }
+                }
+            });
+        }
+
+        const ctxGrowth = document.getElementById('chart-growth');
+        if(ctxGrowth) {
+            charts.growth = new Chart(ctxGrowth, {
+                type: 'line',
+                data: {
+                    labels: ['10세', '11세', '12세', '13세', '14세'],
+                    datasets: [
+                        { label: '표준', data: [138, 144, 151, 159, 166], borderColor: '#d1d5db', borderDash: [4, 4], borderWidth: 1.5, tension: 0.3, pointRadius: 0 },
+                        { label: '예측', data: [145, 154, 163, 168, 170], borderColor: '#0284c7', backgroundColor: 'rgba(2, 132, 199, 0.05)', borderWidth: 1.5, tension: 0.3, fill: true }
+                    ]
+                },
+                options: { 
+                    responsive: true, maintainAspectRatio: false, 
+                    plugins: { legend: { display: false } },
+                    scales: { x: { grid: { display: false } }, y: { ticks: { display: false } } } 
+                }
+            });
+        }
+    }
+
+    function setupScrollReveal() {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            el.classList.remove('fade-in'); el.style.opacity = '0'; observer.observe(el);
+        });
+    }
+
+
+    // ============================================================
+    // 해온 치료 가이드 (Treatment Guide) — 데이터 & 로직
+    // ============================================================
+    const TX_STYLE = {
+        physical:   { text:'text-indigo-600',  bg:'bg-indigo-50',  border:'border-indigo-200',  badge:'bg-indigo-50 text-indigo-700 border border-indigo-200',   hex:'#4f46e5', label:'물리적 자극 (Physical)',  desc:'근육과 신경을 직접 자극합니다' },
+        flow:       { text:'text-violet-600',  bg:'bg-violet-50',  border:'border-violet-200',  badge:'bg-violet-50 text-violet-700 border border-violet-200',   hex:'#7c3aed', label:'순환 · 소통 (Flow)',      desc:'막힌 기운과 흐름을 뚫습니다' },
+        warm:       { text:'text-orange-600',  bg:'bg-orange-50',  border:'border-orange-200',  badge:'bg-orange-50 text-orange-700 border border-orange-200',   hex:'#ea580c', label:'온열 (Warmth)',           desc:'심부 체온을 높여 회복시킵니다' },
+        cool:       { text:'text-cyan-600',    bg:'bg-cyan-50',    border:'border-cyan-200',    badge:'bg-cyan-50 text-cyan-700 border border-cyan-200',         hex:'#0891b2', label:'냉각 · 소염 (Cooling)',   desc:'열을 내리고 염증을 잡습니다' },
+        detox:      { text:'text-rose-600',    bg:'bg-rose-50',    border:'border-rose-200',    badge:'bg-rose-50 text-rose-700 border border-rose-200',         hex:'#e11d48', label:'해독 · 배출 (Detox)',     desc:'노폐물과 어혈을 제거합니다' },
+        regen:      { text:'text-emerald-600', bg:'bg-emerald-50', border:'border-emerald-200', badge:'bg-emerald-50 text-emerald-700 border border-emerald-200', hex:'#059669', label:'재생 · 보강 (Regen)',     desc:'조직을 재생하고 영양을 줍니다' },
+        intensive:  { text:'text-amber-600',   bg:'bg-amber-50',   border:'border-amber-200',   badge:'bg-amber-50 text-amber-700 border border-amber-200',      hex:'#d97706', label:'강력 자극 (Intensive)',   desc:'강한 자극으로 회복을 유도합니다' },
+        structural: { text:'text-slate-600',   bg:'bg-slate-50',   border:'border-slate-200',   badge:'bg-slate-100 text-slate-700 border border-slate-200',     hex:'#475569', label:'구조 교정 (Structure)',   desc:'골격과 균형을 바로잡습니다' },
+        gentle:     { text:'text-pink-600',    bg:'bg-pink-50',    border:'border-pink-200',    badge:'bg-pink-50 text-pink-700 border border-pink-200',         hex:'#db2777', label:'저자극 (Gentle)',         desc:'부드럽고 편안한 치료입니다' }
+    };
+
+    const TX_CATEGORIES = ['전체', '침', '뜸', '부항', '약침', '추나', '기타'];
+
+    const TX_DATA = [
+        // === 침 ===
+        { id:'ACU_MS', name:'경근침 / 산침', category:'침', type:'physical', icon:'fa-solid fa-hand-dots',
+          indication:'근육 뭉침, 통증 유발점(Trigger Point)', summary:'굳어진 근육을 직접 풀어주는 가장 기본적인 침 치료',
+          analogy:'엉킨 실타래(근육)를 바늘 끝으로 살살 풀어내어 매듭을 없애는 과정입니다.',
+          mechanism:['단축된 근섬유의 물리적 이완(Twitch Response)','국소 혈류량 증가로 노폐물 배출','근막 유착 박리'],
+          chart:{ inflam:70, prolif:80, remodel:60, maint:40 }, tags:['근육통','담결림'] },
+        { id:'ACU_SAAM', name:'사암침', category:'침', type:'flow', icon:'fa-solid fa-wand-magic-sparkles',
+          indication:'내과 질환, 신경 조절, 만성 통증', summary:'팔꿈치·무릎 아래 혈자리만 사용해 전신의 기운을 조절',
+          analogy:'꽉 막힌 도심의 정체를 외곽 도로 신호등으로 뚫어주는 원격 제어 시스템입니다.',
+          mechanism:['뇌의 신경가소성(Neuroplasticity) 자극','자율신경계 균형 조절','경락 순환 개선'],
+          chart:{ inflam:40, prolif:60, remodel:80, maint:90 }, tags:['오장육부','화병','소화불량'] },
+        { id:'ACU_ELEC', name:'전침 (Electro-acu)', category:'침', type:'physical', icon:'fa-solid fa-bolt',
+          indication:'신경통, 마비 질환, 강한 통증', summary:'침에 미세한 전류를 흘려 자극을 지속적으로 전달',
+          analogy:'손이 닿지 않는 깊은 곳까지 규칙적으로 두드려주는 전기 마사지기입니다.',
+          mechanism:['관문 조절설(Gate Control)에 의한 진통','엔도르핀 등 천연 진통 물질 분비 촉진','신경 재생 자극'],
+          chart:{ inflam:90, prolif:50, remodel:60, maint:30 }, tags:['디스크','신경마비'] },
+        { id:'ACU_LIPO', name:'지방분해 전침', category:'침', type:'detox', icon:'fa-solid fa-bolt',
+          indication:'복부 · 팔뚝 · 허벅지 부분 비만, 셀룰라이트', summary:'피하 지방층에 침을 놓고 특수 파장 전류로 지방을 분해',
+          analogy:'딱딱하게 굳은 버터(지방)를 전자레인지(전기 자극)로 녹여 액체로 만드는 과정입니다.',
+          mechanism:['카테콜아민 분비 촉진으로 지방 분해 유도','열 발생을 통한 지방세포 크기 감소','림프 순환으로 노폐물 배출'],
+          chart:{ inflam:50, prolif:60, remodel:80, maint:90 }, tags:['다이어트','지방분해','사이즈감소'] },
+        { id:'ACU_KID', name:'소아침 / 스티커침', category:'침', type:'gentle', icon:'fa-solid fa-face-smile',
+          indication:'소아 야경, 야제, 틱, 복통, 근육통', summary:'아프지 않게 피부를 자극하거나 붙이는 침',
+          analogy:'아이의 놀란 신경을 엄마 손길처럼 부드럽게 쓰다듬어 안정시키는 치료입니다.',
+          mechanism:['C-촉각 섬유 자극을 통한 정서적 안정','피부 감각 수용체 자극으로 면역 활성','비침습적 자극으로 통증 없음'],
+          chart:{ inflam:30, prolif:70, remodel:50, maint:80 }, tags:['아프지않음','소아전용','야제증'] },
+        // === 뜸 ===
+        { id:'MOXA_ELEC', name:'기기구 (전자뜸)', category:'뜸', type:'warm', icon:'fa-solid fa-fire',
+          indication:'냉증, 소화불량, 만성 통증', summary:'연기·냄새 없이 일정한 온열 자극을 깊숙이 전달',
+          analogy:'몸속 깊은 곳의 차가운 얼음을 따뜻한 햇살로 서서히 녹여 물길을 터주는 과정입니다.',
+          mechanism:['심부 체온 상승 및 면역 세포 활성화','혈관 확장을 통한 순환 개선','열충격단백질(HSP) 생성 촉진'],
+          chart:{ inflam:20, prolif:60, remodel:90, maint:90 }, tags:['따뜻함','혈액순환'] },
+        { id:'MOXA_DIR', name:'직접구 / 간접구', category:'뜸', type:'warm', icon:'fa-solid fa-fire',
+          indication:'국소 부위의 강한 염증 또는 허한증', summary:'쑥을 태워 강력한 열 자극을 전달 (해온은 주로 간접구 사용)',
+          analogy:'아궁이에 불을 지펴 방 전체를 데우듯, 강력한 열원으로 생체 에너지를 북돋습니다.',
+          mechanism:['국소 백혈구 증가 효과','히스타민 분비를 통한 혈류량 급증','세포 대사 촉진'],
+          chart:{ inflam:30, prolif:50, remodel:70, maint:80 }, tags:['전통방식','온열'] },
+        // === 부항 ===
+        { id:'CUP_WET', name:'습식 부항 (사혈)', category:'부항', type:'detox', icon:'fa-solid fa-droplet',
+          indication:'급성 염좌, 타박상, 어혈', summary:'나쁜 피(어혈)를 직접 배출시키며 국소 압력을 낮춤',
+          analogy:'꽉 막힌 하수관의 찌꺼기를 직접 퍼내어 물이 콸콸 흐르게 하는 청소 작업입니다.',
+          mechanism:['HO-1 효소 발현을 통한 항염증 작용','국소 부종 및 내압 감소','새로운 혈액 유입 촉진'],
+          chart:{ inflam:100, prolif:40, remodel:20, maint:10 }, tags:['어혈제거','혈류순환'] },
+        { id:'CUP_DRY', name:'건식 / 유관법', category:'부항', type:'detox', icon:'fa-solid fa-wind',
+          indication:'근육통, 피로 회복, 등 결림', summary:'피를 뽑지 않고 음압으로 근막을 들어 올림',
+          analogy:'진공청소기로 먼지를 빨아들이듯, 근육 사이 노폐물을 피부 쪽으로 끌어올려 분산시킵니다.',
+          mechanism:['근막 감압(Myofascial Decompression)','순환 촉진','가스 교환 및 노폐물 배출'],
+          chart:{ inflam:60, prolif:80, remodel:50, maint:50 }, tags:['근육이완','마사지효과'] },
+        { id:'CUP_MOVING', name:'주관법 (Moving Cupping)', category:'부항', type:'gentle', icon:'fa-solid fa-water',
+          indication:'임산부 · 소아 · 노약자의 근육 긴장 완화', summary:'근육을 따라 부드럽게 밀며 완만하게 기혈을 소통',
+          analogy:'굳은 땅을 쟁기로 갈아엎는 대신, 부드러운 빗자루로 쓸어내듯 순환을 돕습니다.',
+          mechanism:['림프 순환 촉진','피부 자극을 통한 신경 이완','근막 유착의 부드러운 해소'],
+          chart:{ inflam:40, prolif:90, remodel:70, maint:80 }, tags:['임산부가능','소아부항','부드러움'] },
+        // === 약침 ===
+        { id:'INJ_BV', name:'봉독 약침 (Bee Venom)', category:'약침', type:'intensive', icon:'fa-solid fa-shield-halved',
+          indication:'만성 관절염, 디스크, 인대 손상', summary:'정제된 벌의 독을 이용한 강력한 천연 항염증제',
+          analogy:'산불을 끄기 위해 맞불을 놓듯, 면역계를 강하게 깨워 만성 염증을 몰아냅니다.',
+          mechanism:['멜리틴(Melittin)의 강력한 항염증 작용','부신피질호르몬 분비 자극','혈류량 증대'],
+          chart:{ inflam:90, prolif:80, remodel:40, maint:20 }, tags:['천연진통제','면역치료'] },
+        { id:'INJ_PLA', name:'태반 약침 (자하거)', category:'약침', type:'regen', icon:'fa-solid fa-heart-pulse',
+          indication:'갱년기, 만성 피로, 조직 재생 불량', summary:'성장 인자가 풍부한 태반 추출물 주입',
+          analogy:'메마른 땅에 주는 최고급 영양제입니다. 세포가 다시 자라도록 비료를 뿌려주는 역할입니다.',
+          mechanism:['조직 재생 인자(Growth Factor) 공급','항산화 및 간 기능 개선','호르몬 밸런스 조절'],
+          chart:{ inflam:20, prolif:100, remodel:80, maint:60 }, tags:['피로회복','재생치료'] },
+        { id:'INJ_SO', name:'소염 · 중성어혈 약침', category:'약침', type:'detox', icon:'fa-solid fa-snowflake',
+          indication:'급성 통증, 염좌, 교통사고', summary:'한약재에서 추출한 항염증 성분을 환부에 직접 주입',
+          analogy:'불난 곳에 물을 뿌리듯, 붓고 열나는 상처 부위에 직접 천연 소염제를 발라 식혀줍니다.',
+          mechanism:['COX-2 억제를 통한 염증 차단','부종 감소','손상 부위 열감 감소'],
+          chart:{ inflam:90, prolif:50, remodel:30, maint:10 }, tags:['급성염좌','교통사고'] },
+        { id:'INJ_SAMGI', name:'삼기활력 약침', category:'약침', type:'regen', icon:'fa-solid fa-wand-magic-sparkles',
+          indication:'만성 피로, 기력 저하, 수험생 체력, 면역 증진', summary:'인삼 · 황기 등 보기 약재를 추출해 경혈에 주입',
+          analogy:'방전된 배터리를 급속 충전하듯, 지친 몸에 에너지를 즉각적으로 공급합니다.',
+          mechanism:['면역 세포 활성화','에너지 대사 촉진','항산화 작용을 통한 활성산소 제거'],
+          chart:{ inflam:20, prolif:90, remodel:80, maint:100 }, tags:['기력회복','보약주사','만성피로'] },
+        { id:'INJ_ACU', name:'무통 약침 (아큐렉스)', category:'약침', type:'gentle', icon:'fa-solid fa-circle-check',
+          indication:'연부조직 손상, 근막 · 힘줄 · 인대 손상', summary:'스포츠 부상 재생의 1차 선택 약침',
+          analogy:'손상된 조직의 재생 속도를 눈에 띄게 앞당겨 회복을 돕습니다.',
+          mechanism:['염증성 통증 개선','조직 손상 개선','혈관 부종 개선'],
+          chart:{ inflam:60, prolif:60, remodel:50, maint:50 }, tags:['빠른재생','스포츠회복'] },
+        { id:'INJ_US', name:'초음파 가이드 약침', category:'약침', type:'intensive', icon:'fa-solid fa-wave-square',
+          indication:'고위험 부위, 심부 근육, 신경 포착, 만성 인대 손상', summary:'초음파로 내부 구조물을 실시간 확인하며 정확히 주입',
+          analogy:'안개 낀 도로를 내비게이션 화면을 보며 목적지 앞까지 정확히 찾아가는 최첨단 주행입니다.',
+          mechanism:['실시간 영상 유도를 통한 표적 정밀 타격','신경 · 혈관 손상 위험 원천 차단','약물 주입 정확도 향상으로 효과 극대화'],
+          chart:{ inflam:80, prolif:90, remodel:80, maint:70 }, tags:['초음파','정밀치료','안전시술'] },
+        // === 추나 ===
+        { id:'CHUNA_SIM', name:'단순 추나 (근막 · 관절)', category:'추나', type:'structural', icon:'fa-solid fa-bone',
+          indication:'근막통, 스포츠 손상, 거북목, 비대칭', summary:'한의사가 직접 근육 · 근막을 밀고 당겨 풀어줌',
+          analogy:'줄어든 옷(근육)을 다림질하여 쫙 펴주듯, 짧아진 근육을 늘려 통증을 줄입니다.',
+          mechanism:['고유수용성 감각(Proprioception) 자극','근방추(Muscle Spindle) 재설정','관절 가동 범위 확보'],
+          chart:{ inflam:50, prolif:90, remodel:70, maint:60 }, tags:['근막이완','가동범위'] },
+        { id:'CHUNA_COM', name:'복잡 추나 (교정)', category:'추나', type:'structural', icon:'fa-solid fa-anchor',
+          indication:'디스크, 척추 측만, 골반 비대칭', summary:'틀어진 뼈 · 관절의 위치를 순간적인 힘으로 맞춤',
+          analogy:'틀어진 자동차 바퀴 정렬(휠 얼라인먼트)을 다시 맞춰 마모와 주행 불안을 해결합니다.',
+          mechanism:['관절 아탈구 교정','신경 압박 해소','척추 분절의 기능 회복'],
+          chart:{ inflam:30, prolif:60, remodel:100, maint:80 }, tags:['골반교정','척추교정'] },
+        { id:'CHUNA_KID', name:'단순 추나 (소아)', category:'추나', type:'gentle', icon:'fa-solid fa-face-smile',
+          indication:'소아 성장, 야경, 야제, 틱, ADHD', summary:'근건이완 수기요법(날척법 · 안유법)을 통한 소아 맞춤 이완',
+          analogy:'나무가 곧게 자라도록 지지대를 세우고 흙을 부드럽게 다지는 정원사의 손길과 같습니다.',
+          mechanism:['척추 라인 자극(날척)을 통한 자율신경 조절','근육 이완 및 성장판 자극','심리적 안정 유도'],
+          chart:{ inflam:20, prolif:90, remodel:80, maint:100 }, tags:['소아성장','틱장애','날척법'] },
+        // === 기타 ===
+        { id:'ETC_TAPING', name:'밸런스 테이핑 요법', category:'기타', type:'structural', icon:'fa-solid fa-bandage',
+          indication:'근육통, 관절 불안정, 스포츠 손상 예방', summary:'신축성 테이프로 근육 기능을 보조하고 신체 밸런스를 잡음',
+          analogy:'약해진 근육 위에 탄력 있는 보조 근육을 하나 더 덧대어 지탱해주는 원리입니다.',
+          mechanism:['피부를 들어올려 림프 · 혈류 순환 개선','근육 수축 · 이완 기능 보조','관절 안정성 확보'],
+          chart:{ inflam:80, prolif:80, remodel:60, maint:90 }, tags:['키네시오','부상방지'] },
+        { id:'ETC_TOGU', name:'독일 TOGU 밸런스 치료', category:'기타', type:'structural', icon:'fa-solid fa-mobile-screen-button',
+          indication:'척추신경 밸런스, 코어 강화, 협응력, 하지 고유수용성', summary:'Challenge Disc 2.0을 이용한 과학적 밸런스 훈련',
+          analogy:'내 몸 안의 수평계(자이로스코프)를 훈련합니다. 앱과 센서가 균형을 실시간으로 잡아줍니다.',
+          mechanism:['다축 플랫폼을 통한 고유수용성 감각 자극','블루투스 센서 기반 실시간 피드백','앱을 통한 맞춤 코어 · 하체 훈련'],
+          chart:{ inflam:10, prolif:50, remodel:90, maint:100 }, tags:['재활운동','코어강화','스마트훈련'] },
+        { id:'ETC_RESP', name:'호흡기 치료', category:'기타', type:'flow', icon:'fa-solid fa-wind',
+          indication:'비염, 감기, 축농증, 호흡기 질환', summary:'네블라이저 · 코세척 · 레이저침 · 호흡기 IR 복합 관리',
+          analogy:'건조하고 막힌 굴뚝(숨길)을 청소하고, 따뜻한 증기로 촉촉하게 적셔 환기를 돕습니다.',
+          mechanism:['점막 습윤 및 섬모 운동 촉진','레이저를 통한 혈류 개선 및 염증 완화','비강 내 노폐물 세척'],
+          chart:{ inflam:90, prolif:60, remodel:40, maint:70 }, tags:['비염관리','네블라이저','감기'] },
+        { id:'ETC_AROMA', name:'향기(아로마) 치료', category:'기타', type:'gentle', icon:'fa-solid fa-spa',
+          indication:'스트레스, 불면, 심신 불안, 두통', summary:'천연 에센셜 오일의 향기를 이용한 심신 이완',
+          analogy:'복잡한 도시를 떠나 숲속에서 피톤치드를 마시듯, 뇌를 쉬게 하고 마음을 진정시킵니다.',
+          mechanism:['후각 신경을 통해 대뇌 변연계 직접 자극','부교감 신경 활성화를 통한 이완','신경 전달 물질 조절'],
+          chart:{ inflam:30, prolif:60, remodel:50, maint:100 }, tags:['심신안정','스트레스','힐링'] },
+        { id:'ETC_MAGNET', name:'자기장 치료 (Tesla-3000)', category:'기타', type:'physical', icon:'fa-solid fa-bolt',
+          indication:'심부 근육 자극, 만성 통증, 신경통', summary:'옷을 입은 채 강력한 자기장을 체내 깊숙이 침투시켜 치료',
+          analogy:'무선 충전기처럼 몸에 닿지 않고도 깊은 곳의 방전된 신경 · 근육을 강력하게 깨웁니다.',
+          mechanism:['강력한 펄스 자기장의 심부 침투','말초 신경 자극 및 근육 수축 · 이완 유도','세포막 전위 안정화'],
+          chart:{ inflam:50, prolif:80, remodel:80, maint:70 }, tags:['자기장','심부자극'] },
+        { id:'PT_CRYO', name:'냉각 치료 (이온쿨러)', category:'기타', type:'cool', icon:'fa-solid fa-snowflake',
+          indication:'급성 부종, 열감, 타박상', summary:'극저온 냉각으로 급성 염증과 통증을 차단',
+          analogy:'화재 현장(염증)에 소화기를 뿌려 즉각 불을 끄고 열기를 식히는 처치입니다.',
+          mechanism:['혈관 수축으로 부종 억제','신경 전도 속도 감소로 진통','염증 매개 물질 확산 방지'],
+          chart:{ inflam:100, prolif:20, remodel:10, maint:10 }, tags:['급성기','붓기제거'] },
+        { id:'PT_ELEC', name:'전기 치료 (ICT / TENS)', category:'기타', type:'physical', icon:'fa-solid fa-water',
+          indication:'만성 통증, 근육통', summary:'간섭파 · 저주파를 이용한 물리치료',
+          analogy:'통증 신호가 뇌로 가는 전화선을 잠시 끕니다. 전기 신호로 통증을 덮어 못 느끼게 합니다.',
+          mechanism:['관문 조절설(통증 신호 차단)','근육 펌핑 작용으로 노폐물 배출','국소 순환 증진'],
+          chart:{ inflam:60, prolif:60, remodel:40, maint:40 }, tags:['기본물리치료','시원함'] },
+        { id:'PT_DEEP', name:'심부열 치료 (고주파)', category:'기타', type:'warm', icon:'fa-solid fa-fire',
+          indication:'심부 근육통, 근막 · 관절 강직', summary:'피부 · 조직 깊숙이 열을 전달해 조직을 부드럽게 함',
+          analogy:'전자레인지가 음식 속부터 데우듯, 뼈와 가까운 깊은 근육까지 따뜻하게 데워줍니다.',
+          mechanism:['심부 조직 온도 상승','콜라겐 조직의 신전성 증가','혈류량 증대'],
+          chart:{ inflam:30, prolif:80, remodel:70, maint:60 }, tags:['심부열','근막이완'] }
+    ];
+
+    let txCurrentCat = '전체';
+    let txChart = null;
+
+    function renderTxCats() {
+        const el = document.getElementById('tx-cats');
+        if (!el) return;
+        el.innerHTML = TX_CATEGORIES.map(cat => {
+            const active = cat === txCurrentCat;
+            return `<button onclick="selectTxCat('${cat}')" class="px-4 py-2 rounded-full text-sm font-bold whitespace-nowrap transition-all border ${active ? 'bg-brand-navy text-white border-brand-navy' : 'bg-white text-gray-500 border-gray-200 hover:border-gray-300'}">${cat}</button>`;
+        }).join('');
+    }
+
+    function selectTxCat(cat) {
+        txCurrentCat = cat;
+        renderTxCats();
+        renderTreatments();
+    }
+
+    function renderTreatments() {
+        const grid = document.getElementById('tx-grid');
+        const empty = document.getElementById('tx-empty');
+        if (!grid) return;
+        const term = (document.getElementById('tx-search')?.value || '').trim().toLowerCase();
+
+        const list = TX_DATA.filter(item => {
+            const catOk = txCurrentCat === '전체' || item.category === txCurrentCat;
+            const searchOk = !term ||
+                item.name.toLowerCase().includes(term) ||
+                item.indication.toLowerCase().includes(term) ||
+                item.summary.toLowerCase().includes(term) ||
+                item.tags.some(t => t.toLowerCase().includes(term));
+            return catOk && searchOk;
+        });
+
+        if (list.length === 0) {
+            grid.innerHTML = '';
+            empty.classList.remove('hidden'); empty.classList.add('flex');
+            return;
+        }
+        empty.classList.add('hidden'); empty.classList.remove('flex');
+
+        grid.innerHTML = list.map(item => {
+            const s = TX_STYLE[item.type] || TX_STYLE.physical;
+            const tags = item.tags.slice(0, 3).map(t => `<span class="bg-gray-50 text-gray-500 text-[10px] px-2 py-1 rounded border border-gray-100 font-medium">#${t}</span>`).join('');
+            return `
+            <div onclick="openTx('${item.id}')" class="bg-white rounded-xl border border-gray-200 p-5 cursor-pointer hover:shadow-md hover:border-gray-300 hover:-translate-y-0.5 transition-all group relative overflow-hidden">
+                <div class="absolute -right-3 -bottom-3 opacity-[0.06] ${s.text} text-[90px] rotate-12 group-hover:scale-110 transition-transform duration-500"><i class="${item.icon}"></i></div>
+                <div class="flex justify-between items-start mb-3 relative z-10">
+                    <span class="px-2.5 py-1 rounded-md text-[11px] font-bold ${s.badge}">${item.category}</span>
+                    <div class="w-8 h-8 rounded-full bg-gray-50 flex items-center justify-center ${s.text}"><i class="${item.icon} text-sm"></i></div>
+                </div>
+                <h3 class="text-base font-bold text-gray-800 mb-1 group-hover:text-brand-primary transition-colors relative z-10">${item.name}</h3>
+                <p class="text-[13px] text-gray-500 mb-4 line-clamp-2 min-h-[38px] break-keep relative z-10">${item.indication}</p>
+                <div class="flex flex-wrap gap-1.5 relative z-10">${tags}</div>
+            </div>`;
+        }).join('');
+    }
+
+    function openTx(id) {
+        const item = TX_DATA.find(t => t.id === id);
+        if (!item) return;
+        const s = TX_STYLE[item.type] || TX_STYLE.physical;
+
+        document.getElementById('modal-tag').textContent = item.category;
+        document.getElementById('modal-title').textContent = item.name;
+        document.getElementById('modal-subtitle').textContent = item.indication;
+
+        const mechs = item.mechanism.map(m => `
+            <li class="flex items-start gap-2.5 p-3 rounded-lg bg-gray-50">
+                <i class="fa-solid fa-circle-check ${s.text} mt-0.5"></i>
+                <span class="text-[14px] text-gray-700 break-keep">${m}</span>
+            </li>`).join('');
+        const tags = item.tags.map(t => `<span class="px-3 py-1.5 bg-gray-100 text-gray-600 rounded-full text-sm font-medium">#${t}</span>`).join('');
+
+        document.getElementById('modal-body').innerHTML = `
+            <div class="mb-6 flex items-center gap-3 p-4 rounded-xl ${s.bg} border ${s.border}">
+                <div class="w-11 h-11 rounded-lg bg-white flex items-center justify-center ${s.text} text-lg shadow-sm"><i class="${item.icon}"></i></div>
+                <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Therapy Type</p>
+                    <p class="font-bold text-gray-800 leading-tight">${s.label}</p>
+                    <p class="text-xs text-gray-500 mt-0.5">${s.desc}</p>
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <h5 class="text-gray-800 font-bold mb-2 flex items-center gap-2 text-base"><i class="fa-solid fa-notes-medical text-gray-400"></i> 한 줄 요약</h5>
+                <div class="bg-gray-50 p-4 rounded border border-gray-100"><p class="text-[14px] text-gray-700 leading-relaxed m-0 break-keep">${item.summary}</p></div>
+            </div>
+
+            <div class="mb-6">
+                <h5 class="text-gray-800 font-bold mb-2 flex items-center gap-2 text-base ${s.text}"><i class="fa-solid fa-lightbulb"></i> 쉽게 이해하는 비유</h5>
+                <div class="${s.bg} border ${s.border} p-4 rounded"><p class="text-[14px] text-gray-700 leading-relaxed m-0 break-keep">“${item.analogy}”</p></div>
+            </div>
+
+            <div class="mb-6">
+                <h5 class="text-gray-800 font-bold mb-3 flex items-center gap-2 text-base"><i class="fa-solid fa-chart-simple text-gray-400"></i> 회복 단계별 치료 적합도</h5>
+                <div class="bg-gray-50 border border-gray-100 rounded-lg p-4"><div class="chart-container" style="height:250px"><canvas id="tx-radar"></canvas></div></div>
+            </div>
+
+            <div class="mb-2">
+                <h5 class="text-gray-800 font-bold mb-3 flex items-center gap-2 text-base"><i class="fa-solid fa-microscope text-gray-400"></i> 과학적 치료 기전</h5>
+                <ul class="space-y-2">${mechs}</ul>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-gray-100">
+                <p class="text-xs font-bold text-gray-400 uppercase mb-3">Related Keywords</p>
+                <div class="flex flex-wrap gap-2">${tags}</div>
+            </div>`;
+
+        document.getElementById('modal-wrapper').classList.add('open');
+        document.body.style.overflow = 'hidden';
+
+        // 레이더 차트 렌더링
+        if (txChart) { txChart.destroy(); txChart = null; }
+        const ctx = document.getElementById('tx-radar');
+        if (ctx && window.Chart) {
+            txChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['어혈·염증기', '재생·증식기', '리모델링기', '유지·재활기'],
+                    datasets: [{
+                        data: [item.chart.inflam, item.chart.prolif, item.chart.remodel, item.chart.maint],
+                        borderColor: s.hex,
+                        backgroundColor: s.hex + '1a',
+                        borderWidth: 2,
+                        pointBackgroundColor: s.hex,
+                        pointRadius: 3
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { r: { min: 0, max: 100, ticks: { display: false, stepSize: 20 }, pointLabels: { font: { size: 12, family: 'Pretendard' }, color: '#4b5563' } } }
+                }
+            });
+        }
+    }
+
+    function init() {
+        new Swiper('.heroSwiper', {
+            loop: true, effect: 'fade', fadeEffect: { crossFade: true }, speed: 1000,
+            autoplay: { delay: 5000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+        });
+
+        initMPSCharts();
+        scrollToTab('youth');
+        showDoctor(0);
+        renderTxCats();
+        renderTreatments();
+        setupScrollReveal();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
