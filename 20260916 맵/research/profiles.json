@@ -1,0 +1,2034 @@
+[
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%97%B0%EC%88%98fc-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%85%BC%ED%98%84%EC%A0%90-85r6kym1s8yr/",
+    "groups": [
+      0,
+      26,
+      31,
+      53,
+      58,
+      81,
+      143,
+      156,
+      173,
+      179,
+      208,
+      220
+    ],
+    "name": "연수FC 유소년 축구클럽(논현점)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 남동구 청능대로 559(논현동)",
+      "addressLocality": "남동구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.400993230338976,
+    "longitude": 126.72141919967791,
+    "phone": "01071594916"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EA%B5%AClj%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-6yyqvmw3gb6y/",
+    "groups": [
+      2
+    ],
+    "name": "남동구LJ축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 남동구 앵고개로 680 (고잔동)",
+      "addressLocality": "남동구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.3888780522404,
+    "longitude": 126.713322399481,
+    "phone": "01040268828"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/rc%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-n4hrpegv817k/",
+    "groups": [
+      5,
+      57,
+      96
+    ],
+    "name": "RC풋볼클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 노원구 노원로 238(하계동)",
+      "addressLocality": "노원구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.639152695321364,
+    "longitude": 127.07485857619426,
+    "phone": "050425347362"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%8A%88%ED%8D%BC%EB%B9%8C%EC%8A%A4%ED%8F%AC%EC%B8%A0%ED%81%B4%EB%9F%BD-hso6obcg9be7/",
+    "groups": [
+      11
+    ],
+    "name": "슈퍼빌스포츠클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 서초구 서초중앙로 15 (서초동, 현대슈퍼빌)",
+      "addressLocality": "서초구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.48291183803029,
+    "longitude": 127.01571334759333,
+    "phone": "050430435164"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%AB%EC%86%8Cfc-jrq8akz9nkgr/",
+    "groups": [
+      14
+    ],
+    "name": "낫소FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 수원시 권선구 금곡로 11 금곡빌딩",
+      "addressLocality": "수원시 권선구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.26870079722681,
+    "longitude": 126.93868133451315,
+    "phone": "050440976898"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%82%B0fc-b3fv5y5tndgc/",
+    "groups": [
+      14,
+      78
+    ],
+    "name": "남양산FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경상남도 양산시 물금읍 야리로 112",
+      "addressLocality": "양산시",
+      "addressRegion": "경상남도"
+    },
+    "latitude": 35.3112023283177,
+    "longitude": 129.007793324031,
+    "phone": "01023858701"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%98%EC%9D%B4%EC%8A%A4-%EC%9C%A0%EC%86%8C%EB%85%84fc-3tbo5iirtfi3/",
+    "groups": [
+      14
+    ],
+    "name": "나이스 유소년FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "제주특별자치도 제주시 신형로 25 (노형동)",
+      "addressLocality": "제주시",
+      "addressRegion": "제주특별자치도"
+    },
+    "latitude": 33.482432431650665,
+    "longitude": 126.47812014537122,
+    "phone": "01080290217"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%BA%90%EB%85%BCfc-9y9vdggq3qbk/",
+    "groups": [
+      14
+    ],
+    "name": "캐논FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 장말로 1(상동)",
+      "addressLocality": "부천시 원미구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4941781901418,
+    "longitude": 126.742105683671,
+    "phone": "01059195117"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EB%A7%A8%EC%A6%88fc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-79w2zk8h7mep/",
+    "groups": [
+      17
+    ],
+    "name": "리맨즈FC축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 서구 봉수대로 1154-2 (백석동)",
+      "addressLocality": "검단구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.5797507299504,
+    "longitude": 126.663728246887,
+    "phone": "050405275677"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%82%B5%ED%94%8C%EB%A0%88%EC%9E%89-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-nksxjpqfanb3/",
+    "groups": [
+      27,
+      81,
+      180
+    ],
+    "name": "킵플레잉 유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 성남시 수정구 심곡로 55",
+      "addressLocality": "성남시 수정구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4504655001132,
+    "longitude": 127.099630966435,
+    "phone": "050405479065"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/cool-fc-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-bqq37rrzv4kh/",
+    "groups": [
+      31,
+      36,
+      53,
+      63,
+      64,
+      81,
+      91,
+      97,
+      105,
+      158,
+      162,
+      165,
+      176,
+      179,
+      180,
+      196,
+      203,
+      208,
+      209,
+      220,
+      222,
+      223,
+      248,
+      249,
+      252
+    ],
+    "name": "COOL FC 유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 수원시 권선구 금곡로196번길 15 (금곡동)",
+      "addressLocality": "수원시 권선구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2730465908523,
+    "longitude": 126.952712510059,
+    "phone": "01086120000"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%81%AC%EB%A3%A8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-gh4xphd1xqbz/",
+    "groups": [
+      33,
+      105,
+      180
+    ],
+    "name": "김크루축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경상북도 김천시 혁신로 315-11 (율곡동)",
+      "addressLocality": "김천시",
+      "addressRegion": "경상북도"
+    },
+    "latitude": 36.1277096424483,
+    "longitude": 128.179817970421,
+    "phone": "050425424639"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-%EA%B5%AD%EB%B0%A5%ED%8F%B0-%EC%84%9C%EC%B4%88%EC%A0%90-46yt1uowfkb9/",
+    "groups": [
+      35
+    ],
+    "name": "휴대폰성지 국밥폰 서초점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 서초구 효령로70길 36-25 (서초동)",
+      "addressLocality": "서초구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.4849220659273,
+    "longitude": 127.023958082388,
+    "phone": "050713052356"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%8F%84%ED%99%94fc-8dxkisbmp5zw/",
+    "groups": [
+      37
+    ],
+    "name": "도화FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 미추홀구 장고개로 24 (도화동)",
+      "addressLocality": "미추홀구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4702560372267,
+    "longitude": 126.666853069197,
+    "phone": "050893003901"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/snfc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EA%B4%80%EC%95%85%EC%A0%90-kobaepwttm1g/",
+    "groups": [
+      44,
+      52,
+      63,
+      76
+    ],
+    "name": "SNFC축구클럽_관악점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 관악구 신림로29길 8 (신림동, 신림현대아파트)",
+      "addressLocality": "관악구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.4755685048005,
+    "longitude": 126.932811143723,
+    "phone": "01028249229"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%B6%95%EA%B5%AC%EB%8F%84%EC%A0%84-pu9titmo829s/",
+    "groups": [
+      44
+    ],
+    "name": "축구도전",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 중구 다산로36나길 27 (신당동)",
+      "addressLocality": "중구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.5610367725038,
+    "longitude": 127.019618708998,
+    "phone": "01074843975"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EA%B7%B8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-p-o-g-413ydset1xkf/",
+    "groups": [
+      45
+    ],
+    "name": "포그축구클럽 P.O.G",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 미추홀구 한나루로 349(학익동)",
+      "addressLocality": "미추홀구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.43923155740637,
+    "longitude": 126.66178449546052,
+    "phone": "050893068099"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%9D%B8%ED%99%80%EB%A6%AD%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5-%EC%9D%B8%EC%B2%9C%EC%8B%9C%EC%B2%AD%EC%A0%90-eiem8mxj6aqw/",
+    "groups": [
+      46
+    ],
+    "name": "코인홀릭코인노래연습장 인천시청점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 남동구 인주대로591번길 64 (구월동)",
+      "addressLocality": "남동구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.452910354059725,
+    "longitude": 126.70316105780812,
+    "phone": "050406527060"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%94%94%EC%98%A4-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-d-o-fc-792d8398rzvm/",
+    "groups": [
+      47,
+      85
+    ],
+    "name": "디오 축구클럽(D O FC)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "대구광역시 수성구 수성로 266",
+      "addressLocality": "수성구",
+      "addressRegion": "대구광역시"
+    },
+    "latitude": 35.84922274239379,
+    "longitude": 128.61343596206072,
+    "phone": "050430444979"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/jfc%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-xxnzwfe1hkda/",
+    "groups": [
+      53,
+      144,
+      240
+    ],
+    "name": "JFC유소년축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 성남시 중원구 박석로5번길 16",
+      "addressLocality": "성남시 중원구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4334695937965,
+    "longitude": 127.164394730851,
+    "phone": "050425405213"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%9A%B8%EC%88%B2%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D-%EC%98%81%EB%93%B1%ED%8F%AC%EC%A0%90-x6e5jhn89joi/",
+    "groups": [
+      56
+    ],
+    "name": "서울숲클라이밍 영등포점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 영등포구 문래로 164",
+      "addressLocality": "영등포구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.518083530504825,
+    "longitude": 126.89993195908276,
+    "phone": "01066862700"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%B2%9C%EC%95%88-%EC%97%B0%EC%84%B8fc-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-kaadv61fw4ab/",
+    "groups": [
+      58,
+      143
+    ],
+    "name": "천안 연세FC 축구교실",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "충청남도 천안시 서북구 성성8로 2-15",
+      "addressLocality": "천안시 서북구",
+      "addressRegion": "충청남도"
+    },
+    "latitude": 36.839876301,
+    "longitude": 127.130164641,
+    "phone": ""
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%B2%A0%ED%86%B5-%EC%84%B1%EC%88%98-vroysp4r1w8a/",
+    "groups": [
+      61
+    ],
+    "name": "베통 성수",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울 성동구 연무장7가길 8 베통 성수",
+      "addressLocality": "성동구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.5429356,
+    "longitude": 127.0552214,
+    "phone": "024991112"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%ED%8F%89%EA%B5%AC-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-j8pa9wigpnhr/",
+    "groups": [
+      66
+    ],
+    "name": "부평구 유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 부평구 장제로159번길 4 (부평동)",
+      "addressLocality": "부평구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4998451060405,
+    "longitude": 126.730226996229,
+    "phone": "050406535574"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%B6%80%ED%8F%89%EA%B5%AC-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-j8pa9wigpnhr/?in=%EA%B5%AC%EC%9B%944%EB%8F%99-894",
+    "groups": [
+      66
+    ],
+    "name": "부평구 유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 부평구 장제로159번길 4 (부평동)",
+      "addressLocality": "부평구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4998451060405,
+    "longitude": 126.730226996229,
+    "phone": "050406535574"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-k7cg9rgheavy/",
+    "groups": [
+      69
+    ],
+    "name": "남동유나이티드",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 남동구 용천로 12 (구월동)",
+      "addressLocality": "남동구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.45050803356018,
+    "longitude": 126.71439408623843,
+    "phone": "050430433282"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%86%A1%ED%8C%8C%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-ymgkf7qzdssy/",
+    "groups": [
+      71
+    ],
+    "name": "송파휴대폰성지",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 송파구 백제고분로33길 9 (석촌동)",
+      "addressLocality": "송파구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.5036026620878,
+    "longitude": 127.098605417107,
+    "phone": "050405299927"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%B1%EB%8F%99fc-8ygw36h16xpn/",
+    "groups": [
+      74
+    ],
+    "name": "성동FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 성동구 독서당로40길 37 (옥수동, 옥수 어울림)",
+      "addressLocality": "성동구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.5418507402833,
+    "longitude": 127.017887760913,
+    "phone": "050430402650"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EA%B0%95fc%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-8s7wo65gdiru/",
+    "groups": [
+      78
+    ],
+    "name": "남강FC유소년축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 동안구 흥안대로 137 (호계동)",
+      "addressLocality": "안양시 동안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3711342036668,
+    "longitude": 126.96001616413122,
+    "phone": "050446468100"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%8C%EC%95%85%EB%B0%9C%EC%A0%84%EC%86%8C-gbebk9trhhpf/",
+    "groups": [
+      80
+    ],
+    "error": "No structured location"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/fc%EB%A6%AC%ED%8B%80%EC%8A%9B-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-rmvtacq7cz75/",
+    "groups": [
+      81,
+      157,
+      158,
+      223
+    ],
+    "name": "FC리틀슛 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "부산광역시 북구 화명대로 20 (화명동)",
+      "addressLocality": "북구",
+      "addressRegion": "부산광역시"
+    },
+    "latitude": 35.234649003974454,
+    "longitude": 129.01024525483558,
+    "phone": "050425400386"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%A0%ED%94%8C%EB%9D%BC%EC%9D%B8%EB%93%9Cfc-d77bj5gvf1up/",
+    "groups": [
+      82
+    ],
+    "name": "애플라인드fc",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 영등포구 영등포로30길 9 (당산동1가)",
+      "addressLocality": "영등포구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.51976786323706,
+    "longitude": 126.89992074983148,
+    "phone": "050446465715"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%91%90%ED%8C%8D%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-vnnqw6yojivt/",
+    "groups": [
+      85
+    ],
+    "name": "두팍축구센터",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 연수구 청능대로 93 (청학동)",
+      "addressLocality": "연수구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.41423525128079,
+    "longitude": 126.67558484854885,
+    "phone": "050893042466"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B3%84%EC%96%91%EA%B5%AC-%EC%9D%B8%EC%B2%9C%EC%95%88%EB%82%A8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-dvcef7aq2n5j/",
+    "groups": [
+      90
+    ],
+    "name": "계양구 인천안남축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 계양구 경명대로1114번길 26(계산동)",
+      "addressLocality": "계양구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.5412093955597,
+    "longitude": 126.732401708731,
+    "phone": "050440981865"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%82%B9%EC%BD%A9%EB%B0%B1%ED%99%94%EC%A0%90-%EA%B4%91%EC%A3%BC%EA%B2%BD%EC%95%88%EC%A0%90-pqb2josnzkxq/",
+    "groups": [
+      106,
+      115
+    ],
+    "name": "킹콩백화점 광주경안점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광주시 문화로 123-15 (경안동)",
+      "addressLocality": "광주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4138337221447,
+    "longitude": 127.250470625225,
+    "phone": "050713224086"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EA%B5%AD%EA%B0%90%EC%A0%95%EA%B8%88%EA%B1%B0%EB%9E%98%EC%86%8C-%EA%B4%91%EB%AA%85%EC%86%8C%ED%95%98%EC%A0%90-csh3htypger4/",
+    "groups": [
+      115
+    ],
+    "name": "한국감정금거래소 광명소하점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광명시 금하로 458 (소하동)",
+      "addressLocality": "광명시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.44838558839996,
+    "longitude": 126.88350767611134,
+    "phone": "050425299268"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B4%91%EB%82%A8%EC%B4%88%EC%95%9E-%EC%A6%9D%EB%AA%85-%EC%97%AC%EA%B6%8C-%ED%8F%B0-%EC%82%AC%EC%A7%84-%EB%B3%B4%EC%A0%95-%EC%9D%B8%ED%99%94-%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4-%EC%82%AC%EC%A7%84%EA%B4%80-pw6s7zvee925/",
+    "groups": [
+      115
+    ],
+    "name": "광남초앞 증명 여권 폰 사진 보정 인화 스튜디오 사진관",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광주시 고불로46번길 10-1 (중대동, 금영파크)",
+      "addressLocality": "광주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3938209939099,
+    "longitude": 127.231930423515,
+    "phone": "050430402850"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%BB%A4%ED%94%BC%EB%9E%91%EB%8F%84%EC%84%9C%EA%B4%80-gidc-6ed6rbcvn3sf/",
+    "groups": [
+      115
+    ],
+    "name": "커피랑도서관_GIDC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광명시 일직로 43(일직동)",
+      "addressLocality": "광명시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.42273161161649,
+    "longitude": 126.88674393254436,
+    "phone": "050406571441"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%A3%BC%EA%B3%A4%EC%9D%B4%EC%B9%BC%EA%B5%AD%EC%88%98-%EB%B6%80%EC%B2%9C%EC%A4%91%EB%8F%99%EC%A0%90-8v9evejemxjp/",
+    "groups": [
+      116
+    ],
+    "name": "제주곤이칼국수 부천중동점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 원미구 길주로 311 (중동)",
+      "addressLocality": "부천시 원미구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.503348572403,
+    "longitude": 126.777300904263,
+    "phone": "050425414336"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%8D%B0%EC%9D%BC%EB%A6%AC%EB%9F%AD%ED%82%A4-8qwooqtwpjn3/",
+    "groups": [
+      116
+    ],
+    "name": "데일리럭키",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 중동로254번길 90(중동)",
+      "addressLocality": "부천시 원미구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.50161595535714,
+    "longitude": 126.77378377492015,
+    "phone": "15226991"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%92%8B%EB%B3%BC%EC%95%84%EC%9D%B4-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-gz76tcrg2rsv/",
+    "groups": [
+      118
+    ],
+    "name": "풋볼아이 축구교실",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 시흥시 은계번영길 27 (은행동)",
+      "addressLocality": "시흥시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4365348025806,
+    "longitude": 126.803959592201,
+    "phone": "050425446892"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-qb2ynf86che3/",
+    "groups": [
+      119
+    ],
+    "name": "축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 파주시 교하로 1345-3 (교하동)",
+      "addressLocality": "파주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.752389753342754,
+    "longitude": 126.74066632393554,
+    "phone": "050405549294"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%96%B4%EB%A9%94%EC%9D%B4%EC%A7%95-%ED%81%AC%EB%A6%AC-%EC%9D%BC%EC%82%B0%EC%A0%90-p65ftywz6a4t/",
+    "groups": [
+      119
+    ],
+    "name": "어메이징 크리 일산점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산서구 탄중로 111 (덕이동)",
+      "addressLocality": "고양시 일산서구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.69251492521538,
+    "longitude": 126.75742505849597,
+    "phone": "050895944688"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%88%EC%96%91afa-%EC%B6%95%EA%B5%AC-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-6esagu1nf1j8/",
+    "groups": [
+      121
+    ],
+    "name": "안양AFA 축구 아카데미",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 의왕시 백운로 545 (학의동)",
+      "addressLocality": "의왕시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.384398656926,
+    "longitude": 126.998388691865,
+    "phone": "050425361466"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8C%80%EC%BD%94%EB%A6%AC%EC%95%84-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%EC%84%BC%ED%84%B0-vnyk72d2n1g2/",
+    "groups": [
+      123
+    ],
+    "name": "팀코리아 트레이닝 센터",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경상북도 칠곡군 왜관읍 구상길 69-20",
+      "addressLocality": "칠곡군",
+      "addressRegion": "경상북도"
+    },
+    "latitude": 35.9746790619654,
+    "longitude": 128.396053568378,
+    "phone": "050219392025"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%B6%98%EC%B2%9C%EA%B3%A8-%EB%8B%AD%EA%B0%88%EB%B9%84-%EB%82%A8%EC%96%91%EC%A3%BC-%EB%8B%A4%EC%82%B0%EC%A0%90-k8kk5n5s3gck/",
+    "groups": [
+      126
+    ],
+    "name": "춘천골 닭갈비 남양주 다산점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 남양주시 다산중앙로123번길 7-14 (다산동)",
+      "addressLocality": "남양주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.62298219984613,
+    "longitude": 127.15259397790052,
+    "phone": "050425468943"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%98%EB%82%A8%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%AF%B8%EC%82%AC%EC%A0%90-5y1f1q3yxahw/",
+    "groups": [
+      127,
+      171
+    ],
+    "name": "하남유소년축구클럽 미사점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 하남시 미사강변대로34번길 90 (풍산동)",
+      "addressLocality": "하남시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.55647639643963,
+    "longitude": 127.18842768965867,
+    "phone": "0317945018"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%98%EB%82%A8ssc-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-m9fwxewwc4dt/",
+    "groups": [
+      127
+    ],
+    "name": "하남ssc 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 하남시 신평로168번길 100",
+      "addressLocality": "하남시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.54761050997254,
+    "longitude": 127.21576538578393,
+    "phone": "050406501929"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/q%EB%8B%B9%EA%B5%AC%ED%81%B4%EB%9F%BD-%ED%8F%AC%EC%BC%93%EB%B3%BC-3%EC%BF%A0%EC%85%98-8fcoyauk3t9a/",
+    "groups": [
+      128
+    ],
+    "name": "Q당구클럽(포켓볼&3쿠션)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 파주시 경의로 1108 (야당동)",
+      "addressLocality": "파주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.7161726694438,
+    "longitude": 126.760222195849,
+    "phone": "050430410888"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-%EC%B2%AD%EB%85%84%ED%8F%B0-%ED%8C%8C%EC%A3%BC%EC%A0%90-pwn8ssow9egn/",
+    "groups": [
+      128
+    ],
+    "name": "휴대폰성지 청년폰 파주점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 파주시 청암로17번길 33 (목동동)",
+      "addressLocality": "파주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.7286637085573,
+    "longitude": 126.736416030227,
+    "phone": "050893098162"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EC%B2%9C%EA%B5%BF%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D-864tt394boz5/",
+    "groups": [
+      129
+    ],
+    "name": "이천굿클라이밍",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 이천시 어재연로 15",
+      "addressLocality": "이천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.27848029858833,
+    "longitude": 127.44332264450924,
+    "phone": "0316348729"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%86%94%EB%9D%BCfc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-jp2u3jwybcd9/",
+    "groups": [
+      129
+    ],
+    "name": "솔라FC축구클럽 ",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 용인시 수지구 신봉1로347번길 12(신봉동)",
+      "addressLocality": "용인시 수지구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3327521114165,
+    "longitude": 127.049962937165,
+    "phone": "01071472021"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%84%EC%8B%9D%EC%8A%A4-%EC%96%91%EC%A3%BC-lf%EC%8A%A4%ED%80%98%EC%96%B4-bf6akhdp6wgx/",
+    "groups": [
+      131
+    ],
+    "name": "아식스 양주 LF스퀘어",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 양주시 평화로 1593 (회정동)",
+      "addressLocality": "양주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.8313923302011,
+    "longitude": 127.052291874895,
+    "phone": ""
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%82%B9%EC%BD%A9%ED%81%AC%EB%9E%A9-%EC%94%A8%ED%91%B8%EB%93%9C-9ucdv46infmr/",
+    "groups": [
+      133
+    ],
+    "name": "킹콩크랩&씨푸드",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 화성시 송산면 화성로 496",
+      "addressLocality": "화성시 만세구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2111360449075,
+    "longitude": 126.743271313077,
+    "phone": "050425466410"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EB%93%9C%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-ne38uha9p8nx/",
+    "groups": [
+      133,
+      216,
+      222
+    ],
+    "name": "월드클래스 축구센터",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 화성시 봉담읍 분천길95번길 53",
+      "addressLocality": "화성시 효행구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.1994088344844,
+    "longitude": 126.959215099234,
+    "phone": "050405532629"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8F%89%ED%83%9Djs%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-3ns7uuq3tbpj/",
+    "groups": [
+      135
+    ],
+    "name": "평택JS유소년축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 포승읍 불당길 3",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 36.985790591674586,
+    "longitude": 126.87094699806828,
+    "phone": "050446471399"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8A%B8%EB%9D%BC%EC%9D%B4%EC%BD%94%EC%96%B4-%EB%B3%B5%EC%8B%B1-sw5b4szcxzt7/",
+    "groups": [
+      142
+    ],
+    "name": "트라이코어 복싱",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 포천시 소흘읍 봉솔로3길 17",
+      "addressLocality": "포천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.8272499958086,
+    "longitude": 127.143404582962,
+    "phone": "050895963026"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%AF%B8%EB%AF%B8%EC%BD%98%EC%82%AC-bpfe6hdsxbyj/",
+    "groups": [
+      142
+    ],
+    "name": "미미콘사",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 포천시 호국로917번길 45-1(설운동)",
+      "addressLocality": "포천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.8483968855815,
+    "longitude": 127.157257003597,
+    "phone": "050446483939"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%8A%A4%ED%83%80%EB%B2%85%EC%8A%A4-%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%A0%EA%B3%A1dt%EC%A0%90-x78sw64xf496/",
+    "groups": [
+      145
+    ],
+    "name": "스타벅스 의정부신곡DT점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기 의정부시 회룡로 269 (신곡동)",
+      "addressLocality": "의정부시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.726826,
+    "longitude": 127.064015,
+    "phone": "15223232"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%9C%EC%9A%B0%EB%A6%AC%EB%8F%85%EC%84%9C%ED%86%A0%EB%A1%A0%EB%85%BC%EC%88%A0-%EC%9D%98%EC%A0%95%EB%B6%80%EC%8B%A0%EA%B3%A12%EB%8F%99%EB%8F%85%EC%84%9C%EA%B5%90%EC%8B%A4-k1fk1f7ksc68/",
+    "groups": [
+      145
+    ],
+    "name": "한우리독서토론논술 의정부신곡2동독서교실",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 의정부시 장금로 50 (신곡동)",
+      "addressLocality": "의정부시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.7418731151811,
+    "longitude": 127.059998228441,
+    "phone": "0318402963"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%8B%B8%EC%BB%A4%EC%8A%A4%ED%86%A0%EB%A6%AC-mgm1vgg7y8fz/",
+    "groups": [
+      149
+    ],
+    "name": "싸커스토리 산내센터",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 파주시 청암로17번길 43 (목동동)",
+      "addressLocality": "파주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.7297096919009,
+    "longitude": 126.735512648139,
+    "phone": "050425392042"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EB%A7%88fc-dakimfauzt59/",
+    "groups": [
+      150
+    ],
+    "name": "오마FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산서구 가좌로 14-13 (가좌동)",
+      "addressLocality": "고양시 일산서구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.6911733270567,
+    "longitude": 126.723564624385,
+    "phone": "010501111110"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%97%90%ED%94%84%EC%94%A8%ED%8C%8C%EC%A3%BC%EC%A3%BC%EB%8B%88%EC%96%B4fc%ED%8C%8C%EC%A3%BC%EC%A3%BC%EB%8B%88%EC%96%B4-%ED%92%8B%EC%82%B4%EC%9E%A5-amez2xufq57q/",
+    "groups": [
+      153
+    ],
+    "name": "에프씨파주주니어FC파주주니어&풋살장",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 파주시 문산읍 임진나루길 344-12",
+      "addressLocality": "파주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.8783246221118,
+    "longitude": 126.791266582796,
+    "phone": "050425455587"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/fsfc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-vjhtop8ebykv/",
+    "groups": [
+      157,
+      163
+    ],
+    "name": "FSFC축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 소사구 연동로132번길 3 (옥길동)",
+      "addressLocality": "부천시 소사구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4733962180965,
+    "longitude": 126.824744140304,
+    "phone": "050895924934"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-%EC%9E%A5%EB%8B%B9%ED%8F%B0-4z56j4usvid3/",
+    "groups": [
+      159
+    ],
+    "name": "휴대폰성지 장당폰",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 청원로 1200 (이충동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.05192274958497,
+    "longitude": 127.05617491608106,
+    "phone": "050895993405"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%98%A4%EB%A1%B1%EC%8A%A4%ED%8F%AC%EB%A0%89%EC%8A%A4-%EC%84%9C%EC%B4%88%EC%A0%90-y846sfm28uf1/",
+    "groups": [
+      160
+    ],
+    "name": "코오롱스포렉스 서초점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "서울특별시 서초구 서초대로70길 32 (서초동, 코오롱스포렉스)",
+      "addressLocality": "서초구",
+      "addressRegion": "서울특별시"
+    },
+    "latitude": 37.4939058491626,
+    "longitude": 127.023431961533,
+    "phone": "050405550247"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EC%96%91%EC%A3%BC%EB%8B%88%EC%96%B4fc-1p8xtqw432zj/",
+    "groups": [
+      164
+    ],
+    "name": "고양주니어FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산서구 대수길 3-13 (대화동)",
+      "addressLocality": "고양시 일산서구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.6723199767834,
+    "longitude": 126.737330127509,
+    "phone": "050406529980"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8A%B8%EB%9E%99%EB%A7%A8%EA%B3%A8%ED%94%84%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4-%EC%88%98%EC%9B%90%EC%82%BC%EC%84%B1-bcoi3av31bei/",
+    "groups": [
+      165
+    ],
+    "name": "트랙맨골프스튜디오 수원삼성",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 수원시 영통구 삼성로168번길 38 (매탄동)",
+      "addressLocality": "수원시 영통구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2586557450131,
+    "longitude": 127.058648894316,
+    "phone": "050430439479"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%81%EC%96%B4-%ED%9A%8C%ED%99%94-%ED%95%99%EC%9B%90-r111u65uq24i/",
+    "groups": [
+      165
+    ],
+    "name": "컬컴 수원점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 수원시 권선구 권선로 472(세류동)",
+      "addressLocality": "수원시 권선구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2637873477413,
+    "longitude": 127.002832252884,
+    "phone": "050405482125"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%96%A5%EB%82%A8%EC%97%90%ED%94%84%EC%8B%9C-932di58hudpd/",
+    "groups": [
+      171
+    ],
+    "name": "향남에프시",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 화성시 향남읍 서봉로115번길 89-4",
+      "addressLocality": "화성시 만세구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.1078685898206,
+    "longitude": 126.920826932791,
+    "phone": "050430431659"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%9D%EC%B2%9C%EC%8A%A4%ED%8F%AC%EC%B8%A0-npat78152s1a/",
+    "groups": [
+      172
+    ],
+    "name": "석천스포츠",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 의정부시 의정로40번길 11 석천스포츠",
+      "addressLocality": "의정부시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.7366102510551,
+    "longitude": 127.03573749503,
+    "phone": "050425373286"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8F%89%ED%83%9D%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-saae8az2yrp9/",
+    "groups": [
+      174
+    ],
+    "name": "평택유나이티드",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 비전3로 167-41 (죽백동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.0098364113346,
+    "longitude": 127.11864992865,
+    "phone": "050405541607"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8B%B0%EC%98%A4%EC%8A%A4-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-tve9wakk1fh6/",
+    "groups": [
+      175
+    ],
+    "name": "티오스 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "강원특별자치도 춘천시 송암길 17-9 (송암동)",
+      "addressLocality": "춘천시",
+      "addressRegion": "강원특별자치도"
+    },
+    "latitude": 37.8507797932355,
+    "longitude": 127.689564943956,
+    "phone": "16009346"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%8D%94%EC%97%90%EC%8A%A4%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-c8awm13cq9ds/",
+    "groups": [
+      175
+    ],
+    "name": "더에스축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 미추홀구 인주대로 311 선창빌딩",
+      "addressLocality": "미추홀구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4522311573892,
+    "longitude": 126.671087200782,
+    "phone": "050431334541"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A9%94%EC%9D%B4%EC%A0%80-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-a3vtd8ns8ijv/",
+    "groups": [
+      176
+    ],
+    "name": "메이저 유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "충청남도 천안시 동남구 신흥2길 72 (신방동)",
+      "addressLocality": "천안시 동남구",
+      "addressRegion": "충청남도"
+    },
+    "latitude": 36.77989144699411,
+    "longitude": 127.11910178028909,
+    "phone": "050713132752"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%AA%A8%EB%A8%BC%ED%8A%B8-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-xydyb4mrbs9m/",
+    "groups": [
+      179
+    ],
+    "name": "모먼트 축구교실",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 의정부시 거북로4번길 9 (금오동)",
+      "addressLocality": "의정부시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.75025745103426,
+    "longitude": 127.05985413781359,
+    "phone": "050405537436"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%8F%AC%EC%A3%BC%EB%8B%88%EC%96%B4-%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-2pgosc73ba98/",
+    "groups": [
+      185
+    ],
+    "name": "김포주니어 풋볼클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 김포시 풍무로 25 (풍무동)",
+      "addressLocality": "김포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.59793450994156,
+    "longitude": 126.72016475109433,
+    "phone": "0319980789"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%82%B0-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-%ED%94%84%EB%A6%AC%EB%AF%B8%EC%96%B4fc-8y2mjzha4tx5/",
+    "groups": [
+      186
+    ],
+    "name": "일산 축구교실 프리미어FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산서구 일산로 555(일산동)",
+      "addressLocality": "고양시 일산서구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.67807491178987,
+    "longitude": 126.766201983148,
+    "phone": "050425356742"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%82%B0-%ED%9C%B4%EB%8C%80%ED%8F%B0%EC%84%B1%EC%A7%80-8rr4i8cqrsj8/",
+    "groups": [
+      186
+    ],
+    "name": "일산 휴대폰성지",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산동구 무궁화로 32-34 (장항동)",
+      "addressLocality": "고양시 일산동구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.661624783378194,
+    "longitude": 126.768541232056,
+    "phone": "050895998483"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-1qo4c9oieryz/",
+    "groups": [
+      187
+    ],
+    "name": "오포유소년축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광주시 세피내길 54-7 (고산동)",
+      "addressLocality": "광주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3741290580145,
+    "longitude": 127.242185803181,
+    "phone": "050405293209"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0%EC%84%B8%EA%B5%90fcu12-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%8C%80%ED%98%95%ED%92%8B%EC%82%B4%EC%9E%A5-ff522ghezgis/?in=%EA%B0%88%EA%B3%B6%EB%8F%99-4685",
+    "groups": [
+      188,
+      225,
+      239
+    ],
+    "name": "오산세교FCU12 축구클럽 대형풋살장",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 오산시 서녘말길42번길 24 (서동)",
+      "addressLocality": "오산시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.153629862088,
+    "longitude": 127.03145208366,
+    "phone": "050425462732"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0%EC%84%B8%EA%B5%90fcu12-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%8C%80%ED%98%95%ED%92%8B%EC%82%B4%EC%9E%A5-ff522ghezgis/",
+    "groups": [
+      188,
+      225,
+      239
+    ],
+    "name": "오산세교FCU12 축구클럽 대형풋살장",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 오산시 서녘말길42번길 24 (서동)",
+      "addressLocality": "오산시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.153629862088,
+    "longitude": 127.03145208366,
+    "phone": "050425462732"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0%EC%84%B8%EA%B5%90fc-6xxsfhrosbi9/",
+    "groups": [
+      188
+    ],
+    "name": "오산세교FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 오산시 서녘말길42번길 24 (서동)",
+      "addressLocality": "오산시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.153629862088,
+    "longitude": 127.03145208366,
+    "phone": "050425459148"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0-%EC%9C%84%EB%84%88-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-69t15kiaoiry/",
+    "groups": [
+      188,
+      225,
+      239
+    ],
+    "name": "오산 위너 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 오산시 성호대로 264 (부산동)",
+      "addressLocality": "오산시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.1480826216981,
+    "longitude": 127.091019159176,
+    "phone": "050405315624"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%A7%90%EC%9B%90%ED%9C%98%ED%8A%B8%EB%8B%88%EC%8A%A4%EC%9E%A5%EA%B8%B0%EC%A0%90-xve4zbf18ii4/",
+    "groups": [
+      190
+    ],
+    "name": "짐원휘트니스장기점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 김포시 김포한강1로51번길 34 (장기동)",
+      "addressLocality": "김포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.64416482877627,
+    "longitude": 126.66678904755072,
+    "phone": "01029269679"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%8F%AC-%ED%94%84%EB%9D%BC%EC%9E%84-%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EC%9E%A5%EA%B8%B0%EC%A0%90-36dqz9e3mgfj/",
+    "groups": [
+      190,
+      226,
+      255
+    ],
+    "name": "김포 프라임 유소년 축구클럽 장기점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 김포시 김포한강2로23번길 70 (장기동)",
+      "addressLocality": "김포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.6402660078103,
+    "longitude": 126.680144970809,
+    "phone": "050425478725"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC-%EC%94%A8%EC%94%A8%ED%81%B4%EB%9D%BC%EC%93%B0-yrjsnnq449y3/",
+    "groups": [
+      193
+    ],
+    "name": "주식회사 씨씨클라쓰",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 만안구 만안로 210 (안양동)",
+      "addressLocality": "안양시 만안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.399670698745716,
+    "longitude": 126.92395827109557,
+    "phone": ""
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%B0%B0%EB%93%9C%EB%AF%BC%ED%84%B4%EB%9D%BC%EC%BC%93%EC%A0%84%EB%AC%B8%EC%A0%90-%EB%B9%85%ED%84%B0-%EA%B2%BD%EA%B8%B0%EA%B4%91%EC%A3%BC%EC%A0%90-qvhsxkovhe4y/",
+    "groups": [
+      195
+    ],
+    "name": "배드민턴라켓전문점 빅터 경기광주점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 광주시 고불로 43-1 (장지동)",
+      "addressLocality": "광주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3931299140702,
+    "longitude": 127.233028896648,
+    "phone": "050893069027"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%A0%9C%EC%9D%B4%EC%97%90%EC%8A%A4%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD%ED%8F%89%ED%83%9D%EC%A0%90-2hkhd48pphxs/",
+    "groups": [
+      197
+    ],
+    "name": "제이에스풋볼클럽평택점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 세교7길 44 (세교동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.00577810808845,
+    "longitude": 127.08903052435325,
+    "phone": ""
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%81%B4%EB%9D%BC%EC%9D%B4%EB%B0%8D-%ED%8A%B8%EB%A6%AC%ED%81%B4-no1zyai4pjxt/",
+    "groups": [
+      199
+    ],
+    "name": "클라이밍 트리클",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안산시 단원구 화랑로 402 (고잔동)",
+      "addressLocality": "안산시 단원구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3207552346417,
+    "longitude": 126.832421355757,
+    "phone": "050425424765"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%8F%ACgfa-wvjs8933np8m/",
+    "groups": [
+      200
+    ],
+    "name": "김포GFA",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 김포시 양촌읍 석모로95번길 26",
+      "addressLocality": "김포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.6515481480574,
+    "longitude": 126.640078489539,
+    "phone": "050895963949"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%88%EC%96%91%EC%82%BC%EC%82%B0-%EB%AC%B4%EC%97%90%ED%83%80%EC%9D%B4-%ED%82%A5%EB%B3%B5%EC%8B%B1-7ebsiw9ejkse/",
+    "groups": [
+      202
+    ],
+    "name": "안양삼산 무에타이 킥복싱",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 동안구 관악대로 296 다산빌딩 4층",
+      "addressLocality": "안양시 동안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4024609601237,
+    "longitude": 126.955822621957,
+    "phone": "050440999535"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%99%A9%ED%9B%84%EC%95%BD%EC%86%90%ED%85%8C%EB%9D%BC%ED%94%BC-awk46398bpbt/",
+    "groups": [
+      202
+    ],
+    "name": "황후약손테라피",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 만안구 병목안로 7(안양동)",
+      "addressLocality": "안양시 만안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3993452501286,
+    "longitude": 126.919601675606,
+    "phone": "050893085543"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A3%A8%EC%9D%B4%EA%B9%8C%EC%8A%A4%ED%85%94-%EC%95%88%EC%96%91%EC%97%AD-bcpw9293dkw1/",
+    "groups": [
+      202
+    ],
+    "name": "루이까스텔 안양역",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 만안구 안양로 303 (안양동)",
+      "addressLocality": "안양시 만안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.3987966098124,
+    "longitude": 126.920790701382,
+    "phone": "050893073990"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%88%98%EC%9B%90fc-zjnce433to1w/",
+    "groups": [
+      203,
+      209,
+      252
+    ],
+    "name": "서수원FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 수원시 권선구 금곡로 219 (금곡동)",
+      "addressLocality": "수원시 권선구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2750009452322,
+    "longitude": 126.954079196941,
+    "phone": "050425463016"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%81%B0%EA%B3%A8-%EB%B3%B4%EB%A6%AC%EB%B0%A5-%EC%B9%BC%EA%B5%AD%EC%88%98-p9xpi9tpswr8/",
+    "groups": [
+      206
+    ],
+    "name": "큰골 보리밥 칼국수",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 양평군 서종면 북한강로 1161",
+      "addressLocality": "양평군",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.636102809629,
+    "longitude": 127.365440255276,
+    "phone": "0317712526"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EA%B3%84%EB%A1%9C%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-ymfxw2c2i2hz/",
+    "groups": [
+      210,
+      216,
+      260
+    ],
+    "name": "세계로풋볼클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 이천시 부발읍 황무로 2037-10",
+      "addressLocality": "이천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2427895,
+    "longitude": 127.5122792,
+    "phone": "0316368800"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%B8%94%EB%A3%A8%ED%81%AC%EB%A0%88%ED%8E%98-%EC%9D%B4%EC%B2%9C%EB%B3%B8%EC%A0%90-fviqkmnv2y9g/",
+    "groups": [
+      210
+    ],
+    "name": "블루크레페 이천본점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 이천시 이섭대천로1217번길 6",
+      "addressLocality": "이천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.279152,
+    "longitude": 127.446538,
+    "phone": ""
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%B9%B4%ED%8E%98%ED%96%89%EB%B3%B5-%EB%A1%9C%EC%8A%A4%ED%84%B0%EB%A6%AC%EC%B9%B4%ED%8E%98-xwwzvc87sydk/",
+    "groups": [
+      210
+    ],
+    "name": "카페행복(로스터리카페)",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 이천시 향교로 51(창전동)",
+      "addressLocality": "이천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2848296599947,
+    "longitude": 127.443140011644,
+    "phone": "050425462643"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%BD%94%EC%9D%B8%ED%99%80%EB%A6%AD-%EC%BD%94%EC%9D%B8%EB%85%B8%EB%9E%98%EC%97%B0%EC%8A%B5%EC%9E%A5-%EC%9D%B4%EC%B2%9C%EC%A6%9D%ED%8F%AC%EC%A0%90-imzfezgx1vd4/",
+    "groups": [
+      210
+    ],
+    "name": "코인홀릭 코인노래연습장 이천증포점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 이천시 이섭대천로 1431 (증포동)",
+      "addressLocality": "이천시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.2955638282187,
+    "longitude": 127.456743005423,
+    "phone": "01027046690"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8A%A4%ED%8F%AC%ED%8A%B8%EB%9E%99%EC%8A%A4-fe1a9tx3qa4d/",
+    "groups": [
+      213
+    ],
+    "name": "남양주스포트랙스",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 남양주시 경춘로 764 (일패동)",
+      "addressLocality": "남양주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.6258813249966,
+    "longitude": 127.190468553132,
+    "phone": "050895915232"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B5%B0%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-3da1r92hy8r6/",
+    "groups": [
+      219,
+      224
+    ],
+    "name": "군포유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 군포시 오금로 71(금정동)",
+      "addressLocality": "군포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.355298828612234,
+    "longitude": 126.93532885771144,
+    "phone": "050440991733"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9D%B8%EB%8C%80-%EB%A6%AC%EB%8D%94-%EC%9C%A0%EB%8F%84%EC%A7%90-qqk64xuyxn2i/",
+    "groups": [
+      221
+    ],
+    "name": "용인대 리더 유도짐",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 서구 원당대로 850 (당하동)",
+      "addressLocality": "검단구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.593297000803986,
+    "longitude": 126.69583849226665,
+    "phone": "050425474029"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9D%B8%EB%8C%80%EA%B0%80%EC%98%A8%ED%83%9C%EA%B6%8C%EB%8F%84-ofebg2ae9qe9/",
+    "groups": [
+      221
+    ],
+    "name": "용인대가온태권도",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 중구 하늘달빛로 84 (중산동)",
+      "addressLocality": "영종구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4867611463035,
+    "longitude": 126.558137572426,
+    "phone": "0327471780"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B5%B0%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-1803037/",
+    "groups": [
+      224
+    ],
+    "name": "군포유소년 축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 군포시 오금로 71(금정동)",
+      "addressLocality": "군포시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.355298828612234,
+    "longitude": 126.93532885771144,
+    "phone": "050440991733"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%9D%BC%EC%9D%B4%EC%B9%B8%EC%A7%90-%ED%97%AC%EC%8A%A4-pt-%ED%95%84%EB%9D%BC-9tnap2b96d16/",
+    "groups": [
+      224
+    ],
+    "name": "라이칸짐 헬스&PT&필라",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "인천광역시 연수구 청능대로 75 (청학동)",
+      "addressLocality": "연수구",
+      "addressRegion": "인천광역시"
+    },
+    "latitude": 37.4156207109538,
+    "longitude": 126.674580538378,
+    "phone": "050893096336"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A5%B4%EB%85%B8%EC%BD%94%EB%A6%AC%EC%95%84-%ED%8F%89%EC%B4%8C%EB%8C%80%EB%A6%AC%EC%A0%90-%EC%9C%A4%EC%A2%85%EA%B5%AD%EC%B0%A8%EC%9E%A5-q1xnszc4aav4/",
+    "groups": [
+      229
+    ],
+    "name": "르노코리아 평촌대리점 윤종국차장",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 안양시 동안구 관악대로 411 (관양동)",
+      "addressLocality": "안양시 동안구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.405109614417924,
+    "longitude": 126.96860486944195,
+    "phone": "050446493567"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%8A%A4%ED%84%B0fc-awd18k8m62fm/",
+    "groups": [
+      232
+    ],
+    "name": "마스터FC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 오정로211번길 73 (오정동, 효행복마을아파트)",
+      "addressLocality": "부천시 오정구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.52971022140067,
+    "longitude": 126.78081002721281,
+    "phone": "050405465954"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%8A%A4%ED%84%B0fc-%EC%B6%95%EA%B5%AC-%ED%81%B4%EB%9F%BD-%EC%86%A1%EB%82%B4%EC%A0%90-rpnpqwbcdum7/",
+    "groups": [
+      232
+    ],
+    "name": "마스터FC 축구 클럽 송내점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 부천시 소사구 경인로117번길 10 (송내동)",
+      "addressLocality": "부천시 소사구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4844777487866,
+    "longitude": 126.76895454323,
+    "phone": "050713948322"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%8A%A4%ED%84%B0fc-%EC%B6%95%EA%B5%AC-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-%EC%8B%9C%ED%9D%A5%EB%8C%80%EC%95%BC%EC%A0%90-kttmpv349t1m/",
+    "groups": [
+      232
+    ],
+    "name": "마스터FC 축구 아카데미 시흥대야점",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 시흥시 소래산길 28 (대야동)",
+      "addressLocality": "시흥시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.4498069357012,
+    "longitude": 126.786500829496,
+    "phone": "050713618326"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%B4%EA%B0%95%EA%B8%B8%EC%B9%BC%EA%B5%AD%EC%88%98-6h12gcy32jz9/",
+    "groups": [
+      239
+    ],
+    "name": "이강길칼국수",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 오산시 수청로50번길 59-10 (내삼미동)",
+      "addressLocality": "오산시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.175648866264,
+    "longitude": 127.056558129913,
+    "phone": "050405314960"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%82%B0jfc-i4ahfo3tmxm5/",
+    "groups": [
+      241
+    ],
+    "name": "일산JFC",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 고양시 일산동구 일산로 196 (마두동)",
+      "addressLocality": "고양시 일산동구",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.65390909788369,
+    "longitude": 126.79069874276178,
+    "phone": "050713204813"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BCaafc%ED%98%84%EB%8C%80%EC%95%84%EC%9A%B8%EB%A0%9B-v5ovqng677fa/",
+    "groups": [
+      242
+    ],
+    "name": "남양주AAFC현대아울렛",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 남양주시 다산순환로 50-22 (다산동)",
+      "addressLocality": "남양주시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.61527570850854,
+    "longitude": 127.15317697451209,
+    "phone": "050440995428"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9A%A9%EC%9D%B4fc%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-s5n2jqo81fkb/",
+    "groups": [
+      247
+    ],
+    "name": "용이FC유소년축구클럽",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 현촌5길 15-8 (용이동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 36.9979624182315,
+    "longitude": 127.132849561073,
+    "phone": "050895949828"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%84%EB%9D%BC%ED%85%8C%EC%8A%A4-%EC%B9%BC%EB%A6%AC%EC%A7%80-%ED%8F%89%ED%83%9D%EC%A0%90-pt-spgb1ffzz6nu/",
+    "groups": [
+      247
+    ],
+    "name": "필라테스 칼리지 평택점 PT",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 경기대로 1286 (이충동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.0598510233459,
+    "longitude": 127.064983798275,
+    "phone": "050446425795"
+  },
+  {
+    "url": "https://www.daangn.com/kr/local-profile/%EC%A3%BC%EC%8B%9D%ED%9A%8C%EC%82%AC-%EB%B2%A0%EC%8A%A4%ED%8A%B8%EC%9B%90-zxrzpmo514u7/",
+    "groups": [
+      258
+    ],
+    "name": "주식회사 베스트원 ",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "streetAddress": "경기도 평택시 경기대로 945(장당동)",
+      "addressLocality": "평택시",
+      "addressRegion": "경기도"
+    },
+    "latitude": 37.0341037131402,
+    "longitude": 127.069576005728,
+    "phone": "0316661000"
+  }
+]

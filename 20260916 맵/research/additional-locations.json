@@ -1,0 +1,722 @@
+{
+  "2": {
+    "address": "인천광역시 남동구 앵고개로 680 (고잔동)",
+    "venue": "남동구LJ축구클럽",
+    "lat": 37.3888780522404,
+    "lng": 126.713322399481,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "010-4026-8828",
+    "phoneType": "클럽 공개 문의번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EA%B5%AClj%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-6yyqvmw3gb6y/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EA%B5%AClj%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-6yyqvmw3gb6y/",
+    "note": "클럽 직접 등록 프로필의 앵고개로 680을 반영했습니다. 남촌동로의 과거 주소와 구분해 주세요."
+  },
+  "17": {
+    "address": "인천광역시 서구 봉수대로 1154-2 (백석동)",
+    "venue": "리맨즈FC축구클럽",
+    "lat": 37.5797507299504,
+    "lng": 126.663728246887,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0527-5677",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EB%A7%A8%EC%A6%88fc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-79w2zk8h7mep/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A6%AC%EB%A7%A8%EC%A6%88fc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-79w2zk8h7mep/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "45": {
+    "address": "인천광역시 미추홀구 한나루로 349(학익동)",
+    "venue": "포그축구클럽 P.O.G",
+    "lat": 37.43923155740637,
+    "lng": 126.66178449546052,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "032-710-4940",
+    "phoneType": "클럽 상담번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EA%B7%B8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-p-o-g-413ydset1xkf/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8F%AC%EA%B7%B8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-p-o-g-413ydset1xkf/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "52": {
+    "address": "서울특별시 관악구 신림로29길 8 (신림동, 신림현대아파트)",
+    "venue": "SNFC축구클럽_관악점",
+    "lat": 37.4755685048005,
+    "lng": 126.932811143723,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "010-2824-9229",
+    "phoneType": "클럽 공개 문의번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/snfc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EA%B4%80%EC%95%85%EC%A0%90-kobaepwttm1g/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/snfc%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EA%B4%80%EC%95%85%EC%A0%90-kobaepwttm1g/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "69": {
+    "address": "인천광역시 남동구 용천로 12 (구월동)",
+    "venue": "남동유나이티드",
+    "lat": 37.45050803356018,
+    "lng": 126.71439408623843,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-3043-3282",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-k7cg9rgheavy/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EB%8F%99%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-k7cg9rgheavy/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "82": {
+    "address": "서울특별시 영등포구 영등포로30길 9 (당산동1가)",
+    "venue": "애플라인드fc",
+    "lat": 37.51976786323706,
+    "lng": 126.89992074983148,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-4646-5715",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%95%A0%ED%94%8C%EB%9D%BC%EC%9D%B8%EB%93%9Cfc-d77bj5gvf1up/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%A0%ED%94%8C%EB%9D%BC%EC%9D%B8%EB%93%9Cfc-d77bj5gvf1up/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "85": {
+    "address": "인천광역시 연수구 청능대로 93 (청학동)",
+    "venue": "두팍축구센터",
+    "lat": 37.41423525128079,
+    "lng": 126.67558484854885,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0508-9304-2466",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%91%90%ED%8C%8D%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-vnnqw6yojivt/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%91%90%ED%8C%8D%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-vnnqw6yojivt/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "90": {
+    "address": "인천광역시 계양구 경명대로1114번길 26(계산동)",
+    "venue": "계양구 인천안남축구클럽",
+    "lat": 37.5412093955597,
+    "lng": 126.732401708731,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-4098-1865",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EA%B3%84%EC%96%91%EA%B5%AC-%EC%9D%B8%EC%B2%9C%EC%95%88%EB%82%A8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-dvcef7aq2n5j/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B3%84%EC%96%91%EA%B5%AC-%EC%9D%B8%EC%B2%9C%EC%95%88%EB%82%A8%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-dvcef7aq2n5j/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "118": {
+    "address": "경기도 시흥시 은계번영길 27 (은행동)",
+    "venue": "풋볼아이 축구교실",
+    "lat": 37.4365348025806,
+    "lng": 126.803959592201,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-2544-6892",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%ED%92%8B%EB%B3%BC%EC%95%84%EC%9D%B4-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-gz76tcrg2rsv/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%ED%92%8B%EB%B3%BC%EC%95%84%EC%9D%B4-%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4-gz76tcrg2rsv/",
+    "note": "공개된 지점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "121": {
+    "address": "경기도 의왕시 백운로 545 (학의동)",
+    "venue": "안양AFA 축구 아카데미",
+    "lat": 37.384398656926,
+    "lng": 126.998388691865,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-2536-1466",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%95%88%EC%96%91afa-%EC%B6%95%EA%B5%AC-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-6esagu1nf1j8/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%95%88%EC%96%91afa-%EC%B6%95%EA%B5%AC-%EC%95%84%EC%B9%B4%EB%8D%B0%EB%AF%B8-6esagu1nf1j8/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "127": {
+    "address": "경기도 하남시 미사강변대로34번길 90 (풍산동)",
+    "venue": "하남유소년축구클럽 미사점",
+    "lat": 37.55647639643963,
+    "lng": 127.18842768965867,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "031-794-5018",
+    "phoneType": "클럽 공개 문의번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%ED%95%98%EB%82%A8%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%AF%B8%EC%82%AC%EC%A0%90-5y1f1q3yxahw/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%ED%95%98%EB%82%A8%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%AF%B8%EC%82%AC%EC%A0%90-5y1f1q3yxahw/",
+    "note": "공개된 지점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "149": {
+    "address": "경기도 파주시 청암로17번길 43 (목동동)",
+    "venue": "싸커스토리 산내센터",
+    "lat": 37.7297096919009,
+    "lng": 126.735512648139,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-2539-2042",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%8B%B8%EC%BB%A4%EC%8A%A4%ED%86%A0%EB%A6%AC-mgm1vgg7y8fz/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%8B%B8%EC%BB%A4%EC%8A%A4%ED%86%A0%EB%A6%AC-mgm1vgg7y8fz/",
+    "note": "공개된 지점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "164": {
+    "address": "경기도 고양시 일산서구 대수길 3-13 (대화동)",
+    "venue": "고양주니어FC",
+    "lat": 37.6723199767834,
+    "lng": 126.737330127509,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0652-9980",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EC%96%91%EC%A3%BC%EB%8B%88%EC%96%B4fc-1p8xtqw432zj/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B3%A0%EC%96%91%EC%A3%BC%EB%8B%88%EC%96%B4fc-1p8xtqw432zj/",
+    "note": "공개된 지점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "171": {
+    "address": "경기도 화성시 향남읍 서봉로115번길 89-4",
+    "venue": "향남에프시",
+    "lat": 37.1078685898206,
+    "lng": 126.920826932791,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-3043-1659",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%ED%96%A5%EB%82%A8%EC%97%90%ED%94%84%EC%8B%9C-932di58hudpd/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%ED%96%A5%EB%82%A8%EC%97%90%ED%94%84%EC%8B%9C-932di58hudpd/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "174": {
+    "address": "경기도 평택시 비전3로 167-41 (죽백동)",
+    "venue": "평택유나이티드",
+    "lat": 37.0098364113346,
+    "lng": 127.11864992865,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0554-1607",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%ED%8F%89%ED%83%9D%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-saae8az2yrp9/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%ED%8F%89%ED%83%9D%EC%9C%A0%EB%82%98%EC%9D%B4%ED%8B%B0%EB%93%9C-saae8az2yrp9/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "185": {
+    "address": "경기도 김포시 풍무로 25 (풍무동)",
+    "venue": "김포주니어 풋볼클럽",
+    "lat": 37.59793450994156,
+    "lng": 126.72016475109433,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "031-998-0789",
+    "phoneType": "클럽 공개 문의번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%8F%AC%EC%A3%BC%EB%8B%88%EC%96%B4-%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-2pgosc73ba98/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B9%80%ED%8F%AC%EC%A3%BC%EB%8B%88%EC%96%B4-%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-2pgosc73ba98/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "187": {
+    "address": "경기도 광주시 세피내길 54-7 (고산동)",
+    "venue": "오포유소년축구클럽",
+    "lat": 37.3741290580145,
+    "lng": 127.242185803181,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0529-3209",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-1qo4c9oieryz/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-1qo4c9oieryz/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "188": {
+    "address": "경기도 오산시 서녘말길42번길 24 (서동)",
+    "venue": "오산세교FCU12 축구클럽 대형풋살장",
+    "lat": 37.153629862088,
+    "lng": 127.03145208366,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-2546-2732",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0%EC%84%B8%EA%B5%90fcu12-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%8C%80%ED%98%95%ED%92%8B%EC%82%B4%EC%9E%A5-ff522ghezgis/?in=%EA%B0%88%EA%B3%B6%EB%8F%99-4685",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%98%A4%EC%82%B0%EC%84%B8%EA%B5%90fcu12-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-%EB%8C%80%ED%98%95%ED%92%8B%EC%82%B4%EC%9E%A5-ff522ghezgis/?in=%EA%B0%88%EA%B3%B6%EB%8F%99-4685",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "209": {
+    "address": "경기도 수원시 권선구 금곡로 219 (금곡동)",
+    "venue": "서수원FC",
+    "lat": 37.2750009452322,
+    "lng": 126.954079196941,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-2546-3016",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%88%98%EC%9B%90fc-zjnce433to1w/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%9C%EC%88%98%EC%9B%90fc-zjnce433to1w/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "210": {
+    "address": "경기도 이천시 부발읍 황무로 2037-10",
+    "venue": "세계로풋볼클럽",
+    "lat": 37.2427895,
+    "lng": 127.5122792,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "031-636-8800",
+    "phoneType": "클럽 공개 문의번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EA%B3%84%EB%A1%9C%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-ymfxw2c2i2hz/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%84%B8%EA%B3%84%EB%A1%9C%ED%92%8B%EB%B3%BC%ED%81%B4%EB%9F%BD-ymfxw2c2i2hz/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "213": {
+    "address": "경기도 남양주시 경춘로 764 (일패동)",
+    "venue": "남양주스포트랙스",
+    "lat": 37.6258813249966,
+    "lng": 127.190468553132,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0508-9591-5232",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8A%A4%ED%8F%AC%ED%8A%B8%EB%9E%99%EC%8A%A4-fe1a9tx3qa4d/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BC%EC%8A%A4%ED%8F%AC%ED%8A%B8%EB%9E%99%EC%8A%A4-fe1a9tx3qa4d/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "216": {
+    "address": "경기도 화성시 봉담읍 분천길95번길 53",
+    "venue": "월드클래스 축구센터",
+    "lat": 37.1994088344844,
+    "lng": 126.959215099234,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0553-2629",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EB%93%9C%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-ne38uha9p8nx/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9B%94%EB%93%9C%ED%81%B4%EB%9E%98%EC%8A%A4-%EC%B6%95%EA%B5%AC%EC%84%BC%ED%84%B0-ne38uha9p8nx/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "224": {
+    "address": "경기도 군포시 오금로 71(금정동)",
+    "venue": "군포유소년 축구클럽",
+    "lat": 37.355298828612234,
+    "lng": 126.93532885771144,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "031-398-7440",
+    "phoneType": "클럽 대표번호",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EA%B5%B0%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-3da1r92hy8r6/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EA%B5%B0%ED%8F%AC%EC%9C%A0%EC%86%8C%EB%85%84-%EC%B6%95%EA%B5%AC%ED%81%B4%EB%9F%BD-3da1r92hy8r6/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "232": {
+    "address": "경기도 부천시 오정로211번길 73 (오정동, 효행복마을아파트)",
+    "venue": "마스터FC",
+    "lat": 37.52971022140067,
+    "lng": 126.78081002721281,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-0546-5954",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%8A%A4%ED%84%B0fc-awd18k8m62fm/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%A7%88%EC%8A%A4%ED%84%B0fc-awd18k8m62fm/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "241": {
+    "address": "경기도 고양시 일산동구 일산로 196 (마두동)",
+    "venue": "일산JFC",
+    "lat": 37.65390909788369,
+    "lng": 126.79069874276178,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0507-1320-4813",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%82%B0jfc-i4ahfo3tmxm5/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EC%9D%BC%EC%82%B0jfc-i4ahfo3tmxm5/",
+    "note": "클럽이 공개한 소재지 기준입니다. 방문할 훈련 장소와 시간은 문의해 주세요."
+  },
+  "242": {
+    "address": "경기도 남양주시 다산순환로 50-22 (다산동)",
+    "venue": "남양주AAFC현대아울렛",
+    "lat": 37.61527570850854,
+    "lng": 127.15317697451209,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0504-4099-5428",
+    "phoneType": "문의 연결번호(당근)",
+    "sources": [
+      {
+        "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BCaafc%ED%98%84%EB%8C%80%EC%95%84%EC%9A%B8%EB%A0%9B-v5ovqng677fa/",
+        "label": "클럽 직접 등록 프로필 · 주소/문의"
+      }
+    ],
+    "url": "https://www.daangn.com/kr/local-profile/%EB%82%A8%EC%96%91%EC%A3%BCaafc%ED%98%84%EB%8C%80%EC%95%84%EC%9A%B8%EB%A0%9B-v5ovqng677fa/",
+    "note": "공개된 지점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "84": {
+    "address": "서울특별시 중랑구 봉화산로56길 99, 2층",
+    "venue": "JSSC스포츠클럽 사무국",
+    "phone": "010-2000-3098",
+    "phoneType": "클럽 대표번호",
+    "sources": [
+      {
+        "url": "https://sportsclub.sports.or.kr/club/jsscsportsclub",
+        "label": "공식 클럽 소개 · 문의"
+      }
+    ],
+    "note": "사무국 소재지입니다. 지도 좌표와 상봉팀 훈련 장소는 확인 중입니다."
+  },
+  "141": {
+    "phone": "031-676-0281",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/3910",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://piryong-e.goean.kr/piryong-e/lm/location/locationMapView.do?mi=3973",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "151": {
+    "phone": "031-573-8010",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/8683",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=c48a29da-5025-46a6-acee-04254d8e6bf2",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "189": {
+    "phone": "02-502-3007",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/7470",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.goeay.kr/gwacheon-e/",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "217": {
+    "phone": "031-799-1993",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/3570",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=51e96954-d529-4148-be86-f0d92f43b8f3",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "259": {
+    "phone": "031-774-9613",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/4024",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://yp-e.goeyp.kr/yp-e/main.do",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "261": {
+    "phone": "032-710-6017",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/1950",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://bcjw-e.goebc.kr/bcjw-e/main.do",
+        "label": "학교 공식 안내 · 전화"
+      }
+    ]
+  },
+  "1": {
+    "phone": "02-6379-6200",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/9166",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=af5a5dfd-e46d-4188-9c8b-dc2e27177b7b",
+        "label": "학교알리미 · 대표번호"
+      }
+    ],
+    "certified": true,
+    "certificationSource": "사용자 지정",
+    "certificationDate": "2026-09-16"
+  },
+  "24": {
+    "phone": "02-2247-0291",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/138",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=d0193204-a9ba-435e-8f28-61e3a4d7bc8e",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "29": {
+    "phone": "02-334-2410",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/2754",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=24bf7d46-c602-481c-8ce5-159f4efec83f",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "38": {
+    "phone": "02-793-2807",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/9601",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=0c318289-9e7b-4fb5-9bf2-053c6c589f69",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "93": {
+    "phone": "02-2091-6600",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/9252",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=b7b78991-2bbe-449f-b180-a6bb0a893371",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "100": {
+    "phone": "02-470-6354",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/5805",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=97f059c6-4a56-4abd-8faf-9bc716d77157",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "102": {
+    "phone": "02-848-8560",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://fsch.purpleo.co.kr/view/2718",
+        "label": "학교 소재지 · 공개 데이터"
+      },
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=ff0024b6-a1ad-43cb-bab1-7b4a2fa5877b",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "105": {
+    "address": "경기도 과천시 구리안로 75 김신욱축구교실",
+    "venue": "김신욱축구교실 본점",
+    "lat": 37.4165498,
+    "lng": 126.9948421,
+    "locationStatus": "verified",
+    "locationType": "클럽 소재지",
+    "phone": "0507-1418-5605",
+    "phoneType": "클럽 문의 연결번호",
+    "sources": [
+      {
+        "url": "https://place.udanax.org/p/1341121/%EA%B9%80%EC%8B%A0%EC%9A%B1%EC%B6%95%EA%B5%AC%EA%B5%90%EC%8B%A4%20%EB%B3%B8%EC%A0%90",
+        "label": "공개 업체 안내 · 주소/문의/좌표"
+      }
+    ],
+    "note": "본점 소재지 기준입니다. 해당 팀의 훈련 구장과 운영 지점을 문의해 주세요."
+  },
+  "98": {
+    "address": "인천광역시 서구 장고개로 384",
+    "venue": "가좌배수지 배드민턴장 내 사무실",
+    "phone": "032-564-7330",
+    "phoneType": "스포츠클럽 사무국",
+    "sources": [
+      {
+        "url": "https://sportsclub.sports.or.kr/club/issportsclub",
+        "label": "공식 클럽 소개 · 주소/문의"
+      }
+    ],
+    "note": "스포츠클럽 사무국 소재지입니다. 축구 훈련 장소와 지도 좌표는 확인 중입니다."
+  },
+  "67": {
+    "certified": true,
+    "certificationSource": "사용자 지정",
+    "certificationDate": "2026-09-16",
+    "aliases": [
+      "서울솔트FC",
+      "서울솔트",
+      "솔트FC"
+    ],
+    "address": "경기도 고양시 덕양구 서삼릉길 281",
+    "venue": "농협대학교 내 고양 PMP 스타디움",
+    "lat": 37.659252,
+    "lng": 126.870709,
+    "locationStatus": "verified",
+    "locationType": "훈련장",
+    "locationConfirmedBy": "사용자 제공",
+    "sources": [
+      {
+        "url": "https://www.plabfootball.com/match/161458",
+        "label": "PMP 스타디움 시설 안내 · 주소/좌표"
+      }
+    ],
+    "note": "서울솔트FC 훈련장은 사용자 제공 정보로 확인했습니다. 등록 권역은 서울이며 실제 훈련장은 고양시입니다."
+  }
+}

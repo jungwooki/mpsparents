@@ -1,0 +1,54 @@
+{
+  "source": "20260919 피지컬제안서/SportsMPS_피지컬장비_해석가이드_20260918.html",
+  "canvas": {
+    "widthPx": 1600,
+    "heightPx": 900,
+    "pptWidthIn": 13.333333,
+    "pptHeightIn": 7.5,
+    "pxToPt": 0.6
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "text": "#17181A",
+    "body": "#4B4D52",
+    "muted": "#697582",
+    "accent": "#FC582B",
+    "surface": "#F6F6F7",
+    "border": "#E4E5E8",
+    "accentSurface": "#FFF1EC",
+    "chartBlue": "#799BF4",
+    "chartGreen": "#4DA969",
+    "chartPurple": "#A6A1FB",
+    "chartYellow": "#E8B93E"
+  },
+  "font": {
+    "family": "A2Z",
+    "weights": [
+      400,
+      500,
+      700,
+      800
+    ]
+  },
+  "fontSizesPx": {
+    "cover": 64,
+    "title": 52,
+    "closing": 62,
+    "lead": 20,
+    "body": 17,
+    "cardTitle": 26,
+    "caption": 12
+  },
+  "spacingPx": {
+    "left": 70,
+    "right": 70,
+    "top": 43,
+    "bottom": 55,
+    "equipmentGap": 46
+  },
+  "radiusPx": {
+    "card": 25,
+    "product": 32,
+    "term": 20
+  }
+}

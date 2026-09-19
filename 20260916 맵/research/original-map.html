@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPS 인증 클럽 지도 | 서울·수도권</title>
+
+  <!-- Leaflet -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  ></script>
+
+  <style>
+    :root {
+      --mps: #FA4616;
+      --ink: #111827;
+      --muted: #6B7280;
+      --line: #E5E7EB;
+      --panel: rgba(255,255,255,0.96);
+      --football: #2563EB;
+      --team: #7C3AED;
+      --ballet: #DB2777;
+      --fitness: #059669;
+      --other: #4B5563;
+      --scheduled: #F59E0B;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body {
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                   "Noto Sans KR", "Segoe UI", sans-serif;
+      background: #F7F8FA;
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      height: 100vh;
+    }
+
+    .sidebar {
+      position: relative;
+      z-index: 1000;
+      height: 100vh;
+      background: var(--panel);
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand {
+      padding: 20px 20px 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+    }
+
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--mps);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(250, 70, 22, .22);
+    }
+
+    .brand h1 {
+      margin: 12px 0 4px;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: -0.04em;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .cert-chip {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--mps);
+      background: #FFF1EC;
+      border: 1px solid #FFD6C8;
+      border-radius: 999px;
+      padding: 6px 9px;
+      white-space: nowrap;
+    }
+
+    .controls {
+      padding: 14px 16px 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 12px 12px 38px;
+      font-size: 14px;
+      outline: none;
+      transition: .2s;
+    }
+
+    .search-wrap input:focus {
+      border-color: var(--mps);
+      box-shadow: 0 0 0 3px rgba(250,70,22,.10);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9CA3AF;
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: #4B5563;
+      border-radius: 999px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 750;
+      cursor: pointer;
+      transition: .18s;
+    }
+
+    .filter-btn:hover { transform: translateY(-1px); }
+    .filter-btn.active {
+      border-color: var(--mps);
+      background: #FFF1EC;
+      color: var(--mps);
+    }
+
+    .summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 18px 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .summary strong { color: var(--ink); }
+
+    .list {
+      overflow-y: auto;
+      padding: 0 10px 18px;
+    }
+
+    .club-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 13px 12px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .club-card:hover {
+      border-color: #D1D5DB;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(17,24,39,.07);
+    }
+
+    .club-card.active {
+      border-color: var(--mps);
+      box-shadow: 0 0 0 2px rgba(250,70,22,.09);
+    }
+
+    .club-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .club-name {
+      font-size: 14px;
+      font-weight: 850;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      flex: 0 0 auto;
+      padding: 4px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .badge.certified { background: #ECFDF5; color: #047857; }
+    .badge.scheduled { background: #FFFBEB; color: #B45309; }
+
+    .club-meta {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .category-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+      color: #4B5563;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      flex: 0 0 auto;
+    }
+
+    #map {
+      width: 100%;
+      height: 100vh;
+      background: #EDF0F2;
+    }
+
+    .map-badge {
+      position: absolute;
+      z-index: 800;
+      right: 18px;
+      top: 18px;
+      background: rgba(17,24,39,.90);
+      color: white;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.35;
+      box-shadow: 0 8px 24px rgba(0,0,0,.15);
+      pointer-events: none;
+    }
+
+    .map-badge strong { font-size: 13px; }
+
+    .leaflet-control-zoom {
+      border: 0 !important;
+      box-shadow: 0 8px 24px rgba(17,24,39,.12) !important;
+    }
+
+    .leaflet-control-zoom a {
+      border: 0 !important;
+      color: var(--ink) !important;
+    }
+
+    .mps-marker {
+      width: 34px;
+      height: 34px;
+      border-radius: 50% 50% 50% 10px;
+      transform: rotate(-45deg);
+      border: 3px solid #fff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(17,24,39,.22);
+    }
+
+    .mps-marker > span {
+      transform: rotate(45deg);
+      color: white;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .popup {
+      min-width: 220px;
+      padding: 2px 2px 0;
+    }
+
+    .popup .kicker {
+      font-size: 10px;
+      font-weight: 900;
+      color: var(--mps);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .popup h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+    }
+
+    .popup p {
+      margin: 3px 0;
+      font-size: 12px;
+      color: #4B5563;
+      line-height: 1.5;
+    }
+
+    .popup .popup-badge {
+      display: inline-flex;
+      margin-top: 8px;
+      border-radius: 999px;
+      padding: 5px 8px;
+      background: #FFF1EC;
+      color: var(--mps);
+      font-size: 10px;
+      font-weight: 850;
+    }
+
+    .popup a {
+      display: inline-block;
+      margin-top: 9px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #2563EB;
+      text-decoration: none;
+    }
+
+    .empty {
+      padding: 26px 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .mobile-toggle {
+      display: none;
+    }
+
+    @media (max-width: 820px) {
+      .app { grid-template-columns: 1fr; }
+      #map { height: 100vh; }
+
+      .sidebar {
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        top: auto;
+        height: 52vh;
+        max-height: 540px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(17,24,39,.20);
+        transform: translateY(calc(100% + 20px));
+        transition: .28s ease;
+      }
+
+      .sidebar.open { transform: translateY(0); }
+
+      .brand { padding-top: 16px; }
+      .brand p { display: none; }
+
+      .mobile-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        z-index: 1200;
+        left: 16px;
+        top: 16px;
+        height: 42px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--mps);
+        color: white;
+        font-weight: 850;
+        box-shadow: 0 8px 24px rgba(250,70,22,.28);
+        cursor: pointer;
+      }
+
+      .map-badge { top: 16px; right: 12px; max-width: 170px; }
+      .leaflet-top.leaflet-left { top: 56px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="mobile-toggle" id="mobileToggle">인증클럽 보기</button>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-row">
+          <div class="logo">
+            <div class="logo-mark">M</div>
+            <span>SportsMPS</span>
+          </div>
+          <span class="cert-chip">CERTIFIED NETWORK</span>
+        </div>
+        <h1>MPS 인증 클럽 지도</h1>
+        <p>서울·수도권의 스포츠 클럽, 유소년 구단, 발레 스튜디오 등 MPS 인증 네트워크를 한눈에 확인합니다.</p>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="클럽명 · 지역 · 종목 검색" autocomplete="off" />
+        </div>
+        <div class="filters" id="filters"></div>
+      </div>
+
+      <div class="summary">
+        <span><strong id="visibleCount">0</strong>개 위치 표시 중</span>
+        <button id="fitBtn" class="filter-btn" style="padding:6px 9px;">전체 보기</button>
+      </div>
+
+      <div class="list" id="clubList"></div>
+    </aside>
+
+    <main style="position:relative; min-width:0;">
+      <div id="map"></div>
+      <div class="map-badge">
+        <strong>MPS Network</strong><br/>
+        Seoul · Gyeonggi · Incheon
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================
+       1) 실제 클럽 데이터는 아래 배열만 교체하면 됩니다.
+       - status: "certified" | "scheduled"
+       - category: "축구클럽" | "프로·유스구단" | "발레스튜디오" | "피지컬센터" | "기타"
+       - url은 없으면 "" 로 두세요.
+       ========================================================= */
+
+    const CLUBS = [
+      {
+        id: 1,
+        name: "MPS 신도림 베이스",
+        category: "피지컬센터",
+        status: "certified",
+        region: "서울 구로구",
+        address: "서울특별시 구로구 새말로 97",
+        lat: 37.5074,
+        lng: 126.8906,
+        program: "MPS 측정 · 성장 · 피지컬 · 멘탈",
+        certNo: "MPS-SEOUL-001",
+        url: ""
+      },
+      {
+        id: 2,
+        name: "샘플 유소년 축구클럽 A",
+        category: "축구클럽",
+        status: "certified",
+        region: "서울 송파구",
+        address: "서울특별시 송파구",
+        lat: 37.5145,
+        lng: 127.1059,
+        program: "유소년 축구 · MPS 정기측정",
+        certNo: "MPS-SEOUL-002",
+        url: ""
+      },
+      {
+        id: 3,
+        name: "샘플 유스구단 B",
+        category: "프로·유스구단",
+        status: "scheduled",
+        region: "경기 성남시",
+        address: "경기도 성남시 분당구",
+        lat: 37.3780,
+        lng: 127.1152,
+        program: "유소년 엘리트 · 팀 리포트",
+        certNo: "인증 예정",
+        url: ""
+      },
+      {
+        id: 4,
+        name: "샘플 발레스튜디오 C",
+        category: "발레스튜디오",
+        status: "certified",
+        region: "서울 강남구",
+        address: "서울특별시 강남구",
+        lat: 37.4979,
+        lng: 127.0276,
+        program: "성장 · 체형 · 좌우 밸런스",
+        certNo: "MPS-SEOUL-003",
+        url: ""
+      },
+      {
+        id: 5,
+        name: "샘플 스포츠클럽 D",
+        category: "기타",
+        status: "certified",
+        region: "인천 연수구",
+        address: "인천광역시 연수구",
+        lat: 37.4092,
+        lng: 126.6783,
+        program: "스포츠 퍼포먼스 · 회복",
+        certNo: "MPS-ICN-001",
+        url: ""
+      },
+      {
+        id: 6,
+        name: "샘플 피지컬센터 E",
+        category: "피지컬센터",
+        status: "scheduled",
+        region: "경기 고양시",
+        address: "경기도 고양시 일산동구",
+        lat: 37.6584,
+        lng: 126.8320,
+        program: "피지컬 · 부상위험 · 리턴투플레이",
+        certNo: "인증 예정",
+        url: ""
+      }
+    ];
+
+    const CATEGORY_META = {
+      "전체":        { color: "#FA4616", symbol: "M" },
+      "축구클럽":    { color: "#2563EB", symbol: "F" },
+      "프로·유스구단": { color: "#7C3AED", symbol: "Y" },
+      "발레스튜디오": { color: "#DB2777", symbol: "B" },
+      "피지컬센터":   { color: "#059669", symbol: "P" },
+      "기타":        { color: "#4B5563", symbol: "•" }
+    };
+
+    let activeCategory = "전체";
+    let searchText = "";
+    let activeCardId = null;
+
+    const map = L.map("map", {
+      zoomControl: true,
+      minZoom: 8,
+      maxZoom: 19
+    }).setView([37.54, 126.99], 10);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    const markerLayer = L.layerGroup().addTo(map);
+    const markerById = new Map();
+
+    function markerIcon(category, status) {
+      const meta = CATEGORY_META[category] || CATEGORY_META["기타"];
+      const opacity = status === "scheduled" ? 0.68 : 1;
+      return L.divIcon({
+        className: "",
+        html: `
+          <div class="mps-marker" style="background:${meta.color}; opacity:${opacity};">
+            <span>${meta.symbol}</span>
+          </div>`,
+        iconSize: [34, 34],
+        iconAnchor: [16, 31],
+        popupAnchor: [0, -28]
+      });
+    }
+
+    function popupHtml(club) {
+      const statusText = club.status === "certified" ? "MPS 인증 클럽" : "MPS 인증 예정";
+      const link = club.url
+        ? `<br><a href="${club.url}" target="_blank" rel="noopener">클럽 페이지 보기 →</a>`
+        : "";
+
+      return `
+        <div class="popup">
+          <div class="kicker">${statusText}</div>
+          <h3>${club.name}</h3>
+          <p>${club.category} · ${club.region}</p>
+          <p>${club.address}</p>
+          <p>${club.program}</p>
+          <span class="popup-badge">${club.certNo}</span>
+          ${link}
+        </div>
+      `;
+    }
+
+    function categories() {
+      return ["전체", ...new Set(CLUBS.map(c => c.category))];
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById("filters");
+      wrap.innerHTML = "";
+
+      categories().forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function getVisibleClubs() {
+      const q = searchText.trim().toLowerCase();
+
+      return CLUBS.filter(club => {
+        const matchCategory = activeCategory === "전체" || club.category === activeCategory;
+        const haystack = [
+          club.name,
+          club.category,
+          club.region,
+          club.address,
+          club.program,
+          club.certNo
+        ].join(" ").toLowerCase();
+
+        const matchSearch = !q || haystack.includes(q);
+        return matchCategory && matchSearch;
+      });
+    }
+
+    function renderMarkers(clubs) {
+      markerLayer.clearLayers();
+      markerById.clear();
+
+      clubs.forEach(club => {
+        const marker = L.marker([club.lat, club.lng], {
+          icon: markerIcon(club.category, club.status),
+          title: club.name
+        });
+
+        marker.bindPopup(popupHtml(club), { maxWidth: 300 });
+        marker.on("click", () => setActiveCard(club.id, false));
+
+        marker.addTo(markerLayer);
+        markerById.set(club.id, marker);
+      });
+    }
+
+    function renderList(clubs) {
+      const list = document.getElementById("clubList");
+      list.innerHTML = "";
+
+      if (!clubs.length) {
+        list.innerHTML = `<div class="empty">검색 조건에 맞는 인증클럽이 없습니다.<br>다른 지역명이나 종목을 검색해보세요.</div>`;
+        return;
+      }
+
+      clubs.forEach(club => {
+        const meta = CATEGORY_META[club.category] || CATEGORY_META["기타"];
+        const card = document.createElement("div");
+        card.className = "club-card" + (club.id === activeCardId ? " active" : "");
+        card.dataset.id = club.id;
+
+        const statusText = club.status === "certified" ? "인증" : "예정";
+        const statusClass = club.status === "certified" ? "certified" : "scheduled";
+
+        card.innerHTML = `
+          <div class="club-top">
+            <div class="club-name">${club.name}</div>
+            <span class="badge ${statusClass}">${statusText}</span>
+          </div>
+          <div class="club-meta">${club.region}<br>${club.program}</div>
+          <div class="category-line">
+            <span class="dot" style="background:${meta.color};"></span>
+            ${club.category} · ${club.certNo}
+          </div>
+        `;
+
+        card.addEventListener("click", () => setActiveCard(club.id, true));
+        list.appendChild(card);
+      });
+    }
+
+    function setActiveCard(id, moveMap = true) {
+      activeCardId = id;
+      document.querySelectorAll(".club-card").forEach(el => {
+        el.classList.toggle("active", Number(el.dataset.id) === id);
+      });
+
+      const club = CLUBS.find(c => c.id === id);
+      const marker = markerById.get(id);
+      if (!club || !marker) return;
+
+      if (moveMap) {
+        map.flyTo([club.lat, club.lng], Math.max(map.getZoom(), 14), {
+          duration: 0.55
+        });
+        marker.openPopup();
+      }
+
+      const card = document.querySelector(`.club-card[data-id="${id}"]`);
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function fitToVisible() {
+      const clubs = getVisibleClubs();
+      if (!clubs.length) return;
+      if (clubs.length === 1) {
+        map.flyTo([clubs[0].lat, clubs[0].lng], 14);
+        return;
+      }
+      const bounds = L.latLngBounds(clubs.map(c => [c.lat, c.lng]));
+      map.fitBounds(bounds.pad(0.18));
+    }
+
+    function renderAll() {
+      const clubs = getVisibleClubs();
+      document.getElementById("visibleCount").textContent = clubs.length;
+      renderMarkers(clubs);
+      renderList(clubs);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchText = e.target.value;
+      activeCardId = null;
+      renderAll();
+    });
+
+    document.getElementById("fitBtn").addEventListener("click", fitToVisible);
+
+    const sidebar = document.getElementById("sidebar");
+    const mobileToggle = document.getElementById("mobileToggle");
+
+    mobileToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      mobileToggle.textContent = sidebar.classList.contains("open") ? "지도 보기" : "인증클럽 보기";
+      setTimeout(() => map.invalidateSize(), 300);
+    });
+
+    renderFilters();
+    renderAll();
+    fitToVisible();
+  </script>
+</body>
+</html>

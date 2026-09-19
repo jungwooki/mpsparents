@@ -1,0 +1,337 @@
+[
+  {
+    "group": 1,
+    "url": "https://fsch.purpleo.co.kr/view/9166",
+    "name": "서울대동초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "영등포구",
+      "streetAddress": "대림로21길 6",
+      "postalCode": "07418"
+    },
+    "latitude": 37.49370503,
+    "longitude": 126.9001194,
+    "phone": ""
+  },
+  {
+    "group": 20,
+    "url": "https://fsch.purpleo.co.kr/view/204",
+    "name": "서울구룡초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "강남구",
+      "streetAddress": "개포로 263",
+      "postalCode": "06305"
+    },
+    "latitude": 37.48119739,
+    "longitude": 127.0517714,
+    "phone": ""
+  },
+  {
+    "group": 24,
+    "url": "https://fsch.purpleo.co.kr/view/138",
+    "name": "서울전농초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "동대문구",
+      "streetAddress": "사가정로 66",
+      "postalCode": "02541"
+    },
+    "latitude": 37.57473031,
+    "longitude": 127.0543331,
+    "phone": ""
+  },
+  {
+    "group": 29,
+    "url": "https://fsch.purpleo.co.kr/view/2754",
+    "name": "서울서강초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "마포구",
+      "streetAddress": "독막로 113",
+      "postalCode": "04067"
+    },
+    "latitude": 37.54869715,
+    "longitude": 126.926851,
+    "phone": ""
+  },
+  {
+    "group": 38,
+    "url": "https://fsch.purpleo.co.kr/view/9601",
+    "name": "서울신용산초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "용산구",
+      "streetAddress": "이촌로 255",
+      "postalCode": "04423"
+    },
+    "latitude": 37.52062959,
+    "longitude": 126.9753663,
+    "phone": ""
+  },
+  {
+    "group": 42,
+    "url": "https://fsch.purpleo.co.kr/view/3046",
+    "name": "서울양강초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "양천구",
+      "streetAddress": "오목로 101"
+    },
+    "latitude": 37.52423449,
+    "longitude": 126.8478515,
+    "phone": ""
+  },
+  {
+    "group": 62,
+    "url": "https://fsch.purpleo.co.kr/view/9425",
+    "name": "서울잠원초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "서초구",
+      "streetAddress": "신반포로16길 15-25",
+      "postalCode": "06547"
+    },
+    "latitude": 37.501859,
+    "longitude": 126.998097,
+    "phone": ""
+  },
+  {
+    "group": 68,
+    "url": "https://fsch.purpleo.co.kr/view/5353",
+    "name": "서울잠전초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "송파구",
+      "streetAddress": "올림픽로12길 51",
+      "postalCode": "05568"
+    },
+    "latitude": 37.50733791,
+    "longitude": 127.0838499,
+    "phone": ""
+  },
+  {
+    "group": 73,
+    "url": "https://fsch.purpleo.co.kr/view/371",
+    "name": "서울중화초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "중랑구",
+      "streetAddress": "신내로7가길 22",
+      "postalCode": "02085"
+    },
+    "latitude": 37.60292163,
+    "longitude": 127.094065,
+    "phone": "02-433-8993"
+  },
+  {
+    "group": 87,
+    "url": "https://fsch.purpleo.co.kr/view/1362",
+    "name": "서울우이초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "강북구",
+      "streetAddress": "삼양로99길 36",
+      "postalCode": "01085"
+    },
+    "latitude": 37.63865468,
+    "longitude": 127.014882,
+    "phone": "02-991-8722"
+  },
+  {
+    "group": 93,
+    "url": "https://fsch.purpleo.co.kr/view/9252",
+    "name": "서울강서초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "양천구",
+      "streetAddress": "오목로 31",
+      "postalCode": "07930"
+    },
+    "latitude": 37.52241272,
+    "longitude": 126.8409879,
+    "phone": ""
+  },
+  {
+    "group": 99,
+    "url": "https://fsch.purpleo.co.kr/view/9676",
+    "name": "인천부평초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "인천광역시",
+      "addressLocality": "계양구",
+      "streetAddress": "어사대로 20",
+      "postalCode": "21049"
+    },
+    "latitude": 37.5421158,
+    "longitude": 126.7229874,
+    "phone": "032-541-1798"
+  },
+  {
+    "group": 100,
+    "url": "https://fsch.purpleo.co.kr/view/5805",
+    "name": "서울성내초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "강동구",
+      "streetAddress": "성내로3길 19",
+      "postalCode": "05392"
+    },
+    "latitude": 37.53135786,
+    "longitude": 127.1225001,
+    "phone": ""
+  },
+  {
+    "group": 141,
+    "url": "https://fsch.purpleo.co.kr/view/3910",
+    "name": "비룡초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "안성시",
+      "streetAddress": "비룡로 78",
+      "postalCode": "17570"
+    },
+    "latitude": 37.015025,
+    "longitude": 127.262826,
+    "phone": "031-676-0282"
+  },
+  {
+    "group": 261,
+    "url": "https://fsch.purpleo.co.kr/view/1950",
+    "name": "부천중원초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "부천시",
+      "streetAddress": "원미구 석천로 273",
+      "postalCode": "14510"
+    },
+    "latitude": 37.51207326,
+    "longitude": 126.763789,
+    "phone": "070-7096-6503"
+  },
+  {
+    "group": 151,
+    "url": "https://fsch.purpleo.co.kr/view/8683",
+    "name": "진건초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "남양주시",
+      "streetAddress": "진건읍 사릉로 408-9",
+      "postalCode": "12136"
+    },
+    "latitude": 37.65702846,
+    "longitude": 127.1787473,
+    "phone": "031-574-4791"
+  },
+  {
+    "group": 189,
+    "url": "https://fsch.purpleo.co.kr/view/7470",
+    "name": "과천초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "과천시",
+      "streetAddress": "온온사로 10",
+      "postalCode": "13802"
+    },
+    "latitude": 37.43687633,
+    "longitude": 126.9937959,
+    "phone": ""
+  },
+  {
+    "group": 217,
+    "url": "https://fsch.purpleo.co.kr/view/3570",
+    "name": "광주초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "광주시",
+      "streetAddress": "중앙로123번길 22",
+      "postalCode": "12761"
+    },
+    "latitude": 37.41062971,
+    "longitude": 127.255201,
+    "phone": "031-799-1994"
+  },
+  {
+    "group": 54,
+    "url": "https://fsch.purpleo.co.kr/view/1092",
+    "name": "서울광장초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "광진구",
+      "streetAddress": "광장로1길 27",
+      "postalCode": "04966"
+    },
+    "latitude": 37.54854922,
+    "longitude": 127.1017999,
+    "phone": ""
+  },
+  {
+    "group": 102,
+    "url": "https://fsch.purpleo.co.kr/view/2718",
+    "name": "서울영신초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "서울특별시",
+      "addressLocality": "영등포구",
+      "streetAddress": "도신로60길 23",
+      "postalCode": "07350"
+    },
+    "latitude": 37.51017196,
+    "longitude": 126.918192,
+    "phone": ""
+  },
+  {
+    "group": 259,
+    "url": "https://fsch.purpleo.co.kr/view/4024",
+    "name": "양평초등학교",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "KR",
+      "addressRegion": "경기도",
+      "addressLocality": "양평군",
+      "streetAddress": "양평읍 양근로 142",
+      "postalCode": "12554"
+    },
+    "latitude": 37.49302359,
+    "longitude": 127.4861938,
+    "phone": "031-774-9613"
+  }
+]

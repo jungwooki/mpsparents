@@ -1,0 +1,149 @@
+{
+  "slides": [
+    {
+      "slide": 1,
+      "title": "몸을 해석하고 선수 성장을 응원합니다."
+    },
+    {
+      "slide": 2,
+      "title": "다섯 가지 측정, 하나의 몸."
+    },
+    {
+      "slide": 3,
+      "title": "나이는 같아도, 성장은 다르게."
+    },
+    {
+      "slide": 4,
+      "title": "몸속 수분, 변화를 읽는 시작."
+    },
+    {
+      "slide": 5,
+      "title": "잘 뛰기 위해, 잘 회복하기."
+    },
+    {
+      "slide": 6,
+      "title": "얼마나 높이? 어떻게 뛰었지?"
+    },
+    {
+      "slide": 7,
+      "title": "왼쪽과 오른쪽, 힘을 함께 읽기."
+    },
+    {
+      "slide": 8,
+      "title": "한 발로 서고, 세 방향으로 뻗고."
+    },
+    {
+      "slide": 9,
+      "title": "숫자 하나, 네 가지 시선."
+    },
+    {
+      "slide": 10,
+      "title": "기본부터 차근차근, 필요한 만큼."
+    },
+    {
+      "slide": 11,
+      "title": "용어는 쉽게, 이해는 또렷하게."
+    },
+    {
+      "slide": 12,
+      "title": "오늘의 몸을 알고, 내일의 성장을 향해."
+    }
+  ],
+  "graphics": [
+    {
+      "file": "guide-slide-01-graphic-01",
+      "slide": 1,
+      "type": "illustration",
+      "label": "축구 소년 일러스트"
+    },
+    {
+      "file": "guide-slide-03-graphic-01",
+      "slide": 3,
+      "type": "illustration",
+      "label": "축구 소년 일러스트"
+    },
+    {
+      "file": "guide-slide-03-graphic-02",
+      "slide": 3,
+      "type": "chart",
+      "label": "개인 내 변화 추적을 설명하는 예시 추세선. 실제 선수 데이터 아님"
+    },
+    {
+      "file": "guide-slide-04-graphic-01",
+      "slide": 4,
+      "type": "chart",
+      "label": "설명용 개념도"
+    },
+    {
+      "file": "guide-slide-05-graphic-01",
+      "slide": 5,
+      "type": "chart",
+      "label": "설명용 개념도"
+    },
+    {
+      "file": "guide-slide-05-graphic-02",
+      "slide": 5,
+      "type": "illustration",
+      "label": "축구 소년 일러스트"
+    },
+    {
+      "file": "guide-slide-06-graphic-01",
+      "slide": 6,
+      "type": "chart",
+      "label": "설명용 개념도"
+    },
+    {
+      "file": "guide-slide-07-graphic-01",
+      "slide": 7,
+      "type": "chart",
+      "label": "설명용 개념도"
+    },
+    {
+      "file": "guide-slide-08-graphic-01",
+      "slide": 8,
+      "type": "chart",
+      "label": "설명용 개념도"
+    },
+    {
+      "file": "guide-slide-11-graphic-01",
+      "slide": 11,
+      "type": "illustration",
+      "label": "축구 소년 일러스트"
+    },
+    {
+      "file": "guide-slide-12-graphic-01",
+      "slide": 12,
+      "type": "illustration",
+      "label": "축구 소년 일러스트"
+    }
+  ],
+  "assets": [
+    "A2Z-400.otf",
+    "A2Z-500.otf",
+    "A2Z-700.otf",
+    "A2Z-800.otf",
+    "athlete-3d.png",
+    "athlete-3d.webp",
+    "bwa.jpg",
+    "center.jpg",
+    "consult.jpg",
+    "deltas.webp",
+    "jump.jpg",
+    "local-sources.json",
+    "logo-black.png",
+    "logo-white.png",
+    "push-action.png",
+    "push-action.webp",
+    "push.png",
+    "soccer-boy-poses-v2-notes.md",
+    "soccer-boy-poses-v2.png",
+    "symbol-black.png",
+    "symbol-white.png",
+    "ubio.png",
+    "ubio.webp",
+    "web-sources.json",
+    "ybt-action.jpg",
+    "ybt.jpg"
+  ],
+  "referenceSampleSha256": "d9e40c826e54f78818ef6b6bea3ed6ed372a8f73f034aef16d4f3614a0632f43"
+}

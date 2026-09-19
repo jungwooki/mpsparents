@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>MPS 멘탈 서베이</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Pretendard','sans-serif'] },
+        colors: {
+          brand: { pink:'#E95851', pink_light:'#fcebe9', teal:'#48B2B2', dark:'#1a1d24' },
+          slate: { 850:'#151e2e' }
+        }
+      }
+    }
+  }
+</script>
+<style>
+  html,body{ height:100%; }
+  body{
+    font-family:'Pretendard',sans-serif; background:#f8fafc; color:#0f172a;
+    overscroll-behavior:none;
+  }
+  .word-keep{ word-break:keep-all; }
+  .screen{ display:none; }
+  .screen.active{ display:flex; }
+
+  /* info screen */
+  .choice-btn{ transition:all .15s ease; border:2px solid #e2e8f0; }
+  .choice-btn.selected{ border-color:#E95851; background:#fcebe9; color:#E95851; }
+  .sport-choice{ transition:all .15s ease; border:2px solid #e2e8f0; }
+  .sport-choice.selected{ border-color:#E95851; background:#fcebe9; color:#E95851; box-shadow:0 4px 14px -4px rgba(233,88,81,.25); }
+
+  /* survey screen */
+  .qcard{ background:#fff; border:1px solid #e2e8f0; border-radius:16px; padding:14px 16px; }
+  .qcard.missing{ border-color:#ef4444; box-shadow:0 0 0 3px rgba(239,68,68,.12); }
+  .qtext{ font-size:15px; line-height:1.4; font-weight:700; color:#1e293b; }
+
+  .likert-row{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; margin-top:10px; }
+  .likert-btn{
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1.5px solid #e2e8f0; border-radius:10px; background:#f8fafc;
+    padding:6px 2px; cursor:pointer; transition:all .12s ease; -webkit-tap-highlight-color:transparent;
+  }
+  .likert-btn .num{ font-weight:800; font-size:15px; color:#334155; line-height:1.1; }
+  .likert-btn .lbl{ font-size:9.5px; color:#94a3b8; line-height:1.15; margin-top:2px; text-align:center; word-break:keep-all; }
+  .likert-btn.selected{ background:#E95851; border-color:#E95851; }
+  .likert-btn.selected .num{ color:#fff; }
+  .likert-btn.selected .lbl{ color:#fde8e6; }
+  .likert-btn:active{ transform:scale(0.96); }
+
+  .progress-track{ background:#e2e8f0; border-radius:999px; height:6px; overflow:hidden; }
+  .progress-fill{ background:#E95851; height:100%; transition:width .25s ease; }
+
+  .nav-btn{ transition:all .15s ease; }
+  .nav-btn:disabled{ opacity:.35; pointer-events:none; }
+
+  #adminLink{ opacity:.35; }
+  #adminLink:hover{ opacity:1; }
+</style>
+</head>
+<body>
+
+<!-- ============ SCREEN 1: 기본 정보 ============ -->
+<div id="screenInfo" class="screen active min-h-screen w-full items-center justify-center p-6">
+  <div class="w-full max-w-md">
+    <div class="text-center mb-8">
+      <div class="w-14 h-14 mx-auto bg-brand-pink rounded-2xl flex items-center justify-center text-white text-2xl shadow-lg shadow-brand-pink/30 mb-4">
+        <i class="fas fa-clipboard-list"></i>
+      </div>
+      <h1 class="text-xl font-extrabold text-slate-800">MPS 멘탈 서베이</h1>
+      <p class="text-sm text-slate-400 mt-1">시작하기 전에 정보를 입력해주세요</p>
+    </div>
+
+    <div class="space-y-5">
+      <div>
+        <label class="block text-sm font-bold text-slate-600 mb-2">이름</label>
+        <input id="inputName" type="text" placeholder="이름을 입력하세요"
+          class="w-full rounded-xl border-2 border-slate-200 p-3.5 text-base focus:border-brand-pink focus:outline-none">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-slate-600 mb-2">성별</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" class="choice-btn gender-btn rounded-xl p-3.5 font-bold text-slate-500" data-val="남">남자</button>
+          <button type="button" class="choice-btn gender-btn rounded-xl p-3.5 font-bold text-slate-500" data-val="여">여자</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-slate-600 mb-2">생년월일</label>
+        <input id="inputDob" type="date"
+          class="w-full rounded-xl border-2 border-slate-200 p-3.5 text-base focus:border-brand-pink focus:outline-none">
+      </div>
+
+      <div>
+        <label class="block text-sm font-bold text-slate-600 mb-2">종목 선택</label>
+        <div id="sportChoices" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+    </div>
+
+    <button id="btnStart" disabled
+      class="nav-btn w-full mt-8 bg-brand-dark text-white font-extrabold text-base py-4 rounded-xl disabled:bg-slate-300">
+      서베이 시작하기
+    </button>
+  </div>
+</div>
+
+<!-- ============ SCREEN 2: 서베이 ============ -->
+<div id="screenSurvey" class="screen min-h-screen w-full flex-col">
+  <div class="px-4 pt-4 pb-2 max-w-2xl w-full mx-auto">
+    <div class="flex items-center justify-between mb-2">
+      <span id="progressText" class="text-xs font-bold text-slate-400"></span>
+      <span class="text-xs font-bold text-slate-400">6점 척도 · 해당하는 정도를 선택하세요</span>
+    </div>
+    <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+  </div>
+
+  <div id="qList" class="flex-1 px-4 py-2 max-w-2xl w-full mx-auto space-y-2.5 overflow-y-auto"></div>
+
+  <div class="px-4 py-3 max-w-2xl w-full mx-auto flex gap-3 border-t border-slate-100 bg-white">
+    <button id="btnPrev" class="nav-btn flex-1 border-2 border-slate-200 text-slate-500 font-extrabold py-3.5 rounded-xl">
+      <i class="fas fa-arrow-left mr-1.5"></i>이전
+    </button>
+    <button id="btnNext" class="nav-btn flex-[2] bg-brand-pink text-white font-extrabold py-3.5 rounded-xl">
+      다음<i class="fas fa-arrow-right ml-1.5"></i>
+    </button>
+  </div>
+</div>
+
+<!-- ============ SCREEN 3: 완료 ============ -->
+<div id="screenComplete" class="screen min-h-screen w-full items-center justify-center p-6">
+  <div class="text-center">
+    <div class="w-20 h-20 mx-auto bg-brand-teal/10 rounded-full flex items-center justify-center text-brand-teal text-4xl mb-6">
+      <i class="fas fa-check"></i>
+    </div>
+    <h1 class="text-2xl font-extrabold text-slate-800">작성 완료</h1>
+    <p id="adminLink" class="text-xs text-slate-300 mt-10 cursor-pointer select-none">관리자 확인</p>
+  </div>
+</div>
+
+<!-- ============ ADMIN PANEL (지도자/스탭용, 기본 숨김) ============ -->
+<div id="adminPanel" class="fixed inset-0 bg-white z-50 hidden overflow-y-auto">
+  <div class="max-w-3xl mx-auto p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-lg font-extrabold text-slate-800"><i class="fas fa-user-shield text-brand-pink mr-2"></i>결과 요약 (지도자/스탭용)</h2>
+      <button onclick="closeAdmin()" class="text-slate-400 text-xl"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="adminInfo" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6 text-sm"></div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="relative" style="height:300px;"><canvas id="resultChart"></canvas></div>
+      <div id="resultTable" class="space-y-2 text-sm"></div>
+    </div>
+    <div class="flex gap-3 mt-6">
+      <button onclick="window.print()" class="flex-1 bg-slate-100 text-slate-600 font-bold py-3 rounded-xl"><i class="fas fa-print mr-1.5"></i>인쇄</button>
+      <button onclick="downloadJSON()" class="flex-1 bg-brand-dark text-white font-bold py-3 rounded-xl"><i class="fas fa-download mr-1.5"></i>결과 다운로드(JSON)</button>
+    </div>
+  </div>
+</div>
+
+<script id="sports-data" type="application/json">{"soccer": {"label": "축구", "icon": "futbol", "sections": [{"title": "경기 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 연습을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 실수 하나만 해도, 정신이 없어서 경기에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "경기 중에 실수한 게 자꾸 생각나서, 경기에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 경기를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 축구에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요."}, {"no": 11, "text": "경기가 한번 꼬이기 시작하면, 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 실수를 한 번 하면 그 생각만 나고, 경기 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 훈련 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 팀 친구들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 팀 친구들과 같이 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "연습이나 시합을 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "경기 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 기술을 배우거나 경기를 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 시합에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 경기하는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 플레이(슈팅, 패스 등)를 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 훈련할 때 몸만 움직이지 않고, 머릿속으로도 내 동작을 계속 그려봐요."}, {"no": 38, "text": "나는 경기장에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "실수 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 축구를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 축구를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 축구가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 축구가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 실수했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "연습이나 시합을 망치고 나면, '나는 영영 멋진 축구선수가 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 경기가 잘 안 풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 경기 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}, "baseball": {"label": "야구", "icon": "baseball-ball", "sections": [{"title": "경기 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 훈련을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 실책 하나만 해도, 정신이 없어서 경기에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "경기 중에 실책한 게 자꾸 생각나서, 경기에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 경기를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 야구에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요."}, {"no": 11, "text": "경기가 한번 꼬이기 시작하면(예: 실점이 계속 이어지면), 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 실책을 한 번 하면 그 생각만 나고, 경기 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 훈련 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 팀 동료들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 팀 동료들과 같이 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "훈련이나 경기를 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "경기 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 기술을 배우거나 경기를 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 시합에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 경기하는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 플레이(타격, 수비 등)를 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 훈련할 때 몸만 움직이지 않고, 머릿속으로도 내 동작을 계속 그려봐요."}, {"no": 38, "text": "나는 구장에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "실책 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 야구를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 야구를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 야구가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 야구가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 실책했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "훈련이나 시합을 망치고 나면, '나는 영영 멋진 야구선수가 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 경기가 잘 안 풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 경기 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}, "basketball": {"label": "농구", "icon": "basketball-ball", "sections": [{"title": "경기 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 훈련을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 턴오버 하나만 해도, 정신이 없어서 경기에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "경기 중에 실수한 게 자꾸 생각나서, 경기에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 경기를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 농구에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요."}, {"no": 11, "text": "경기가 한번 꼬이기 시작하면(예: 턴오버가 계속 이어지면), 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 실수를 한 번 하면 그 생각만 나고, 경기 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 훈련 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 팀 동료들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 팀 동료들과 같이 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "훈련이나 경기를 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "경기 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 기술을 배우거나 경기를 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 시합에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 경기하는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 플레이(슛, 수비 등)를 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 훈련할 때 몸만 움직이지 않고, 머릿속으로도 내 동작을 계속 그려봐요."}, {"no": 38, "text": "나는 코트에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "실수 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 농구를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 농구를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 농구가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 농구가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 실수했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "훈련이나 시합을 망치고 나면, '나는 영영 멋진 농구선수가 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 경기가 잘 안 풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 경기 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}, "volleyball": {"label": "배구", "icon": "volleyball-ball", "sections": [{"title": "경기 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 훈련을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 범실 하나만 해도, 정신이 없어서 경기에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "경기 중에 범실한 게 자꾸 생각나서, 경기에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 경기를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 배구에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요."}, {"no": 11, "text": "경기가 한번 꼬이기 시작하면(예: 범실이 계속 이어지면), 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 범실을 한 번 하면 그 생각만 나고, 경기 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 훈련 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 팀 동료들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 팀 동료들과 같이 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "훈련이나 경기를 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "경기 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 기술을 배우거나 경기를 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 시합에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 경기하는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 플레이(서브, 스파이크, 리시브 등)를 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 훈련할 때 몸만 움직이지 않고, 머릿속으로도 내 동작을 계속 그려봐요."}, {"no": 38, "text": "나는 코트에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "범실 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 배구를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 배구를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 배구가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 배구가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 범실했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "훈련이나 시합을 망치고 나면, '나는 영영 멋진 배구선수가 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 경기가 잘 안 풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 경기 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}, "golf": {"label": "골프", "icon": "golf-ball", "sections": [{"title": "라운드 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 연습(레슨)을 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 미스샷 하나만 나와도, 정신이 없어서 라운드에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "라운드 중에 미스샷한 게 자꾸 생각나서, 다음 샷에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 라운드를 하는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 골프에만 쏟지 않으면, 운동을 잘 못 하게 될 것 같아요."}, {"no": 11, "text": "라운드가 한번 꼬이기 시작하면(예: 안 좋은 샷이 계속 이어지면), 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 미스샷을 한 번 하면 그 생각만 나고, 라운드 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 레슨(훈련) 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 함께 연습하는 친구들에 비해 힘든 훈련을 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 함께 연습하는 친구들과 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "연습이나 라운드를 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "라운드 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 기술을 배우거나 라운드를 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 라운드에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 선수가 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 라운드하는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 몸으로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 연습한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 코치님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 플레이(스윙, 퍼팅 등)를 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 운동을 시작하기 전에, 내가 할 동작을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 훈련할 때 몸만 움직이지 않고, 머릿속으로도 내 동작을 계속 그려봐요."}, {"no": 38, "text": "나는 골프장에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "미스샷 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 골프를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 골프를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 골프가 잘 안되면, 코치님이나 부모님이 나를 부족한 선수라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 골프가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 미스샷을 했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "연습이나 라운드를 망치고 나면, '나는 영영 멋진 골프선수가 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 라운드가 잘 안 풀리면, 날씨나 코스 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 라운드 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}, "student": {"label": "일반학생", "icon": "user-graduate", "sections": [{"title": "시험 긴장 관리", "factor": "수행 불안 (부정요인)", "calc": "7 - 평균", "key": "pressure", "items": [{"no": 1, "text": "오늘 공부(숙제)를 망치면, 미래에 내 꿈을 이루지 못할 것 같아서 불안해요."}, {"no": 2, "text": "자려고 누웠을 때, 걱정거리가 자꾸 떠올라서 잠을 설칠 때가 많아요."}, {"no": 3, "text": "공부나 친구 관계처럼 매일 생기는 문제들 때문에 기분이 안 좋을 때가 종종 있어요."}, {"no": 4, "text": "걱정거리 때문에 자다가 자꾸 깨거나 잠들기가 힘들어요."}, {"no": 5, "text": "작은 실수 하나만 해도, 정신이 없어서 시험에 집중하기 힘들어요."}, {"no": 6, "text": "내가 열심히 해도 결과(성적)가 마음대로 안 나오면, 너무 답답하고 화가 나요."}, {"no": 7, "text": "나한테 안 좋은 일이 생길까 봐 자꾸 걱정이 돼요."}, {"no": 8, "text": "시험 중에 실수한 게 자꾸 생각나서, 시험에 집중하기 힘들 때가 종종 있어요."}, {"no": 9, "text": "몸이 긴장되면, 시험을 보는 동안 그 기분에서 벗어나기가 너무 힘들어요."}, {"no": 10, "text": "내 모든 시간을 공부에만 쏟지 않으면, 성적을 잘 못 받을 것 같아요."}, {"no": 11, "text": "시험이 한번 꼬이기 시작하면(예: 앞 문제를 못 풀면), 그 다음부터 어떻게 해야 할지 모르겠어요."}, {"no": 12, "text": "나는 속상한 일이 생겼을 때, 누군가에게 털어놓는 게 잘 안돼요."}, {"no": 13, "text": "나는 갑자기 생각지도 못한 일이 생기면, 바로 적응하기가 너무 힘들어요."}, {"no": 14, "text": "나는 힘든 일이 생겼을 때, 다시 할 수 있다고 내 마음을 달래는 게 너무 어려워요."}, {"no": 15, "text": "나는 실수를 한 번 하면 그 생각만 나고, 시험 전체를 보는 게 힘들어져요."}, {"no": 16, "text": "나는 평소에도 긴장을 하거나 떨릴 때가 많아요."}]}, {"title": "주변 지원 환경", "factor": "사회적 지지 결여 (부정요인)", "calc": "7 - 평균", "key": "support", "items": [{"no": 17, "text": "누구에게 도와달라고 부탁하는 건, 내가 약하기 때문이라고 생각해요."}, {"no": 18, "text": "나는 고민이 생겨도, 마음 편히 도와달라고 말할 사람이 없어요."}, {"no": 19, "text": "나는 약속이나 학원(수업) 시간을 자주 깜빡해요."}, {"no": 20, "text": "나는 반 친구들에 비해 힘든 공부를 끝까지 못 해낼 때가 많아요."}, {"no": 21, "text": "나는 스스로 '열심히 해야지!' 하는 마음을 갖기가 너무 힘들어요."}, {"no": 22, "text": "나는 이제 반 친구들과 같이 어울려 노는 게 별로 즐겁지 않아요."}, {"no": 23, "text": "나는 이유 없이 갑자기 기분이 안 좋아질 때가 있어요."}, {"no": 24, "text": "공부나 시험을 망치면, 소중한 사람들이 나에게 종종 실망해요."}, {"no": 25, "text": "나는 다른 사람에게 도와달라고 하거나 물어보는 게 싫어요."}]}, {"title": "학습 준비 능력", "factor": "이미지 및 준비 (긍정요인)", "calc": "평균", "key": "prep", "items": [{"no": 26, "text": "나는 내용을 배우거나 시험을 준비할 때 머릿속으로 이미지를 그려봐요."}, {"no": 27, "text": "나는 시험에서 더 잘하기 위해 머릿속으로 상상을 해요."}, {"no": 28, "text": "나는 뛰어난 학생이 되기 위해 잘 세운 목표가 있어요."}, {"no": 29, "text": "나는 실패했을 때 어떻게 할지 미리 생각해 봐요."}, {"no": 30, "text": "나는 내가 멋지게 발표하거나 시험 보는 모습을 머릿속으로 자주 그려봐요."}, {"no": 31, "text": "나는 내가 이루고 싶은 목표를 어떻게 성공시킬지 자주 계획해봐요."}, {"no": 32, "text": "나는 실제로 해보기 전에, 머릿속으로 먼저 연습해 보는 걸 좋아해요."}, {"no": 33, "text": "나는 공부한 내용을 머릿속으로 떠올리며, 어떤 부분을 조심해야 할지 미리 생각해요."}, {"no": 34, "text": "나는 선생님이 시킨 게 뭔지 정확히 알 때까지 충분히 생각해요."}, {"no": 35, "text": "나는 내가 할 발표나 문제 풀이 장면을 머릿속으로 몇 번이고 계속 반복해서 그려봐요."}, {"no": 36, "text": "나는 공부를 시작하기 전에, 내가 할 것들을 머릿속으로 먼저 그려봐요."}, {"no": 37, "text": "나는 공부할 때 눈으로만 보지 않고, 머릿속으로도 계속 내용을 그려봐요."}, {"no": 38, "text": "나는 학교에 가기 전, 내가 오늘 해야 할 일들을 머릿속으로 한 번 더 확인해요."}]}, {"title": "실수 후 회복력", "factor": "실패 반응 (부정요인)", "calc": "7 - 평균", "key": "recovery", "items": [{"no": 39, "text": "나는 음식을 먹은 후 살이 쪄서 몸이 변할까 봐 걱정되거나, 마음이 불편한 적이 있어요."}, {"no": 40, "text": "나는 공부를 잘 못하게 되면, 사람들이 나에게 실망해서 떠나갈 것 같다는 생각이 들어요."}, {"no": 41, "text": "나는 내 몸이 무거워져서 공부를 잘 못하게 될까 봐 걱정돼요."}, {"no": 42, "text": "나는 공부가 잘 안되면, 선생님이나 부모님이 나를 부족한 학생이라고 생각하실까 봐 무서워요."}, {"no": 43, "text": "내가 공부가 잘 안되었을 때, 실제로 주변의 관심이 줄어들어요."}, {"no": 44, "text": "내가 실수했을 때 사람들이 나를 실망스럽게 쳐다볼까 봐 매번 걱정이 돼요."}, {"no": 45, "text": "공부나 시험을 망치고 나면, '나는 영영 잘하는 학생이 될 수 없을까 봐' 겁이 나요."}]}, {"title": "집중 자기조절력", "factor": "자기조절 부족 (부정요인)", "calc": "7 - 평균", "key": "selfreg", "items": [{"no": 46, "text": "나는 다른 더 좋은 방법이 있는지 생각하지 않고, 그냥 하던 대로 바로 할 때가 많아요."}, {"no": 47, "text": "나는 일이 잘 안 풀리면, 친구들이나 주변 상황을 먼저 탓할 때가 많아요."}, {"no": 48, "text": "나는 공부 중에 갑자기 생각지도 못한 일이 생기면, 어떻게 해야 할지 몰라서 힘들어요."}, {"no": 49, "text": "나는 하면 안 된다는 걸 알면서도, 나도 모르게 그냥 해버릴 때가 자주 있어요."}, {"no": 50, "text": "나한테 안 좋다는 걸 알지만, 내가 하고 싶어서 그냥 해버릴 때가 있어요."}, {"no": 51, "text": "나는 나쁜 습관을 고치는 게 너무 힘들어요."}]}]}}</script>
+<script>
+  const SPORTS = JSON.parse(document.getElementById('sports-data').textContent);
+  const SPORT_ORDER = ['soccer','baseball','basketball','volleyball','golf','student'];
+  const LIKERT_LABELS = ['전혀 그렇지 않다','그렇지 않다','약간 그렇지 않다','약간 그렇다','그렇다','매우 그렇다'];
+  const PAGE_SIZE = 6;
+
+  const state = { name:'', gender:'', dob:'', sport:'', items:[], pages:[], currentPage:0, answers:{} };
+
+  function showScreen(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  // ---------- Screen 1 ----------
+  function renderSportChoices(){
+    const box = document.getElementById('sportChoices');
+    box.innerHTML = SPORT_ORDER.map(key=>{
+      const s = SPORTS[key];
+      return `
+        <button type="button" class="sport-choice sport-btn rounded-xl p-3 flex flex-col items-center gap-1.5 text-slate-500 font-bold text-sm" data-val="${key}">
+          <i class="fas fa-${s.icon} text-lg"></i>
+          <span>${s.label}</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function checkStartReady(){
+    const ready = state.name.trim() !== '' && state.gender !== '' && state.dob !== '' && state.sport !== '';
+    document.getElementById('btnStart').disabled = !ready;
+  }
+
+  document.getElementById('inputName').addEventListener('input', e=>{
+    state.name = e.target.value; checkStartReady();
+  });
+  document.getElementById('inputDob').addEventListener('change', e=>{
+    state.dob = e.target.value; checkStartReady();
+  });
+  document.addEventListener('click', e=>{
+    const g = e.target.closest('.gender-btn');
+    if(g){
+      document.querySelectorAll('.gender-btn').forEach(b=>b.classList.remove('selected'));
+      g.classList.add('selected');
+      state.gender = g.dataset.val; checkStartReady();
+      return;
+    }
+    const sp = e.target.closest('.sport-btn');
+    if(sp){
+      document.querySelectorAll('.sport-btn').forEach(b=>b.classList.remove('selected'));
+      sp.classList.add('selected');
+      state.sport = sp.dataset.val; checkStartReady();
+      return;
+    }
+  });
+
+  document.getElementById('btnStart').addEventListener('click', ()=>{
+    buildItems();
+    state.currentPage = 0;
+    showScreen('screenSurvey');
+    renderPage();
+  });
+
+  // ---------- Screen 2 ----------
+  function buildItems(){
+    const s = SPORTS[state.sport];
+    const flat = [];
+    s.sections.forEach(sec=>{
+      sec.items.forEach(it=>{
+        flat.push({ no: it.no, text: it.text, factorKey: sec.key, factorLabel: sec.factor, calc: sec.calc });
+      });
+    });
+    flat.sort((a,b)=>a.no-b.no);
+    state.items = flat;
+    state.pages = [];
+    for(let i=0;i<flat.length;i+=PAGE_SIZE){
+      state.pages.push(flat.slice(i, i+PAGE_SIZE));
+    }
+    state.answers = {};
+  }
+
+  function renderPage(){
+    const page = state.pages[state.currentPage];
+    const qList = document.getElementById('qList');
+    qList.innerHTML = page.map(it=>{
+      const selected = state.answers[it.no];
+      const btns = [1,2,3,4,5,6].map(v=>`
+        <div class="likert-btn ${selected===v?'selected':''}" data-no="${it.no}" data-val="${v}">
+          <span class="num">${v}</span>
+          <span class="lbl">${LIKERT_LABELS[v-1]}</span>
+        </div>
+      `).join('');
+      return `
+        <div class="qcard" id="qcard-${it.no}">
+          <p class="qtext word-keep">${it.no}. ${it.text}</p>
+          <div class="likert-row">${btns}</div>
+        </div>
+      `;
+    }).join('');
+
+    const totalQ = state.items.length;
+    const startNo = page[0].no, endNo = page[page.length-1].no;
+    document.getElementById('progressText').innerText = `${startNo}-${endNo} / ${totalQ}`;
+    document.getElementById('progressFill').style.width = `${Math.round((endNo/totalQ)*100)}%`;
+
+    document.getElementById('btnPrev').disabled = state.currentPage === 0;
+    const isLast = state.currentPage === state.pages.length - 1;
+    document.getElementById('btnNext').innerHTML = isLast
+      ? '제출하기<i class="fas fa-check ml-1.5"></i>'
+      : '다음<i class="fas fa-arrow-right ml-1.5"></i>';
+  }
+
+  document.getElementById('qList').addEventListener('click', e=>{
+    const btn = e.target.closest('.likert-btn');
+    if(!btn) return;
+    const no = parseInt(btn.dataset.no,10);
+    const val = parseInt(btn.dataset.val,10);
+    state.answers[no] = val;
+    const card = document.getElementById(`qcard-${no}`);
+    card.classList.remove('missing');
+    card.querySelectorAll('.likert-btn').forEach(b=>{
+      b.classList.toggle('selected', parseInt(b.dataset.val,10) === val);
+    });
+  });
+
+  document.getElementById('btnPrev').addEventListener('click', ()=>{
+    if(state.currentPage>0){ state.currentPage--; renderPage(); window.scrollTo(0,0); }
+  });
+
+  document.getElementById('btnNext').addEventListener('click', ()=>{
+    const page = state.pages[state.currentPage];
+    const missing = page.filter(it=>!state.answers[it.no]);
+    if(missing.length>0){
+      missing.forEach(it=>document.getElementById(`qcard-${it.no}`).classList.add('missing'));
+      document.getElementById(`qcard-${missing[0].no}`).scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    if(state.currentPage === state.pages.length-1){
+      finishSurvey();
+    } else {
+      state.currentPage++;
+      renderPage();
+      window.scrollTo(0,0);
+    }
+  });
+
+  // ---------- Screen 3 + Admin ----------
+  function finishSurvey(){
+    showScreen('screenComplete');
+  }
+
+  document.getElementById('adminLink').addEventListener('click', openAdmin);
+
+  function calcFactorScores(){
+    const factors = {};
+    state.items.forEach(it=>{
+      if(!factors[it.factorKey]) factors[it.factorKey] = { label: it.factorLabel, calc: it.calc, sum:0, count:0, total:0 };
+      factors[it.factorKey].total++;
+      const v = state.answers[it.no];
+      if(v){ factors[it.factorKey].sum += v; factors[it.factorKey].count++; }
+    });
+    return Object.entries(factors).map(([key,f])=>{
+      const avg = f.count ? f.sum/f.count : 0;
+      const score = f.calc === '평균' ? avg : (7-avg);
+      return { key, label:f.label, score, answered:f.count, total:f.total };
+    });
+  }
+
+  let resultChart = null;
+  function openAdmin(){
+    const scores = calcFactorScores();
+    const sportLabel = SPORTS[state.sport].label;
+
+    document.getElementById('adminInfo').innerHTML = `
+      <div class="bg-slate-50 rounded-lg p-3"><p class="text-[11px] text-slate-400">이름</p><p class="font-bold">${state.name}</p></div>
+      <div class="bg-slate-50 rounded-lg p-3"><p class="text-[11px] text-slate-400">성별</p><p class="font-bold">${state.gender}</p></div>
+      <div class="bg-slate-50 rounded-lg p-3"><p class="text-[11px] text-slate-400">생년월일</p><p class="font-bold">${state.dob}</p></div>
+      <div class="bg-slate-50 rounded-lg p-3"><p class="text-[11px] text-slate-400">종목</p><p class="font-bold">${sportLabel}</p></div>
+    `;
+
+    const labels = scores.map(s=>s.label.replace(/\s*\(.+?\)/,''));
+    const values = scores.map(s=>Number(s.score.toFixed(2)));
+
+    if(resultChart) resultChart.destroy();
+    const ctx = document.getElementById('resultChart').getContext('2d');
+    resultChart = new Chart(ctx, {
+      type:'radar',
+      data:{ labels, datasets:[{ label:'멘탈 점수', data:values, backgroundColor:'rgba(233,88,81,0.15)', borderColor:'#E95851', borderWidth:2, pointBackgroundColor:'#E95851' }] },
+      options:{ responsive:true, maintainAspectRatio:false, scales:{ r:{ min:0, max:6, ticks:{ stepSize:1 }, pointLabels:{ font:{ size:11 } } } }, plugins:{ legend:{ display:false } } }
+    });
+
+    document.getElementById('resultTable').innerHTML = scores.map(s=>`
+      <div class="flex items-center justify-between bg-slate-50 rounded-lg px-4 py-3">
+        <div><p class="font-bold text-slate-700">${s.label}</p><p class="text-[11px] text-slate-400">응답 ${s.answered}/${s.total}</p></div>
+        <p class="text-xl font-extrabold text-brand-pink">${s.score.toFixed(2)}<span class="text-xs text-slate-400 font-medium"> / 6</span></p>
+      </div>
+    `).join('');
+
+    document.getElementById('adminPanel').classList.remove('hidden');
+  }
+
+  function closeAdmin(){ document.getElementById('adminPanel').classList.add('hidden'); }
+
+  function downloadJSON(){
+    const payload = {
+      name: state.name, gender: state.gender, dob: state.dob, sport: SPORTS[state.sport].label,
+      answers: state.answers, factorScores: calcFactorScores(), completedAt: new Date().toISOString()
+    };
+    const blob = new Blob([JSON.stringify(payload,null,2)], { type:'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `mps_mental_survey_${state.name || 'result'}.json`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  renderSportChoices();
+</script>
+</body>
+</html>

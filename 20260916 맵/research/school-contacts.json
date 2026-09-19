@@ -1,0 +1,72 @@
+{
+  "1": {
+    "phone": "02-6379-6200",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=af5a5dfd-e46d-4188-9c8b-dc2e27177b7b",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "24": {
+    "phone": "02-2247-0291",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=d0193204-a9ba-435e-8f28-61e3a4d7bc8e",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "29": {
+    "phone": "02-334-2410",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=24bf7d46-c602-481c-8ce5-159f4efec83f",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "38": {
+    "phone": "02-793-2807",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=0c318289-9e7b-4fb5-9bf2-053c6c589f69",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "93": {
+    "phone": "02-2091-6600",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=b7b78991-2bbe-449f-b180-a6bb0a893371",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "100": {
+    "phone": "02-470-6354",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=97f059c6-4a56-4abd-8faf-9bc716d77157",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  },
+  "102": {
+    "phone": "02-848-8560",
+    "phoneType": "학교 대표번호",
+    "sources": [
+      {
+        "url": "https://www.schoolinfo.go.kr/ei/ss/Pneiss_b01_s0.do?SHL_IDF_CD=ff0024b6-a1ad-43cb-bab1-7b4a2fa5877b",
+        "label": "학교알리미 · 대표번호"
+      }
+    ]
+  }
+}

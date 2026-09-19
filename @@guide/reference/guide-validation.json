@@ -1,0 +1,74 @@
+[
+  {
+    "slide": 1,
+    "images": true,
+    "titleSize": "64px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 2,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 3,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 4,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 5,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 6,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 7,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 8,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 9,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 10,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 11,
+    "images": true,
+    "titleSize": "52px",
+    "background": "rgb(255, 255, 255)"
+  },
+  {
+    "slide": 12,
+    "images": true,
+    "titleSize": "62px",
+    "background": "rgb(255, 255, 255)"
+  }
+]

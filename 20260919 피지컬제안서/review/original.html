@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SportsMPS 피지컬 프로파일 · 장비와 결과 해석 가이드</title>
+<style>
+@font-face{font-family:'A2Z';src:local('A2Z 4 Regular'),local('에이투지체 4 Regular'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/%EC%97%90%EC%9D%B4%ED%88%AC%EC%A7%80%EC%B2%B4-4Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'A2Z';src:local('A2Z 5 Medium'),local('에이투지체 5 Medium'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/%EC%97%90%EC%9D%B4%ED%88%AC%EC%A7%80%EC%B2%B4-5Medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'A2Z';src:local('A2Z 7 Bold'),local('에이투지체 7 Bold'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/%EC%97%90%EC%9D%B4%ED%88%AC%EC%A7%80%EC%B2%B4-7Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'A2Z';src:local('A2Z 8 ExtraBold'),local('에이투지체 8 ExtraBold'),url('https://cdn.jsdelivr.net/gh/projectnoonnu/2601-6@1.0/%EC%97%90%EC%9D%B4%ED%88%AC%EC%A7%80%EC%B2%B4-8ExtraBold.woff2') format('woff2');font-weight:800;font-display:swap}
+
+:root{
+  --black:#0A0A0A; --ink:#17181A; --card-d:#1C1D1F; --line-d:#2A2B2E;
+  --paper:#FFFFFF; --card-l:#F6F6F7; --line-l:#E4E5E8;
+  --orange:#FC582B; --orange-soft:#FFF1EC; --violet:#A6A1FB; --blue:#799BF4; --green:#4DA969; --amber:#E8B93E;
+  --grey:#8A8D93; --grey2:#4B4D52; --grey3:#C9CBCF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:'A2Z','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic',sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all}
+
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;padding:84px 120px 0;display:none}
+.slide.active{display:block}
+.slide.dark{background:var(--black);color:#fff}
+.slide.light{background:var(--paper);color:var(--ink)}
+
+/* chrome */
+.eyebrow{display:flex;align-items:center;gap:14px;font-size:19px;font-weight:500;letter-spacing:.06em;color:var(--grey)}
+.eyebrow::before{content:"";width:14px;height:14px;background:var(--orange);flex:none}
+.dark .eyebrow{color:var(--grey3)}
+h2.title{font-size:54px;font-weight:700;line-height:1.28;letter-spacing:-.01em;margin-top:30px}
+.lead{font-size:23px;line-height:1.65;margin-top:16px;max-width:1560px;color:var(--grey2)}
+.dark .lead{color:var(--grey3)}
+.foot{position:absolute;left:120px;right:120px;bottom:38px;display:flex;justify-content:space-between;font-size:15px;color:var(--grey);letter-spacing:.03em}
+.foot .r{display:flex;gap:56px}
+.foot b{font-weight:500;color:inherit}
+.eng{font-weight:500;color:var(--grey)}
+.dark .eng{color:var(--grey3)}
+
+/* generic */
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;padding:7px 14px;border-radius:40px;white-space:nowrap}
+.chip.core{background:rgba(77,169,105,.16);color:var(--green)}
+.chip.plus{background:rgba(232,185,58,.18);color:#B98A1E}
+.chip.deep{background:rgba(166,161,251,.18);color:#6E63E0}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor}
+.icon-box{background:var(--card-d);border-radius:16px;display:flex;align-items:center;justify-content:center}
+.light .icon-box{background:var(--card-l)}
+.icon-box svg{width:58%;height:58%;stroke:var(--orange);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- S1 cover ---------- */
+.cover{position:relative;height:100%}
+.cover .org{margin-top:230px;font-size:24px;font-weight:500;color:var(--orange);letter-spacing:.02em}
+.cover h1{font-size:100px;font-weight:800;line-height:1.16;letter-spacing:-.02em;margin-top:22px}
+.cover .sub{font-size:32px;font-weight:500;margin-top:28px;line-height:1.5}
+.cover .desc{font-size:21px;color:var(--grey3);margin-top:16px;line-height:1.6}
+.cover .rule{width:210px;height:4px;background:var(--orange);margin-top:56px}
+.cover .date{font-size:19px;color:var(--grey3);margin-top:22px;letter-spacing:.05em}
+.cover-devices{position:absolute;right:0;bottom:150px;display:flex;gap:18px}
+.cover-devices .cd{width:150px;height:150px;background:#151517;border:1px solid var(--line-d);border-radius:16px;display:flex;align-items:center;justify-content:center}
+.cover-devices .cd svg{width:56%;height:56%;stroke:var(--orange);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- S2 summary ---------- */
+.s2-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.s2-card{background:var(--card-l);border-radius:8px;padding:32px 30px}
+.s2-card h4{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:700}
+.s2-card h4 i{width:12px;height:12px;display:block;border-radius:3px}
+.s2-card p{font-size:18px;line-height:1.6;color:var(--grey2);margin-top:12px}
+.s2-card .devlist{margin-top:10px;font-size:15px;color:var(--grey);line-height:1.7}
+.kpi{margin-top:36px;background:var(--black);border-radius:10px;display:grid;grid-template-columns:repeat(4,1fr);padding:44px 0}
+.kpi div{padding:0 40px;border-left:1px solid #333}
+.kpi div:first-child{border-left:none}
+.kpi strong{display:block;font-size:46px;font-weight:700;color:var(--orange);line-height:1.1}
+.kpi strong small{font-size:22px;font-weight:500;margin-left:4px}
+.kpi span{display:block;font-size:17px;color:var(--grey3);margin-top:12px;line-height:1.5}
+
+/* ---------- S3 philosophy ---------- */
+.s3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:44px}
+.s3-row{display:grid;grid-template-columns:190px 1fr;background:var(--card-d);border-radius:8px;padding:28px 34px;align-items:start}
+.s3-row b{font-size:21px;font-weight:700;display:flex;align-items:center;gap:12px}
+.s3-row b i{width:12px;height:12px;display:block;border-radius:3px}
+.s3-row p{font-size:20px;line-height:1.65;color:var(--grey3)}
+.s3-row p em{font-style:normal;color:#fff;font-weight:500}
+.flow{display:flex;align-items:center;gap:10px;margin-top:40px;flex-wrap:wrap}
+.flow .lab{font-size:17px;color:var(--grey);margin-right:8px;white-space:nowrap}
+.flow span.step{padding:15px 18px;border-radius:40px;background:#232427;font-size:17px;font-weight:500;white-space:nowrap}
+.flow span.step.last{background:var(--orange)}
+.flow .arr{color:#555;font-size:17px}
+
+/* ---------- equipment slides (S4-S8) ---------- */
+.eq{display:grid;grid-template-columns:440px 1fr;gap:52px;margin-top:36px}
+.eq-icon-box{height:430px}
+.eq-icon-box .devname{margin-top:16px}
+.eq-icon-wrap{display:flex;flex-direction:column;align-items:center;gap:0}
+.eq-icon-wrap .icon-box{width:280px;height:280px}
+.eq-devtag{margin-top:22px;text-align:center}
+.eq-devtag b{display:block;font-size:22px;font-weight:700}
+.eq-devtag span{display:block;font-size:16px;color:var(--grey);margin-top:6px}
+.dark .eq-devtag span{color:var(--grey3)}
+.eq-rows{display:flex;flex-direction:column;gap:14px}
+.eq-row{display:grid;grid-template-columns:150px 1fr;background:var(--card-l);border-radius:8px;padding:24px 30px;align-items:start}
+.dark .eq-row{background:var(--card-d)}
+.eq-row b{font-size:19px;font-weight:700;color:var(--orange)}
+.eq-row p{font-size:19px;line-height:1.62;color:var(--grey2)}
+.dark .eq-row p{color:var(--grey3)}
+.eq-row p em{font-style:normal;font-weight:700;color:var(--ink)}
+.dark .eq-row p em{color:#fff}
+.eq-note{margin-top:6px;border-left:5px solid var(--orange);padding:4px 0 4px 22px;font-size:16px;line-height:1.6;color:var(--grey);max-width:1300px}
+.dark .eq-note{color:var(--grey3)}
+
+/* ---------- S9 four lenses (chain) ---------- */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:48px;align-items:stretch}
+.link{position:relative;padding:30px 28px 26px;border-radius:10px;margin-right:30px;background:var(--card-d)}
+.link:last-child{margin-right:0}
+.link:not(:last-child)::after{content:"";position:absolute;right:-24px;top:50%;width:16px;height:16px;border-top:3px solid var(--grey3);border-right:3px solid var(--grey3);transform:translateY(-50%) rotate(45deg)}
+.link.hi{background:var(--orange);color:#0A0A0A}
+.link .role{font-size:16px;color:var(--grey3)}
+.link.hi .role{color:rgba(10,10,10,.6)}
+.link h4{font-size:26px;font-weight:700;margin-top:12px;line-height:1.3;min-height:70px}
+.link p{font-size:17px;line-height:1.6;margin-top:12px;color:var(--grey3);min-height:80px}
+.link.hi p{color:rgba(10,10,10,.7)}
+.callout{margin-top:44px;border-left:6px solid var(--orange);padding:6px 0 6px 40px;font-size:28px;font-weight:700;line-height:1.5;max-width:1600px}
+.callout span{display:block;font-size:19px;font-weight:400;color:var(--grey3);margin-top:14px}
+
+/* ---------- S10 battery tiers ---------- */
+.s10{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+.tier{background:var(--card-l);border-radius:10px;padding:30px 32px}
+.tier h5{font-size:24px;font-weight:700}
+.tier .sub{font-size:16px;color:var(--grey);margin-top:6px}
+.tier ul{margin-top:18px;list-style:none;display:flex;flex-direction:column;gap:10px}
+.tier li{font-size:17px;line-height:1.55;color:var(--grey2);padding-left:18px;position:relative}
+.tier li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;background:var(--orange);border-radius:50%}
+.tier .time{margin-top:18px;font-size:15px;color:var(--grey)}
+
+/* ---------- S11 glossary ---------- */
+.term-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.term{background:var(--card-d);border-radius:8px;padding:22px 24px}
+.term b{font-size:19px;font-weight:700}
+.term .en{display:block;font-size:14px;color:var(--grey3);margin-top:2px;font-weight:500}
+.term p{font-size:15.5px;line-height:1.55;color:var(--grey3);margin-top:10px}
+
+/* ---------- S12 close ---------- */
+.close-quote{border-left:6px solid var(--orange);background:var(--card-l);padding:26px 34px;font-size:24px;line-height:1.7;color:var(--ink);margin-top:52px;max-width:1560px}
+.close-quote b{color:var(--orange)}
+.disclaimer{margin-top:26px;font-size:15px;line-height:1.7;color:var(--grey);max-width:1560px}
+.principle-row{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.principle-row .chip{font-size:16px;padding:10px 18px;background:var(--card-l);color:var(--ink)}
+
+/* ---------- controls ---------- */
+#ui{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(28,29,31,.86);backdrop-filter:blur(8px);padding:6px;border-radius:40px;z-index:10;transition:opacity .3s}
+#ui button{font:inherit;font-size:15px;color:#fff;background:transparent;border:0;border-radius:30px;padding:8px 14px;cursor:pointer}
+#ui button:hover{background:rgba(255,255,255,.1)}
+#ui button:focus-visible{outline:2px solid var(--orange);outline-offset:1px}
+#count{font-size:15px;color:#C9CBCF;min-width:74px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:3px;background:var(--orange);z-index:11;transition:width .25s}
+body.idle #ui{opacity:0}
+
+@media print{
+  @page{size:1920px 1080px;margin:0}
+  html,body{overflow:visible;height:auto;background:#fff}
+  #ui,#bar{display:none}
+  #viewport{position:static;display:block}
+  #deck{transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;display:block;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="deck">
+
+<!-- 01 COVER -->
+<section class="slide dark">
+  <div class="cover">
+    <div class="org">SportsMPS · Junior Golden Age</div>
+    <h1>피지컬 프로파일은<br>어떻게 만들어지나</h1>
+    <div class="sub">리포트 속 숫자를 만드는 다섯 가지 장비, 측정법, 결과가 뜻하는 것</div>
+    <div class="desc">InBody BWA · uBioMacpa HRV · KINVENT Force Plate · KINVENT Dynamometer · Y-Balance Test</div>
+    <div class="rule"></div>
+    <div class="date">2026.09 · SportsMPS 장비 · 해석 가이드</div>
+    <div class="cover-devices">
+      <div class="cd"><svg viewBox="0 0 100 100"><circle cx="50" cy="20" r="10"/><path d="M32 42 Q50 34 68 42 L64 78 Q50 86 36 78 Z"/><path d="M40 96 L40 78 M60 96 L60 78"/><path d="M18 58 l8 -6 6 12 8 -14 6 8" /></svg></div>
+      <div class="cd"><svg viewBox="0 0 100 100"><path d="M50 78 C20 58 20 30 40 24 C46 22 50 28 50 32 C50 28 54 22 60 24 C80 30 80 58 50 78 Z"/><path d="M16 52 h16 l6 -14 8 24 8 -18 6 8 h20"/></svg></div>
+      <div class="cd"><svg viewBox="0 0 100 100"><rect x="14" y="52" width="30" height="14" rx="2"/><rect x="56" y="52" width="30" height="14" rx="2"/><path d="M50 52 V22 M42 30 L50 22 L58 30"/><circle cx="50" cy="10" r="4"/></svg></div>
+      <div class="cd"><svg viewBox="0 0 100 100"><rect x="20" y="44" width="60" height="14" rx="6"/><circle cx="20" cy="51" r="10"/><circle cx="80" cy="51" r="10"/><path d="M50 44 v-8 M46 40 l4 -6 4 6"/></svg></div>
+      <div class="cd"><svg viewBox="0 0 100 100"><path d="M50 20 L50 55 M50 55 L22 85 M50 55 L78 85"/><circle cx="50" cy="55" r="5"/><path d="M50 12 l-6 10 h12 z"/></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SUMMARY -->
+<section class="slide light">
+  <div class="eyebrow">01 · 요약</div>
+  <h2 class="title">리포트의 숫자는, 실은 다섯 대의 장비에서 나옵니다</h2>
+  <div class="s2-cards">
+    <div class="s2-card"><h4><i style="background:var(--blue)"></i>몸 상태 · 회복</h4><p>체수분 분포와 자율신경 회복 리듬을 봅니다.</p><div class="devlist">InBody BWA 2.0S (체수분분석) · uBioMacpa (심박변이도측정기)</div></div>
+    <div class="s2-card"><h4><i style="background:var(--orange)"></i>힘을 만드는 능력</h4><p>점프로 만드는 순간적인 힘과, 특정 근육의 최대 힘을 봅니다.</p><div class="devlist">KINVENT Force Plate (지면반력측정판) · KINVENT K-Push (등척성근력계)</div></div>
+    <div class="s2-card"><h4><i style="background:var(--violet)"></i>균형 · 좌우차</h4><p>한 발로 버티며 방향별로 뻗는 거리와 좌우 차이를 봅니다.</p><div class="devlist">Y-Balance Test (동적균형검사)</div></div>
+  </div>
+  <div class="kpi">
+    <div><strong>5<small>종</small></strong><span>측정 장비<br>체수분·회복·힘·순발력·균형</span></div>
+    <div><strong>4<small>가지</small></strong><span>결과 해석 기준<br>또래·성장단계·좌우·자기 자신</span></div>
+    <div><strong>3<small>단계</small></strong><span>검사 구성<br>CORE · PLUS · DEEP</span></div>
+    <div><strong>20–25<small>분</small></strong><span>기본 검사(CORE) 소요시간</span></div>
+  </div>
+  <div class="foot"><span>요약</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>02</b></span></div>
+</section>
+
+<!-- 03 PHILOSOPHY -->
+<section class="slide dark">
+  <div class="eyebrow">02 · 왜 여러 장비를 함께 쓰나</div>
+  <h2 class="title">성장기 몸은 하나의 숫자로 설명되지 않습니다</h2>
+  <div class="s3">
+    <div class="s3-row"><b><i style="background:var(--orange)"></i>문제</b><p>같은 만 13세라도 <em>성장 속도(생물학적 성숙도)</em>가 서로 다릅니다. 급성장 직전인 선수와 급성장을 이미 지난 선수를 같은 잣대로 비교하면, 성장 차이를 능력 차이로 잘못 읽게 됩니다.</p></div>
+    <div class="s3-row"><b><i style="background:var(--green)"></i>방법</b><p>그래서 SportsMPS는 <em>성장 상태 · 회복 · 힘을 만드는 능력 · 착지·균형 능력</em>을 장비별로 따로 측정한 뒤, 이를 겹쳐서 함께 봅니다. 이런 방식을 <span class="eng">Growth-Informed Performance Assessment</span>라고 부릅니다.</p></div>
+    <div class="s3-row"><b><i style="background:var(--violet)"></i>원칙</b><p>어떤 장비의 결과도 <em>절대 기준 하나로 "부상 위험"을 단정</em>하지 않습니다. 장비 기준값, 또래 비교, 좌우 비교, 자기 자신의 이전 검사를 순서대로 겹쳐서 해석합니다.</p></div>
+  </div>
+  <div class="flow">
+    <span class="lab">측정 흐름</span>
+    <span class="step">성장 상태 확인</span><span class="arr">›</span>
+    <span class="step">회복 상태 확인</span><span class="arr">›</span>
+    <span class="step">힘 생성 확인</span><span class="arr">›</span>
+    <span class="step">좌우 균형 확인</span><span class="arr">›</span>
+    <span class="step last">반복 측정으로 변화 추적</span>
+  </div>
+  <div class="foot"><span>측정 철학</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>03</b></span></div>
+</section>
+
+<!-- 04 EQUIPMENT 1: InBody BWA -->
+<section class="slide light">
+  <div class="eyebrow">03 · 장비 ① 몸 상태</div>
+  <h2 class="title">InBody BWA 2.0S — 체수분분석기 <span class="eng">(Bioelectrical Impedance Analysis, BIA)</span></h2>
+  <div class="eq">
+    <div class="eq-icon-wrap">
+      <div class="icon-box eq-icon-box"><svg viewBox="0 0 100 100"><circle cx="50" cy="18" r="9"/><path d="M33 40 Q50 33 67 40 L63 76 Q50 84 37 76 Z"/><path d="M40 96 L40 76 M60 96 L60 76"/><path d="M16 55 l9 -7 7 14 9 -16 7 9 h16"/></svg></div>
+      <div class="eq-devtag"><b>InBody BWA 2.0S</b><span>체성분 · 체수분 분석기 (BWA, Body Water Analyzer)</span></div>
+    </div>
+    <div class="eq-rows">
+      <div class="eq-row"><b>무엇을 재나</b><p>몸에 아주 약한 전류를 흘려보내 <em>부위별 체수분(TBW, Total Body Water)</em>, <em>세포외수분비(ECW/TBW)</em>, <em>위상각(Phase Angle)</em>을 계산합니다.</p></div>
+      <div class="eq-row"><b>어떻게 재나</b><p>손잡이를 잡고 발판 위에 서면, 팔·다리·몸통 8개 부위로 전류가 흐릅니다. 통증이 없고 측정에 1분이 채 걸리지 않습니다.</p></div>
+      <div class="eq-row"><b>결과가 뜻하는 것</b><p>ECW/TBW 비율이 평소보다 높으면 부종·염증·피로가 쌓였다는 신호일 수 있고, 좌우 다리의 체수분 차이는 그 다리를 얼마나 더 쓰고 있는지를 보여줍니다.</p></div>
+    </div>
+  </div>
+  <div class="eq-note">해석 원칙 · "물이 많다/적다"라는 절대값보다, <b>같은 조건에서 반복 측정했을 때의 변화</b>를 우선으로 봅니다.</div>
+  <div class="foot"><span>장비① InBody BWA</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>04</b></span></div>
+</section>
+
+<!-- 05 EQUIPMENT 2: uBioMacpa HRV -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 장비 ② 회복</div>
+  <h2 class="title">uBioMacpa — 심박변이도측정기 <span class="eng">(Heart Rate Variability, HRV)</span></h2>
+  <div class="eq">
+    <div class="eq-icon-wrap">
+      <div class="icon-box eq-icon-box"><svg viewBox="0 0 100 100"><path d="M50 80 C18 58 18 28 40 22 C46 20 50 27 50 31 C50 27 54 20 60 22 C82 28 82 58 50 80 Z"/><path d="M14 50 h14 l6 -16 9 26 8 -20 7 10 h22"/></svg></div>
+      <div class="eq-devtag"><b>uBioMacpa</b><span>심박변이도(HRV) 측정기</span></div>
+    </div>
+    <div class="eq-rows">
+      <div class="eq-row"><b>무엇을 재나</b><p>심장이 뛰는 간격의 아주 미세한 변화(<em>SDNN, RMSSD</em>)와, 교감·부교감 신경의 균형(<em>LF/HF</em>)을 봅니다.</p></div>
+      <div class="eq-row"><b>어떻게 재나</b><p>손가락이나 가슴에 붙이는 센서로, 편안히 앉거나 누운 상태에서 1~5분간 심전도 신호를 짧게 측정합니다.</p></div>
+      <div class="eq-row"><b>결과가 뜻하는 것</b><p>회복 리듬 지표입니다. 그날의 수면·긴장·훈련 강도에도 영향을 받기 때문에, 하루의 절대값보다 <em>비슷한 조건에서의 자기 변화</em>가 더 중요합니다.</p></div>
+    </div>
+  </div>
+  <div class="eq-note">주의 · HRV 측정기는 의료용 진단 기기가 아니라 <b>회복 코칭을 위한 참고 지표</b>입니다.</div>
+  <div class="foot"><span>장비② uBioMacpa HRV</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>05</b></span></div>
+</section>
+
+<!-- 06 EQUIPMENT 3: KINVENT Force Plate -->
+<section class="slide light">
+  <div class="eyebrow">03 · 장비 ③ 힘 · 순발력</div>
+  <h2 class="title">KINVENT Force Plate — 지면반력측정판 <span class="eng">(Force Plate)</span></h2>
+  <div class="eq">
+    <div class="eq-icon-wrap">
+      <div class="icon-box eq-icon-box"><svg viewBox="0 0 100 100"><rect x="12" y="54" width="32" height="16" rx="2"/><rect x="56" y="54" width="32" height="16" rx="2"/><path d="M50 54 V20 M41 30 L50 20 L59 30"/><circle cx="50" cy="8" r="5"/></svg></div>
+      <div class="eq-devtag"><b>KINVENT Force Plate</b><span>지면반력 측정판 (K-Force Plates / K-Deltas 계열)</span></div>
+    </div>
+    <div class="eq-rows">
+      <div class="eq-row"><b>무엇을 재나</b><p>점프 높이(<em>Jump Height</em>), 순간적으로 만드는 힘(<em>Power</em>), 착지할 때 좌우 힘 분배(<em>Landing Symmetry</em>)와 다시 안정되기까지 걸리는 시간을 봅니다.</p></div>
+      <div class="eq-row"><b>어떻게 재나</b><p>두 개의 압력판 위에서 반동점프(<em>CMJ, Countermovement Jump</em>)를 3회 반복합니다. 판 아래 센서가 힘을 실시간으로 재고, 앱이 즉시 계산합니다.</p></div>
+      <div class="eq-row"><b>결과가 뜻하는 것</b><p>"더 높이 뛰는지"보다, <em>힘을 만들고 → 착지로 받아내고 → 다시 안정되는</em> 세 단계를 함께 봅니다. 좌우 착지 차이는 감속·방향전환 동작의 안정성을 보여줍니다.</p></div>
+    </div>
+  </div>
+  <div class="eq-note">참고 · KINVENT는 원래 재활·물리치료용으로 시작한 브랜드로, 유소년 전용 기준값은 아직 부족합니다 — SportsMPS는 자체 비교집단으로 이를 보완합니다.</div>
+  <div class="foot"><span>장비③ KINVENT Force Plate</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>06</b></span></div>
+</section>
+
+<!-- 07 EQUIPMENT 4: KINVENT K-Push -->
+<section class="slide dark">
+  <div class="eyebrow">03 · 장비 ④ 근력</div>
+  <h2 class="title">KINVENT K-Push — 휴대용 등척성근력계 <span class="eng">(Handheld Dynamometer)</span></h2>
+  <div class="eq">
+    <div class="eq-icon-wrap">
+      <div class="icon-box eq-icon-box"><svg viewBox="0 0 100 100"><rect x="18" y="46" width="64" height="14" rx="7"/><circle cx="20" cy="53" r="10"/><circle cx="80" cy="53" r="10"/><path d="M50 46 v-10 M45 41 l5 -7 5 7"/><path d="M50 60 v10 M45 65 l5 7 5 -7"/></svg></div>
+      <div class="eq-devtag"><b>KINVENT K-Push</b><span>휴대용 등척성 근력계 (Handheld Dynamometer, HHD)</span></div>
+    </div>
+    <div class="eq-rows">
+      <div class="eq-row"><b>무엇을 재나</b><p>무릎 폄·굽힘, 엉덩 벌림·모음 등 특정 근육의 <em>최대 등척성 힘(Isometric Strength)</em>을 절대 힘(N)과 체중당 힘(N/kg)으로 함께 기록합니다.</p></div>
+      <div class="eq-row"><b>어떻게 재나</b><p>검사자가 센서를 대고, 선수가 3초간 최대 힘으로 밀거나 당깁니다. 고정벨트(<em>Fixation Belt</em>)를 함께 쓰면 검사자의 힘이 결과에 섞이는 것을 막을 수 있습니다.</p></div>
+      <div class="eq-row"><b>결과가 뜻하는 것</b><p>좌우 근력 차이는 그 자체로 "위험"이 아니라, <em>추적이 필요한 신호</em>입니다. 체중 대비 힘, 좌우 차이, 뛰는 포지션을 함께 봐야 뜻이 분명해집니다.</p></div>
+    </div>
+  </div>
+  <div class="eq-note">근거의 한계 · 좌우 근력 비대칭과 부상의 관계를 본 연구는 대부분 <b>성인 선수 대상</b>이며, 유소년에게 그대로 적용하지 않고 개인 내 추이 비교를 우선합니다.</div>
+  <div class="foot"><span>장비④ KINVENT K-Push</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>07</b></span></div>
+</section>
+
+<!-- 08 EQUIPMENT 5: Y-Balance Test -->
+<section class="slide light">
+  <div class="eyebrow">03 · 장비 ⑤ 균형</div>
+  <h2 class="title">Y-Balance Test — 동적균형검사 <span class="eng">(Dynamic Balance Test)</span></h2>
+  <div class="eq">
+    <div class="eq-icon-wrap">
+      <div class="icon-box eq-icon-box"><svg viewBox="0 0 100 100"><path d="M50 18 L50 52 M50 52 L24 82 M50 52 L76 82"/><circle cx="50" cy="52" r="6"/><path d="M50 10 l-7 12 h14 z"/></svg></div>
+      <div class="eq-devtag"><b>Y-Balance Test Kit</b><span>세 방향 동적 균형 검사대</span></div>
+    </div>
+    <div class="eq-rows">
+      <div class="eq-row"><b>무엇을 재나</b><p>한 발로 선 채, 다른 발로 세 방향 — <em>앞(Anterior)</em>, <em>뒤안쪽(Posteromedial)</em>, <em>뒤바깥쪽(Posterolateral)</em> — 으로 얼마나 멀리 뻗을 수 있는지 봅니다.</p></div>
+      <div class="eq-row"><b>어떻게 재나</b><p>Y자 모양으로 놓인 막대 3개 위로 발을 밀어 뻗습니다. 다리 길이로 나눈 비율(%)로 계산해 몸 크기가 다른 선수끼리도 비교할 수 있게 합니다.</p></div>
+      <div class="eq-row"><b>결과가 뜻하는 것</b><p>버티는 다리의 균형 전략과 좌우 차이를 봅니다. 특정 컷오프 값 하나로 "부상 위험"을 단정하지 않는데, 관련 연구들의 결론이 서로 <em>일관되지 않기 때문</em>입니다.</p></div>
+    </div>
+  </div>
+  <div class="eq-note">해석 원칙 · 성별 · 종목 · 성장단계 · 재검 추세를 함께 봐야, 좌우 차이가 진짜 신호인지 알 수 있습니다.</div>
+  <div class="foot"><span>장비⑤ Y-Balance Test</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>08</b></span></div>
+</section>
+
+<!-- 09 FOUR LENSES -->
+<section class="slide dark">
+  <div class="eyebrow">04 · 결과 읽는 법</div>
+  <h2 class="title">숫자 하나가 아니라, 네 겹의 시선으로 봅니다</h2>
+  <div class="chain">
+    <div class="link"><div class="role">1단계</div><h4>장비 기준값<span class="eng"><br>Reference Range</span></h4><p>장비 제조사가 제시하는 일반적인 정상 범위를 먼저 확인합니다.</p></div>
+    <div class="link"><div class="role">2단계</div><h4>또래 비교집단<span class="eng"><br>Peer Comparison</span></h4><p>성별 · 연령 · 성장단계가 비슷한 SportsMPS 축적 데이터와 비교합니다.</p></div>
+    <div class="link"><div class="role">3단계</div><h4>좌우 비대칭<span class="eng"><br>Asymmetry</span></h4><p>같은 선수의 왼쪽과 오른쪽 결과를 비교해 편차를 확인합니다.</p></div>
+    <div class="link hi"><div class="role">4단계 · 가장 중요</div><h4>자기 자신의 변화<span class="eng"><br>Longitudinal Change</span></h4><p>2~3개월 전 검사와 비교해 "지난번보다 좋아졌는가"를 가장 먼저 봅니다.</p></div>
+  </div>
+  <div class="callout">단일 수치만으로 미래의 부상 가능성을 확률로 제시하지 않습니다.<span>통증 · 과거 부상력 · 훈련량을 함께 겹쳐 보고, 최종 해석은 담당 전문가가 합니다.</span></div>
+  <div class="foot"><span>결과 해석 4단계</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>09</b></span></div>
+</section>
+
+<!-- 10 BATTERY TIERS -->
+<section class="slide light">
+  <div class="eyebrow">05 · 검사 구성</div>
+  <h2 class="title">모든 선수가 같은 검사를 받지는 않습니다</h2>
+  <div class="s10">
+    <div class="tier"><span class="chip core">CORE · 모든 선수</span><h5 style="margin-top:14px">기본 검사</h5><div class="sub">위에서 소개한 다섯 장비 그대로</div>
+      <ul><li>InBody BWA · 체수분</li><li>uBioMacpa · 회복(HRV)</li><li>KINVENT Force Plate · CMJ</li><li>KINVENT K-Push · 근력</li></ul>
+      <div class="time">소요시간 약 20–25분</div></div>
+    <div class="tier"><span class="chip plus">PLUS · 필요 선수</span><h5 style="margin-top:14px">추가 검사</h5><div class="sub">반복 염좌, 좌우차가 큰 경우 등</div>
+      <ul><li>Y-Balance Test · 균형</li><li>발목 근력 추가 측정</li><li>스프린트 · 방향전환 속도</li></ul>
+      <div class="time">CORE에 추가로 진행</div></div>
+    <div class="tier"><span class="chip deep">DEEP · 부상 · 재활 · 엘리트</span><h5 style="margin-top:14px">정밀 분석</h5><div class="sub">담당 전문가 판단 하에 진행</div>
+      <ul><li>Force-time curve 상세분석</li><li>영상 기반 움직임 분석</li><li>복귀(Return-to-Sport) 평가</li></ul>
+      <div class="time">개별 일정으로 진행</div></div>
+  </div>
+  <div class="foot"><span>검사 구성 3단계</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>10</b></span></div>
+</section>
+
+<!-- 11 GLOSSARY -->
+<section class="slide dark">
+  <div class="eyebrow">06 · 용어 사전</div>
+  <h2 class="title">리포트에 자주 나오는 말, 한 번에 정리했습니다</h2>
+  <div class="term-grid">
+    <div class="term"><b>체수분</b><span class="en">Total Body Water, TBW</span><p>몸 안에 있는 물의 양. 부위별로 나눠서 봅니다.</p></div>
+    <div class="term"><b>위상각</b><span class="en">Phase Angle</span><p>세포막 상태를 보여주는 값으로, 회복·컨디션과 관련 있습니다.</p></div>
+    <div class="term"><b>심박변이도</b><span class="en">Heart Rate Variability, HRV</span><p>심장 박동 간격의 미세한 변화. 자율신경 회복 리듬 지표.</p></div>
+    <div class="term"><b>반동점프</b><span class="en">Countermovement Jump, CMJ</span><p>무릎을 굽혔다 펴며 뛰는 점프. 순발력을 재는 기본 동작.</p></div>
+    <div class="term"><b>순발력</b><span class="en">Power</span><p>짧은 시간에 얼마나 큰 힘을 만들어내는지의 능력.</p></div>
+    <div class="term"><b>등척성 근력</b><span class="en">Isometric Strength</span><p>관절 각도가 변하지 않는 상태에서 내는 최대 근력.</p></div>
+    <div class="term"><b>좌우 비대칭</b><span class="en">Asymmetry</span><p>왼쪽과 오른쪽 사이의 수치 차이. 절대 기준보다 추이가 중요.</p></div>
+    <div class="term"><b>동적 균형</b><span class="en">Dynamic Balance</span><p>움직이면서도 자세를 안정적으로 유지하는 능력.</p></div>
+    <div class="term"><b>성장단계</b><span class="en">Growth Stage / PHV</span><p>급성장 전 · 중 · 후로 나눈 생물학적 성숙 단계.</p></div>
+  </div>
+  <div class="foot"><span>용어 사전</span><span class="r"><b>SportsMPS · 장비와 결과 해석 가이드</b><b>11</b></span></div>
+</section>
+
+<!-- 12 CLOSE -->
+<section class="slide light">
+  <div class="eyebrow">07 · 마무리</div>
+  <h2 class="title">장비는 도구일 뿐, 답은 성장하는 몸에 있습니다</h2>
+  <div class="close-quote">SportsMPS의 경쟁력은 특정 장비 하나가 아니라, <b>성장판 · 체수분 · 회복 · 힘 · 균형을 하나의 성장모델 안에서 연결</b>해 반복 측정하는 데 있습니다.</div>
+  <div class="principle-row">
+    <span class="chip">절대값보다 변화 추적</span>
+    <span class="chip">단일 수치로 단정하지 않음</span>
+    <span class="chip">성장단계를 고려한 비교</span>
+    <span class="chip">최종 해석은 전문가가 진행</span>
+  </div>
+  <div class="disclaimer">※ 이 자료의 기준값 · 백분위 · 신호등 기준은 SportsMPS 축적 데이터와 연령 · 성별 · 성장단계별 검증을 거쳐 별도로 캘리브레이션됩니다. 이 자료에 담긴 장비 설명과 수치는 이해를 돕기 위한 일반적인 정보이며, 특정 선수에 대한 의료적 진단이나 치료 판단을 대신하지 않습니다. 결과에 대한 최종 해석과 조치는 담당 전문가와의 상담을 통해 결정합니다.</div>
+  <div class="foot"><span>마무리</span><span class="r"><b>SportsMPS · Grow Strong, Stay Well</b><b>12</b></span></div>
+</section>
+
+</div></div>
+
+<div id="ui" role="toolbar" aria-label="슬라이드 이동">
+  <button id="prev" aria-label="이전 슬라이드">이전</button>
+  <span id="count">1 / 12</span>
+  <button id="next" aria-label="다음 슬라이드">다음</button>
+  <button id="fs" aria-label="전체화면">전체화면</button>
+</div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const deck=document.getElementById('deck');
+  const count=document.getElementById('count');
+  const bar=document.getElementById('bar');
+  let i=0;
+  const fromHash=parseInt((location.hash||'').replace('#',''),10);
+  if(fromHash>=1&&fromHash<=slides.length) i=fromHash-1;
+  function fit(){const s=Math.min(window.innerWidth/1920,window.innerHeight/1080);deck.style.transform='scale('+s+')';}
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((el,k)=>el.classList.toggle('active',k===i));
+    count.textContent=(i+1)+' / '+slides.length;
+    bar.style.width=((i+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(i+1));
+  }
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('fs').onclick=()=>{ if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();} else {document.exitFullscreen();} };
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1);}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}
+    else if(e.key==='Home'){show(0);} else if(e.key==='End'){show(slides.length-1);}
+    else if(e.key==='f'||e.key==='F'){document.getElementById('fs').click();}
+  });
+  let tx=null;
+  document.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)show(dx<0?i+1:i-1);tx=null;});
+  let t;function wake(){document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(()=>document.body.classList.add('idle'),2500);}
+  document.addEventListener('mousemove',wake);wake();
+  window.addEventListener('resize',fit);fit();show(i);
+})();
+</script>
+</body>
+</html>

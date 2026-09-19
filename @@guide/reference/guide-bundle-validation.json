@@ -1,0 +1,58 @@
+{
+  "templateComparison": [
+    {
+      "slide": 1,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 2,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 3,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 4,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 5,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 6,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 7,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 8,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 9,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 10,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 11,
+      "pixelIdentical": true
+    },
+    {
+      "slide": 12,
+      "pixelIdentical": true
+    }
+  ],
+  "gallery": {
+    "width": 1600,
+    "scrollWidth": 1600,
+    "images": 42
+  },
+  "mobileNoHorizontalOverflow": true
+}
